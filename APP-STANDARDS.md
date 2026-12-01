@@ -62,7 +62,7 @@ App 一更新，使用者下次打开时就要看到一个弹窗，写清楚：
 | Oil Palm Wiki | `js/releases.js` |
 | Oil Palm Basics (SawitBasics) | `releases.js` |
 | Meteorology | `data/releases.json` |
-| Crop Physiology | `data/releases.json` |
+| Crop Physiology · 植物生理学 | `data/releases.json` |
 | Bugs · Entomology | `data/releases.json` |
 | Bible | `js/releases.js` |
 | Learn Statistics | `index.html` 的 `RELEASES` |
