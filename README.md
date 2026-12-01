@@ -9,6 +9,7 @@ Woo Brothers 农业 App 网站。免费、非营利。
 | `index.html` | 网站页面（首页、App 目录、App 详情页） |
 | `apps.json` | **所有 App 的资料**。加 App 只改这个文件 |
 | `img/` | logo、封面、截图 |
+| `img/sm/` | 封面和截图的小图，给手机和 App 卡片用。由 `tools/make-small-images.py` 自动生成，不要手动改 |
 | `img/brand/` | 网站 logo、主屏幕图标、WhatsApp 分享图。`logo-source.png` 是原图 |
 | `favicon.ico` `apple-touch-icon.png` `site.webmanifest` | 浏览器图标和加到主屏幕的设定，不要删 |
 | `CNAME` | 域名 woobrothers.my，不要删 |
@@ -18,6 +19,7 @@ Woo Brothers 农业 App 网站。免费、非营利。
 朋友要加 App：请他们照 [`app-template.md`](app-template.md) 填好，连同图片发过来。
 
 1. 把图片转成 WebP 再上传到 `img/`，例如 `img/myapp-logo.webp`：logo 240×240（质量 85），封面最宽 1280、截图最宽 780（质量 80）。WebP 比 JPG/PNG 小一半以上，网站打开得更快。
+   然后运行 `python3 tools/make-small-images.py`（需要 `pip install pillow`），它会在 `img/sm/` 做好小图，一起 Commit。忘了做也不会坏，只是那个 App 的图片会慢一点。
 2. 打开 `apps.json`，复制一整个 `{ … }` 区块，贴在最后一个 App 后面。
 3. 前一个 App 的 `}` 后面要加逗号 `,`。
 4. 修改内容，然后 Commit。大约一分钟后网站会更新。
@@ -70,4 +72,5 @@ Woo Brothers 农业 App 网站。免费、非营利。
 - 字体放在 `fonts/`（自己托管，不连 Google Fonts）；中文用手机自带的系统字体，不用下载。
 - `apps.json` 在页面一开始就并行下载；下载完之前，App 目录显示灰色占位卡片，QR 分享区和页脚先隐藏。
 - App 图片全部用 WebP；logo 和封面要到画面里才下载（`loading="lazy"`）。
-- 离线缓存（`sw.js`）：网页和 `apps.json` 先上网拿最新的，断网或超过 2.5 秒就用手机里存的；字体和图片存在手机里，第二次打开几乎立刻出来。平常更新 app 资料或图片**不用改** `sw.js`；只有 `PRECACHE` 列表里的文件改名时，才把 `VERSION` 加 1。
+- 封面和截图有两种大小：手机和电脑屏幕够用小图时就下载 `img/sm/` 里的小图（封面 720 宽、截图 540 宽，大约是原图的一半），屏幕很清晰时才下载原图。小图不见了会自动改用原图。
+- 离线缓存（`sw.js`）：网页和 `apps.json` 先上网拿最新的，断网或超过 1 秒就先用手机里存的（新的下载完会存起来，下次打开就是新的）；字体和图片存在手机里，第二次打开几乎立刻出来。平常更新 app 资料或图片**不用改** `sw.js`；只有 `PRECACHE` 列表里的文件改名时，才把 `VERSION` 加 1。

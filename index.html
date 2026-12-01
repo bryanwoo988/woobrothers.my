@@ -33,7 +33,7 @@
 <link rel="preload" href="fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 /* Self-hosted Latin fonts (fonts/, SIL OFL). Chinese uses the phone's own system font, which needs no download. */
-@font-face{font-family:"Bricolage Grotesque";src:url(fonts/bricolage-grotesque-latin.woff2) format("woff2");font-weight:200 800;font-style:normal;font-display:swap}
+@font-face{font-family:"Bricolage Grotesque";src:url(fonts/bricolage-grotesque-latin.woff2) format("woff2");font-weight:400 700;font-style:normal;font-display:swap}
 @font-face{font-family:"Figtree";src:url(fonts/figtree-latin-400.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Figtree";src:url(fonts/figtree-latin-500.woff2) format("woff2");font-weight:500;font-display:swap}
 @font-face{font-family:"Figtree";src:url(fonts/figtree-latin-600.woff2) format("woff2");font-weight:600 900;font-display:swap}
@@ -866,8 +866,8 @@ function drawDir(){
   $("appGrid").innerHTML=list.map((a,idx)=>{
     const t=a[lang]||a.en||{},c=catOf(a);
     const covers=[].concat(LI(a.cover));
-    const cover=covers.length>1?`<div class="slides">${covers.map(u=>`<img src="${esc(u)}" alt="" loading="lazy" decoding="async">`).join("")}</div><span class="dots">${covers.map((_,i)=>`<span data-i="${i}"${i?"":' class="on"'}></span>`).join("")}</span>`
-      :covers.length?`<img class="cimg" src="${esc(covers[0])}" alt="" loading="lazy"${idx<2?' fetchpriority="high"':""} decoding="async">`:`<div class="pattern"></div><svg class="glyph" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">${c.icon}</svg>`;
+    const cover=covers.length>1?`<div class="slides">${covers.map((u,i)=>`<img ${IMGSRC(u,"cover")} alt="" loading="lazy" decoding="async">`).join("")}</div><span class="dots">${covers.map((_,i)=>`<span data-i="${i}"${i?"":' class="on"'}></span>`).join("")}</span>`
+      :covers.length?`<img class="cimg" ${IMGSRC(covers[0],"cover")} alt="" loading="lazy"${idx<2?' fetchpriority="high"':""} decoding="async">`:`<div class="pattern"></div><svg class="glyph" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">${c.icon}</svg>`;
     const logo=a.logo?`<img src="${esc(a.logo)}" alt="" loading="lazy" decoding="async">`:esc(initials(NM(a)));
     return `<article class="acard">
       <a class="cover" href="#app-${esc(a.id)}" aria-label="${esc(NM(a))}">${cover}<span class="logo">${logo}</span></a>
@@ -923,7 +923,7 @@ function drawDetail(){
   $("dAdded").textContent=addedText(a);$("dAdded").hidden=!a.added;
   const shots=[].concat(LI(a.screenshots));
   $("shotsBox").hidden=!shots.length;
-  $("gallery").innerHTML=shots.map((s,i)=>`<img src="${esc(s)}" alt="${esc(NM(a))} ${i+1}" loading="lazy">`).join("");
+  $("gallery").innerHTML=shots.map((s,i)=>`<img ${IMGSRC(s,"shot")} alt="${esc(NM(a))} ${i+1}" loading="lazy" decoding="async">`).join("");
   const demo=a.demo;
   $("demoBox").hidden=!demo;document.querySelector(".dbody").classList.toggle("nodemo",!demo);
   if(demo){
@@ -1009,6 +1009,15 @@ function drawTrend(demo){
   $("demoHint").textContent=lines.length<2?d.hintTrend1:d.hintTrend;
 }
 
+/* Covers and screenshots: phones and cards get the small copy in img/sm/ (made by tools/make-small-images.py)
+   when it is sharp enough for the screen; big or sharp screens still get the original. A missing small copy
+   falls back to the original. Sizes: card cover width by layout; screenshots are at most 241px wide. */
+const SMALL={cover:[720,1280,"(max-width:668px) calc(100vw - 34px), (max-width:1060px) calc(50vw - 34px), 360px"],shot:[540,780,"241px"]};
+function IMGSRC(u,kind){
+  if(!/^img\/[^/]+\.(webp|jpe?g|png)$/i.test(u))return `src="${esc(u)}"`;
+  const [sw,fw,sizes]=SMALL[kind],sm="img/sm/"+u.slice(4).replace(/\.\w+$/,".webp");
+  return `src="${esc(u)}" srcset="${esc(sm)} ${sw}w, ${esc(u)} ${fw}w" sizes="${sizes}" onerror="this.onerror=null;this.removeAttribute('srcset')"`;
+}
 /* ---------- load apps.json ---------- */
 function lineCol(text,pos){const before=text.slice(0,pos).split("\n");return `line ${before.length}, column ${before[before.length-1].length+1}`}
 async function loadApps(){

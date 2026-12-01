@@ -1,6 +1,7 @@
 /* Woo Brothers offline cache.
    - The page (index.html) and the app list (apps.json): network first, so people online
-     always get the newest list; if the network is down or slower than 2.5 s, the saved copy is used.
+     always get the newest list; if the network is down or slower than 1 s, the saved copy is used (and the newer
+     copy is still saved when it arrives, for the next visit).
    - Fonts and the brand images: saved once at install, served from the phone after that.
    - App logos, covers and screenshots: shown from the phone straight away and refreshed in
      the background, so they open instantly and still pick up a replaced image later.
@@ -42,9 +43,9 @@ function networkFirst(req, cacheKey) {
       if (res.ok) cache.put(cacheKey, res.clone());
       return res;
     });
-    const timeout = new Promise(resolve => setTimeout(resolve, 2500));
+    const timeout = new Promise(resolve => setTimeout(resolve, 1000));
     const saved = () => cache.match(cacheKey);
-    // Whichever comes first: a network answer, or (after 2.5 s / on failure) the saved copy.
+    // Whichever comes first: a network answer, or (after 1 s / on failure) the saved copy.
     return Promise.race([fromNet.catch(() => null), timeout.then(saved)])
       .then(res => res || fromNet.catch(() => saved()))
       .then(res => res || saved());
