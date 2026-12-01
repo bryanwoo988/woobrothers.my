@@ -11,7 +11,8 @@
    - Nothing is downloaded for people using the app in a browser tab. */
 (function () {
   var APP = "your-app-id";
-  var KEY = "wb-home-opens";
+  // One key per app: every app on the same github.io address shares this storage.
+  var KEY = "wb-home-opens-" + APP;
   var home = navigator.standalone === true || (window.matchMedia &&
     matchMedia("(display-mode: standalone), (display-mode: fullscreen), (display-mode: minimal-ui)").matches);
   function read() { try { return Math.min(+localStorage.getItem(KEY) || 0, 50); } catch (e) { return 0; } }
