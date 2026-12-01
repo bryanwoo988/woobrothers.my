@@ -62,7 +62,7 @@ App 一更新，使用者下次打开时就要看到一个弹窗，写清楚：
 | Oil Palm Wiki | `js/releases.js` |
 | Oil Palm Basics (SawitBasics) | `releases.js` |
 | Meteorology | `data/releases.json` |
-| Plant Physiology | `data/releases.json` |
+| Crop Physiology | `data/releases.json` |
 | Bugs · Entomology | `data/releases.json` |
 | Bible | `js/releases.js` |
 | Learn Statistics | `index.html` 的 `RELEASES` |
@@ -104,7 +104,7 @@ App 一更新，使用者下次打开时就要看到一个弹窗，写清楚：
 | Durian Ripening | 还没有，需要开发者加上 |
 | Orchard GPS | 还没有，需要开发者加上（目前页脚只显示版本日期） |
 | DroneInvest | 还没有，需要开发者加上 |
-| Plant Physiology · 作物生理（Stanley 的中五课程） | 还没有，需要开发者加上（目前「关于」只显示版本号和内容更新日期） |
+| Plant Physiology · 作物生理 | 还没有，需要开发者加上（目前「关于」只显示版本号和内容更新日期） |
 
 ## 2. 有新版本时先问一句
 

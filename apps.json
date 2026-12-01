@@ -725,7 +725,7 @@
   },
   {
     "id": "plant-physiology",
-    "name": "Plant Physiology",
+    "name": "Crop Physiology",
     "category": "learn",
     "url": "https://bryanwoo988.github.io/plant-physiology/",
     "added": "2026-10-22",
@@ -737,7 +737,7 @@
       "EN",
       "华"
     ],
-    "keywords": "plant physiology fisiologi tumbuhan 植物生理学 photosynthesis fotosintesis 光合作用 water air 水分 nutrient nutrien 营养 hormone hormon 激素 flowering berbunga 开花 respiration respirasi 呼吸 course kursus 课程",
+    "keywords": "crop physiology plant physiology fisiologi tumbuhan 植物生理学 photosynthesis fotosintesis 光合作用 water air 水分 nutrient nutrien 营养 hormone hormon 激素 flowering berbunga 开花 respiration respirasi 呼吸 course kursus 课程",
     "screenshots": {"en": ["img/plant-physiology-en-1.webp", "img/plant-physiology-en-2.webp", "img/plant-physiology-en-3.webp"], "zh": ["img/plant-physiology-zh-1.webp", "img/plant-physiology-zh-2.webp", "img/plant-physiology-zh-3.webp"], "ms": ["img/plant-physiology-ms-1.webp", "img/plant-physiology-ms-2.webp", "img/plant-physiology-ms-3.webp"]},
     "zh": {
       "tagline": "离线植物生理学课程：从水分到开花",
