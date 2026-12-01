@@ -124,3 +124,26 @@ App 开着的时候如果服务器上有新版本，要出现提示「有新版�
 ## 4. 离线缓存只能清理自己的
 
 所有 App 都放在同一个网址 `bryanwoo988.github.io` 下面，共用同一个浏览器缓存。Service worker 清理旧缓存时，**只能删自己的**（缓存名字用 App 自己的前缀，例如 `bible-`、`pphys-`），不能把别的 App 的离线资料删掉。
+
+## 5. 统计从主屏幕打开的次数
+
+用户可以把喜欢的 App 加到手机主屏幕，以后直接从图标打开，不再经过 woobrothers.my。为了知道哪些 App 真的有人常用，每个 App 都要在从主屏幕打开时，向 GoatCounter（`woobrothers.goatcounter.com`，不用 Cookie，不记录个人资料）记一次事件 `home-<App 代号>`。
+
+### 怎么做
+
+1. 打开 [`shared/homescreen-count.js`](shared/homescreen-count.js)，把从 `(function () {` 开始的整段复制到 App 的 `index.html` 里，放在 `<head>` 中的一个 `<script>` 里面。
+2. 把 `var APP = "your-app-id";` 改成这个 App 在 `apps.json` 里的 `id`，例如 `"durianripening"`。
+3. 照第 1 节发一个新版本（只修小东西，加最后一位），更新记录写明「开始统计从主屏幕打开的次数（不用 Cookie，不记录个人资料）」。
+
+- 只有从主屏幕图标打开才算，用浏览器分页打开不算，也不会多下载任何东西。
+- 每次打开只算一次，重新整理不会重复算。
+- 没网时打开，会先记在手机里，有网时再补发。
+- 在 GoatCounter 的 Events（事件）里可以看到每个 App 的 `home-…` 次数。网站本身记为 `home-woobrothers`。
+
+### 目前的 App
+
+| App | 主屏幕打开统计 |
+|---|---|
+| woobrothers.my 网站 | 有（`home-woobrothers`） |
+| CompareCast、NDVI、Bugs · Entomology、Meteorology、Crop Physiology、Oil Palm Wiki、Oil Palm Basics | 有（2026-12-01 加上） |
+| Stanley 的 39 个 App | 还没有，需要开发者加上 |

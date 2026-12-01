@@ -1064,7 +1064,23 @@ window.addEventListener("hashchange",route);
    Clicks on [data-gc-event] (Open website, WhatsApp) are counted as events. */
 const gcQueue=[];let gcLast=null;
 function gcSend(o){const g=window.goatcounter;if(g&&g.count)g.count(o);else gcQueue.push(o)}
-function gcReady(){const g=window.goatcounter;if(!g||!g.count)return;gcQueue.splice(0).forEach(o=>g.count(o))}
+function gcReady(){const g=window.goatcounter;if(!g||!g.count)return;gcQueue.splice(0).forEach(o=>g.count(o));sendHomeOpens()}
+/* Opens from the phone's home screen are counted as the event "home-woobrothers", once per launch, as in
+   every app (shared/homescreen-count.js). Opened offline: kept on the phone and sent when back online. */
+const HOME_KEY="wb-home-opens";
+function homeOpens(n){try{if(n===undefined)return Math.min(+localStorage.getItem(HOME_KEY)||0,50);n?localStorage.setItem(HOME_KEY,String(n)):localStorage.removeItem(HOME_KEY)}catch(e){return 0}}
+function sendHomeOpens(){const g=window.goatcounter,n=homeOpens();if(!n||!g||!g.count)return;homeOpens(0);for(let i=0;i<n;i++)g.count({path:"home-woobrothers",title:"Home screen: woobrothers",event:true})}
+if(navigator.standalone===true||matchMedia("(display-mode: standalone), (display-mode: fullscreen), (display-mode: minimal-ui)").matches){
+  let fresh=true;try{fresh=!sessionStorage.getItem(HOME_KEY);sessionStorage.setItem(HOME_KEY,"1")}catch(e){}
+  if(fresh)homeOpens(homeOpens()+1);
+}
+/* No internet when the page opened: GoatCounter's script did not load; load it once the phone is back online. */
+addEventListener("online",()=>{
+  if(window.goatcounter&&window.goatcounter.count)return sendHomeOpens();
+  const s=document.createElement("script");s.async=true;s.src="https://gc.zgo.at/count.js";
+  s.setAttribute("data-goatcounter","https://woobrothers.goatcounter.com/count");s.setAttribute("data-goatcounter-settings",'{"no_onload":true,"no_events":true}');
+  s.onload=gcReady;document.head.appendChild(s);
+});
 function countView(h){
   if(!appsReady)return;
   const id=h.startsWith("app-")?h.slice(4):"";
