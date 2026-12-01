@@ -725,7 +725,7 @@
   },
   {
     "id": "plant-physiology",
-    "name": "Plant Physiology",
+    "name": "Crop Physiology · 植物生理学",
     "category": "learn",
     "url": "https://bryanwoo988.github.io/plant-physiology/",
     "added": "2026-10-22",
@@ -737,7 +737,7 @@
       "EN",
       "华"
     ],
-    "keywords": "plant physiology fisiologi tumbuhan 植物生理学 photosynthesis fotosintesis 光合作用 water air 水分 nutrient nutrien 营养 hormone hormon 激素 flowering berbunga 开花 respiration respirasi 呼吸 course kursus 课程",
+    "keywords": "crop physiology plant physiology fisiologi tumbuhan 植物生理学 photosynthesis fotosintesis 光合作用 water air 水分 nutrient nutrien 营养 hormone hormon 激素 flowering berbunga 开花 respiration respirasi 呼吸 course kursus 课程",
     "screenshots": {"en": ["img/plant-physiology-en-1.webp", "img/plant-physiology-en-2.webp", "img/plant-physiology-en-3.webp"], "zh": ["img/plant-physiology-zh-1.webp", "img/plant-physiology-zh-2.webp", "img/plant-physiology-zh-3.webp"], "ms": ["img/plant-physiology-ms-1.webp", "img/plant-physiology-ms-2.webp", "img/plant-physiology-ms-3.webp"]},
     "zh": {
       "tagline": "离线植物生理学课程：从水分到开花",
@@ -2335,6 +2335,58 @@
         "Senario konservatif / asas / optimistik dan analisis kepekaan",
         "Senarai input yang tiada dan belum disahkan",
         "Beberapa pelan, eksport JSON / CSV, laporan boleh dicetak"
+      ]
+    },
+    "demo": null
+  },
+  {
+    "id": "plantphysiology",
+    "name": "Plant Physiology · 作物生理",
+    "category": "learn",
+    "url": "https://stanleywoosweeleong.github.io/PlantPhysiology/",
+    "added": "2026-12-01",
+    "author": "stanley",
+    "logo": "img/plantphysiology-logo.webp",
+    "cover": {"en": "img/plantphysiology-cover-en.webp", "zh": "img/plantphysiology-cover-zh.webp", "ms": "img/plantphysiology-cover-ms.webp"},
+    "languages": [
+      "BM",
+      "EN",
+      "华"
+    ],
+    "keywords": "plant physiology fisiologi tanaman 作物生理 植物生理 plant science sains tumbuhan 植物科学 photosynthesis fotosintesis 光合作用 respiration respirasi 呼吸作用 water air 水分 transport pengangkutan 运输 nutrient nutrien 养分 hormone hormon 激素 germination percambahan 发芽 stress tekanan 逆境 drought kemarau 干旱 Form 5 Tingkatan 5 中五 SPM agriculture pertanian 农业科 lesson pelajaran 课程 quiz kuiz 测验 glossary glosari 词汇表 teacher guru 老师",
+    "screenshots": {"en": ["img/plantphysiology-en-1.webp", "img/plantphysiology-en-2.webp", "img/plantphysiology-en-3.webp"], "zh": ["img/plantphysiology-zh-1.webp", "img/plantphysiology-zh-2.webp", "img/plantphysiology-zh-3.webp"], "ms": ["img/plantphysiology-ms-1.webp", "img/plantphysiology-ms-2.webp", "img/plantphysiology-ms-3.webp"]},
+    "zh": {
+      "tagline": "免费学习作物怎样生长：九堂短课，有英文、中文和马来文",
+      "description": "作物是一座活的工厂：叶片制造糖，根吸水和养分，激素传递信息。这个 App 用九堂短课讲清楚植物、光合作用、呼吸作用、水、运输、养分、激素、发芽和逆境，内容跟随中五农业科课程的植物科学一章。每课都有可以动手玩的图，说明对你的园地有什么意义，再完成一个任务赢取星星。另外有六个在家或园地就能做的小实验、27 题测验、63 个三语词汇，以及附出处的资料来源。打开一次后就能离线使用。",
+      "features": [
+        "九堂短课，跟随中五农业科植物科学一章",
+        "会动的互动图和任务，完成就得星星",
+        "六个用家里或园地东西就能做的小实验",
+        "27 题测验和 63 个英、中、马三语词汇",
+        "说法附资料来源；打开一次后可离线使用"
+      ]
+    },
+    "en": {
+      "tagline": "Learn how crops grow, free: nine short lessons in English, Chinese and Malay",
+      "description": "A crop is a living factory: leaves make sugar, roots take up water and nutrients, and hormones carry the messages. Nine short lessons cover the plant, photosynthesis, respiration, water, transport, nutrients, hormones, germination and stress, following the plant science chapter of the Form 5 agriculture syllabus. Each lesson has a living picture to play with, explains what it means on your farm, and ends with a mission that earns a star. There are also six simple investigations with things from home or the farm, a 27-question quiz, a 63-word trilingual glossary and a list of sources. Open it once and it works offline.",
+      "features": [
+        "Nine short lessons following the Form 5 agriculture plant science chapter",
+        "Interactive pictures and missions that earn stars",
+        "Six hands-on investigations with things from home or the farm",
+        "27-question quiz and a 63-word English, Chinese and Malay glossary",
+        "Claims linked to sources; works offline after the first visit"
+      ]
+    },
+    "ms": {
+      "name": "Fisiologi Tanaman",
+      "tagline": "Belajar cara tanaman tumbuh, percuma: sembilan pelajaran ringkas dalam bahasa Inggeris, Cina dan Melayu",
+      "description": "Tanaman ialah kilang yang hidup: daun membuat gula, akar menyerap air dan nutrien, dan hormon membawa pesanan. Sembilan pelajaran ringkas merangkumi pokok, fotosintesis, respirasi, air, pengangkutan, nutrien, hormon, percambahan dan tekanan, mengikut bab Sains Tumbuhan dalam sukatan pelajaran pertanian Tingkatan 5. Setiap pelajaran ada gambar hidup untuk dicuba, menerangkan maksudnya untuk kebun anda, dan berakhir dengan misi untuk mendapat bintang. Ada juga enam penyiasatan mudah dengan barang dari rumah atau kebun, kuiz 27 soalan, glosari tiga bahasa dengan 63 perkataan dan senarai sumber. Buka sekali dan ia boleh digunakan tanpa internet.",
+      "features": [
+        "Sembilan pelajaran ringkas mengikut bab Sains Tumbuhan pertanian Tingkatan 5",
+        "Gambar interaktif dan misi untuk mendapat bintang",
+        "Enam penyiasatan amali dengan barang dari rumah atau kebun",
+        "Kuiz 27 soalan dan glosari 63 perkataan dalam bahasa Inggeris, Cina dan Melayu",
+        "Kenyataan dipautkan kepada sumber; boleh digunakan tanpa internet selepas dibuka sekali"
       ]
     },
     "demo": null
