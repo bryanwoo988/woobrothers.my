@@ -105,6 +105,7 @@ App 一更新，使用者下次打开时就要看到一个弹窗，写清楚：
 | Orchard GPS | 还没有，需要开发者加上（目前页脚只显示版本日期） |
 | DroneInvest | 还没有，需要开发者加上 |
 | Plant Physiology · 作物生理 | 还没有，需要开发者加上（目前「关于」只显示版本号和内容更新日期） |
+| Fieldwise | 有更新提示（「新版本已就绪」），但还没有按版本列出更新内容 |
 
 ## 2. 有新版本时先问一句
 
@@ -146,4 +147,4 @@ App 开着的时候如果服务器上有新版本，要出现提示「有新版�
 |---|---|
 | woobrothers.my 网站 | 有（`home-woobrothers`） |
 | CompareCast、NDVI、Bugs · Entomology、Meteorology、Crop Physiology、Oil Palm Wiki、Oil Palm Basics | 有（2026-12-01 加上） |
-| Stanley 的 39 个 App | 还没有，需要开发者加上 |
+| Stanley 的 40 个 App（包括 Fieldwise） | 还没有，需要开发者加上 |

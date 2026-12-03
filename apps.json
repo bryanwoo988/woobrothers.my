@@ -2390,5 +2390,56 @@
       ]
     },
     "demo": null
+  },
+  {
+    "id": "fieldwise",
+    "name": "Fieldwise · 作物健康",
+    "category": "pest",
+    "url": "https://stanleywoosweeleong.github.io/agripathogenlibrary/",
+    "added": "2026-12-03",
+    "author": "stanley",
+    "logo": "img/fieldwise-logo.webp",
+    "cover": {"en": "img/fieldwise-cover-en.webp", "zh": "img/fieldwise-cover-zh.webp", "ms": "img/fieldwise-cover-ms.webp"},
+    "languages": [
+      "BM",
+      "EN",
+      "华"
+    ],
+    "keywords": "fieldwise disease penyakit 病害 病 pathogen patogen 病原 fungus fungi kulat 真菌 bacteria bakteria 细菌 virus 病毒 nematode nematod 线虫 oomycete 卵菌 water mould kulat air phytoplasma fitoplasma 植原体 leaf spot bintik daun 叶斑 blight hawar 疫病 rot reput 腐烂 wilt layu 枯萎 mildew 霉病 anthracnose antraknos 炭疽病 fungicide racun kulat 杀菌剂 chatbot AI check semak 查证 crop health kesihatan tanaman 作物健康",
+    "screenshots": {"en": ["img/fieldwise-en-1.webp", "img/fieldwise-en-2.webp", "img/fieldwise-en-3.webp"], "zh": ["img/fieldwise-zh-1.webp", "img/fieldwise-zh-2.webp", "img/fieldwise-zh-3.webp"], "ms": ["img/fieldwise-ms-1.webp", "img/fieldwise-ms-2.webp", "img/fieldwise-ms-3.webp"]},
+    "zh": {
+      "tagline": "查证别人告诉你的作物病害名称，了解这类病原的正确处理方法",
+      "description": "从朋友、拍照 App 或 AI 聊天机器人那里听到一个病名？在 Fieldwise 查一查它是什么，以及这类病原该怎样处理。可以直接搜病名，也可以按发病部位（叶片、果实、花、茎干、根部、幼苗、整株）和症状找，收录 225 种病害和病原，标明哪些在马来西亚有记录。真菌、细菌、病毒、线虫等的处理方法不一样，每一类都有处理指南，说明什么有效、什么无效。每项内容都附出处（共 925 条引用），打开一次后可离线使用。",
+      "features": [
+        "搜病名，或按发病部位和症状找",
+        "225 种病害和病原，标明马来西亚有记录的",
+        "每种病：怎么做、怎么认、证据三个部分",
+        "按病原类型的处理指南，以及「可能不是病害」的提醒",
+        "925 条引用来源，可离线使用"
+      ]
+    },
+    "en": {
+      "tagline": "Check a crop disease name you were told and see how that kind of pathogen is really handled",
+      "description": "Heard a disease name from a friend, a photo app or an AI chatbot? Look it up in Fieldwise to check what it is and how this kind of pathogen is really handled. Search by name, or browse by where the problem shows (leaves, fruit, flowers, stem, roots, seedlings, whole plant) and what it looks like, across 225 disease and pathogen records, with those reported in Malaysia marked. Fungi, bacteria, viruses, nematodes and other pathogens are handled differently, so each type has its own handling guide on what works and what does not. Every claim is sourced (925 citations), and it works offline after the first visit.",
+      "features": [
+        "Search a disease name, or browse by plant part and symptom",
+        "225 disease and pathogen records, with those reported in Malaysia marked",
+        "Each disease: what to do, how to recognise it, and the evidence",
+        "Handling guides by pathogen type, plus a check for causes that are not disease",
+        "925 cited sources; works offline"
+      ]
+    },
+    "ms": {
+      "tagline": "Semak nama penyakit tanaman yang diberitahu kepada anda dan lihat cara sebenar patogen itu dikendalikan",
+      "description": "Dengar nama penyakit daripada kawan, aplikasi foto atau chatbot AI? Cari di Fieldwise untuk menyemak apakah penyakit itu dan cara sebenar patogen jenis ini dikendalikan. Cari mengikut nama, atau semak imbas mengikut tempat masalah dilihat (daun, buah, bunga, batang, akar, anak benih, seluruh pokok) dan rupanya, merangkumi 225 rekod penyakit dan patogen, dengan yang dilaporkan di Malaysia ditanda. Kulat, bakteria, virus, nematod dan patogen lain dikendalikan secara berbeza, jadi setiap jenis ada panduan pengendalian tentang apa yang berkesan dan apa yang tidak. Setiap maklumat ada sumbernya (925 rujukan), dan boleh digunakan tanpa internet selepas dibuka sekali.",
+      "features": [
+        "Cari nama penyakit, atau semak imbas mengikut bahagian pokok dan simptom",
+        "225 rekod penyakit dan patogen, yang dilaporkan di Malaysia ditanda",
+        "Setiap penyakit: tindakan, cara mengenal pasti dan bukti",
+        "Panduan pengendalian mengikut jenis patogen, serta semakan punca yang bukan penyakit",
+        "925 rujukan bersumber; boleh digunakan tanpa internet"
+      ]
+    },
+    "demo": null
   }
 ]
