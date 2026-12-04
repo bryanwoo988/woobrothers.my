@@ -1187,13 +1187,12 @@ drawTheme();apply();route();loadApps();
 </script>
 <script>
 /* ---------- new-app notifications (web push, worker in push/) ----------
-   A slim bar at the top of the home page. It goes away for good once notifications are
-   on, or once the visitor closes it (✕). iPhone: works only from the Home Screen (iOS 16.4+),
+   A slim bar at the top of the home page, shown to everyone who has not turned them on.
+   ✕ hides it only until the site is opened again. iPhone: works only from the Home Screen (iOS 16.4+),
    so in Safari the button shows the Add-to-Home-Screen steps instead. */
 (()=>{
 const PUSH="https://woobrothers-push.hockhynnwoo.workers.dev";
 const KEY="BAY2-4GeyUogvlGb-SJWT5_B-ZeVmxC8KzPFx7U-MJtPdidZA5jU-BQ7KpuDDhsKKETvQWRoxw_wdLcvyswVYFU";
-const HIDE="wb-nbar-closed";
 const NT={
 zh:{msg:"有新 App 时通知我",sub:"有新的免费 App 上架时才通知",on:"开启",x:"不用了",done:"通知已开启",doneSub:"有新 App 时你会收到通知",
  offMsg:"🔔 通知已开启 ·",offBtn:"关闭通知",offDone:"通知已关闭，以后不会再收到。",fail:"没开成功，请稍后再试",wait:"请稍等…",iosSub:"iPhone 要先加到主屏幕",
@@ -1211,7 +1210,7 @@ const standalone=navigator.standalone===true||matchMedia("(display-mode: standal
 const supported="serviceWorker" in navigator&&"PushManager" in window&&"Notification" in window;
 const iosSafari=ios&&!standalone;
 let sub=null,known=false,busy=false,state="ask",closed=false;
-try{closed=localStorage.getItem(HIDE)==="1"}catch(e){}
+try{localStorage.removeItem("wb-nbar-closed")}catch(e){} // from the first version, which hid it for good
 const key=()=>{const b=atob(KEY.replace(/-/g,"+").replace(/_/g,"/"));return Uint8Array.from(b,c=>c.charCodeAt(0))};
 const post=(path,body)=>fetch(PUSH+path,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(body)}).then(r=>{if(!r.ok)throw new Error(r.status)});
 function line(a,b){msg.replaceChildren(a);if(b){const s=document.createElement("small");s.textContent=b;msg.append(s)}}
@@ -1253,10 +1252,9 @@ noffBtn.addEventListener("click",async()=>{
   try{await sub.unsubscribe()}catch(e){}
   post("/unsubscribe",{endpoint:ep}).catch(()=>{});
   sub=null;offDone.v=true;closed=true;state="gone";busy=false;
-  try{localStorage.setItem(HIDE,"1")}catch(e){}
   gcSend({path:"notify-off",title:"Notifications off",event:true});draw();
 });
-x.addEventListener("click",()=>{closed=true;state="gone";try{localStorage.setItem(HIDE,"1")}catch(e){}gcSend({path:"notify-closed",title:"Notification bar closed",event:true});draw()});
+x.addEventListener("click",()=>{closed=true;state="gone";gcSend({path:"notify-closed",title:"Notification bar closed",event:true});draw()});
 /* Language change: redraw, and tell the worker which language this phone now reads. */
 let sentLang=null;
 window.notifyLang=()=>{draw();if(sub&&sentLang!==lang){sentLang=lang;post("/subscribe",{sub:sub.toJSON(),lang}).catch(()=>{})}};
