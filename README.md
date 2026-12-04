@@ -78,11 +78,11 @@ Woo Brothers 农业 App 网站。免费、非营利。
 
 ## 新 App 通知（推送）
 
-网站底部有「🔔 有新 App 时通知我」。开了通知的手机，在 `apps.json` 出现新 App 后 5 分钟内会收到通知（中文、英文、马来文各自的）。
+首页最上面有一条「🔔 有新 App 时通知我」横条（开了通知或按 ✕ 后不再出现）。开了通知的人在页面底部有「关闭通知」。开了通知的手机，在 `apps.json` 出现新 App 后 5 分钟内会收到通知（中文、英文、马来文各自的）。
 
 - 推送服务在 `push/`，跑在 Bryan 的 Cloudflare（Workers 免费方案）：`woobrothers-push.hockhynnwoo.workers.dev`。
 - 只发**新 App**。同一个 App 只发一次；改旧 App 不会发。一次加 4 个以上只发一条汇总。
 - **加新 App 前先问 Bryan 要不要发通知**。不要发就在那个 App 加 `"notify": false`。
 - iPhone 要 iOS 16.4 以上，并且先把网站「添加到主屏幕」、从主屏幕打开再按「开启通知」。Android 直接按就可以。
-- GoatCounter 事件：`notify-on`、`notify-off`、`push-open-<id>`（从通知点进来）。
+- GoatCounter 事件：`notify-on`、`notify-off`、`notify-closed`（按了横条的 ✕）、`push-open-<id>`（从通知点进来）。
 - 改推送服务：`cd push && npm test && npx wrangler deploy`。密钥（VAPID 私钥、ADMIN_KEY、INTERNAL_KEY）只存在 Cloudflare 的 secrets 里，不在仓库。
