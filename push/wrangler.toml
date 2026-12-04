@@ -1,0 +1,22 @@
+name = "woobrothers-push"
+main = "src/index.js"
+compatibility_date = "2025-09-01"
+
+# Every 5 minutes: look at apps.json for apps nobody has been told about yet.
+[triggers]
+crons = ["*/5 * * * *"]
+
+[[kv_namespaces]]
+binding = "KV"
+id = "d2b6c4891d314bb98055262a21659942"
+
+# The worker calls itself to send to many phones at the same time (see deliver()).
+[[services]]
+binding = "SELF"
+service = "woobrothers-push"
+
+[vars]
+ALLOW_ORIGINS = "https://woobrothers.my,https://www.woobrothers.my"
+VAPID_SUBJECT = "https://woobrothers.my"
+VAPID_PUBLIC_KEY = "BAY2-4GeyUogvlGb-SJWT5_B-ZeVmxC8KzPFx7U-MJtPdidZA5jU-BQ7KpuDDhsKKETvQWRoxw_wdLcvyswVYFU"
+# Secrets (wrangler secret put): VAPID_PRIVATE_KEY, INTERNAL_KEY, ADMIN_KEY
