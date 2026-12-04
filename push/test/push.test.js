@@ -150,3 +150,15 @@ test('selftest via admin endpoint', async () => {
   const j = await r.json();
   assert.equal(j.sent, 30);
 });
+
+test('an app marked notify:false is recorded but not announced', async () => {
+  const env = makeEnv(); const p = phone(0);
+  await handle(post('/subscribe', {sub: p.sub, lang: 'en'}), env);
+  await env.KV.put('known', '["a"]');
+  let sent = 0;
+  const apps = [{id: 'a', name: 'A'}, {id: 'q', name: 'Quiet', notify: false}];
+  const o = {getApps: async () => new Response(JSON.stringify(apps)), post: async () => { sent++; return new Response(null, {status: 201}); }};
+  assert.deepEqual(await checkNewApps(env, o), {fresh: 0, silent: ['q']});
+  assert.equal(sent, 0);
+  assert.deepEqual(JSON.parse(await env.KV.get('known')), ['a', 'q']);
+});

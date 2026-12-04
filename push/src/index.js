@@ -220,10 +220,14 @@ async function checkNewApps(env, opts){
     return {first: ids.length};
   }
   const known = new Set(JSON.parse(knownRaw));
-  const fresh = apps.filter(a => a && typeof a.id === 'string' && !known.has(a.id));
-  if(!fresh.length) return {fresh: 0};
+  const added = apps.filter(a => a && typeof a.id === 'string' && !known.has(a.id));
+  if(!added.length) return {fresh: 0};
+  /* An app marked "notify": false in apps.json is recorded as known but not announced
+     (Bryan decides for each new app whether a notification goes out). */
+  const fresh = added.filter(a => a.notify !== false);
   /* Recorded before sending: a failed or repeated run must never announce the same app twice. */
   await env.KV.put('known', JSON.stringify([...new Set([...known, ...ids])]));
+  if(!fresh.length) return {fresh: 0, silent: added.map(a => a.id)};
   const subs = await allSubs(env);
   const rounds = fresh.length > MAX_SINGLE ? [summaryMessages(fresh.length)] : fresh.map(appMessages);
   let total = {...ZERO};

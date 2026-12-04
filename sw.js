@@ -94,3 +94,27 @@ self.addEventListener("fetch", e => {
     e.respondWith(staleWhileRevalidate(e));
   }
 });
+
+// New-app notifications (sent by the push worker in push/). The message is {title, body, url, tag}.
+self.addEventListener("push", e => {
+  let m = {};
+  try { m = e.data ? e.data.json() : {}; } catch (_) {}
+  e.waitUntil(self.registration.showNotification(m.title || "Woo Brothers", {
+    body: m.body || "",
+    icon: "img/brand/icon-192.png",
+    badge: "img/brand/favicon-32.png",
+    tag: m.tag || "wb",
+    data: { url: m.url || "/" }
+  }));
+});
+
+self.addEventListener("notificationclick", e => {
+  e.notification.close();
+  let url = self.location.origin + "/";
+  try { const u = new URL(e.notification.data.url, self.location.origin); if (u.origin === self.location.origin) url = u.href; } catch (_) {}
+  e.waitUntil(clients.matchAll({ type: "window", includeUncontrolled: true }).then(list => {
+    const open = list.find(c => new URL(c.url).origin === self.location.origin);
+    if (open) return open.navigate(url).then(c => (c || open).focus()).catch(() => open.focus());
+    return clients.openWindow(url);
+  }));
+});
