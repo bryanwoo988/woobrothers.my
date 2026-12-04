@@ -201,6 +201,16 @@ body.loading #appGrid{min-height:100vh}
 .shareband p{color:var(--muted);font-size:15px}
 .shareband .url{font:500 15px var(--font-data);user-select:all}
 .shareband .cacts{margin-top:4px}
+/* New-app notifications */
+.notifyband{background:var(--surface);border-top:1px solid var(--line);padding-block:0}
+.notifyband .wrap{padding-block:28px;display:flex;flex-direction:column;gap:10px}
+.notifyband p,.notifyband ol{max-width:640px}
+.notifyband h2{font-size:22px}
+.notifyband p{color:var(--muted);font-size:15px}
+.notifyband .nacts{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:4px}
+.notifyband ol{color:var(--muted);font-size:15px;padding-left:20px;display:flex;flex-direction:column;gap:4px}
+body.loading .notifyband{display:none}
+.notifyband[hidden]{display:none}
 footer{background:var(--deep);color:var(--on-deep-2);font-size:14px}
 footer .wrap{padding-block:28px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
 
@@ -627,6 +637,12 @@ html.lp-open{overflow:hidden}
   </div>
 </main>
 
+<section class="notifyband" id="notifyBand" aria-labelledby="notifyTitle" hidden><div class="wrap">
+  <h2 id="notifyTitle"></h2>
+  <p id="notifyText"></p>
+  <ol id="notifySteps" hidden></ol>
+  <div class="nacts"><button class="btn primary sm" id="notifyBtn" type="button" hidden></button></div>
+</div></section>
 <section class="shareband" aria-labelledby="shareTitle"><div class="wrap">
   <div class="qr"><img src="img/qr-woobrothers.svg" width="116" height="116" alt="QR code: woobrothers.my"></div>
   <div class="txt">
@@ -1111,6 +1127,7 @@ function apply(){
   $("toTop").setAttribute("aria-label",d.toTop);$("toTop").title=d.toTop;
   $("bandCount").textContent=d.bandCount(APPS.length);
   drawProbs();drawDir();if(current)drawDetail();
+  if(window.notifyLang)notifyLang();
 }
 $("langBtn").addEventListener("click",()=>{
   lang=ORDER[(ORDER.indexOf(lang)+1)%ORDER.length];
@@ -1156,6 +1173,70 @@ document.querySelectorAll(".copy").forEach(b=>b.addEventListener("click",()=>{
 }));
 
 drawTheme();apply();route();loadApps();
+</script>
+<script>
+/* ---------- new-app notifications (web push, worker in push/) ----------
+   iPhone: works only once the site is added to the Home Screen (iOS 16.4+) and opened from there. */
+(()=>{
+const PUSH="https://woobrothers-push.hockhynnwoo.workers.dev";
+const KEY="BAY2-4GeyUogvlGb-SJWT5_B-ZeVmxC8KzPFx7U-MJtPdidZA5jU-BQ7KpuDDhsKKETvQWRoxw_wdLcvyswVYFU";
+const NT={
+zh:{title:"🔔 有新 App 时通知我",text:"有新的免费 App 上架时，手机会收到一条通知。只发新 App，不发广告。",on:"开启通知",off:"关闭通知",
+ onTitle:"🔔 通知已开启",onText:"有新 App 时你会收到通知。",denied:"通知被关掉了。请到手机的「设置」里允许这个网站发通知，再回来按一次。",
+ iosText:"iPhone 要先把网站加到主屏幕，才能收到通知：",ios:["在 Safari 按下面的「分享」按钮 ⬆️","选「添加到主屏幕」","从主屏幕打开 Woo Brothers，再按这里的「开启通知」"],
+ fail:"没开成功，请稍后再试。",wait:"请稍等…"},
+en:{title:"🔔 Tell me when there's a new app",text:"Get one notification on your phone when a new free app comes out. New apps only, no ads.",on:"Turn on notifications",off:"Turn off",
+ onTitle:"🔔 Notifications are on",onText:"You'll get a notification when a new app comes out.",denied:"Notifications are blocked. Allow them for this site in your phone's Settings, then come back and tap again.",
+ iosText:"On iPhone, add the site to your Home Screen first:",ios:["In Safari, tap the Share button ⬆️","Choose “Add to Home Screen”","Open Woo Brothers from the Home Screen and tap “Turn on notifications” here"],
+ fail:"That didn't work. Please try again later.",wait:"One moment…"},
+ms:{title:"🔔 Beritahu saya bila ada aplikasi baharu",text:"Terima satu pemberitahuan apabila aplikasi percuma baharu dilancarkan. Aplikasi baharu sahaja, tiada iklan.",on:"Hidupkan pemberitahuan",off:"Matikan",
+ onTitle:"🔔 Pemberitahuan dihidupkan",onText:"Anda akan diberitahu apabila ada aplikasi baharu.",denied:"Pemberitahuan disekat. Benarkan untuk laman ini dalam Tetapan telefon, kemudian kembali dan ketik semula.",
+ iosText:"Di iPhone, tambah laman ini ke Skrin Utama dahulu:",ios:["Dalam Safari, ketik butang Kongsi ⬆️","Pilih “Tambah ke Skrin Utama”","Buka Woo Brothers dari Skrin Utama dan ketik “Hidupkan pemberitahuan” di sini"],
+ fail:"Tidak berjaya. Sila cuba sebentar lagi.",wait:"Sebentar…"}};
+const band=$("notifyBand"),btn=$("notifyBtn"),title=$("notifyTitle"),text=$("notifyText"),steps=$("notifySteps");
+const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+const standalone=navigator.standalone===true||matchMedia("(display-mode: standalone)").matches;
+const supported="serviceWorker" in navigator&&"PushManager" in window&&"Notification" in window;
+let sub=null,busy=false,note="";
+const key=()=>{const b=atob(KEY.replace(/-/g,"+").replace(/_/g,"/"));return Uint8Array.from(b,c=>c.charCodeAt(0))};
+const post=(path,body)=>fetch(PUSH+path,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(body)}).then(r=>{if(!r.ok)throw new Error(r.status)});
+function draw(){
+  const d=NT[lang]||NT.en;
+  steps.hidden=true;btn.hidden=false;btn.disabled=busy;
+  if(!supported&&!(ios&&!standalone)){band.hidden=true;return}
+  band.hidden=false;
+  if(ios&&!standalone){title.textContent=d.title;text.textContent=d.iosText;btn.hidden=true;steps.hidden=false;
+    steps.replaceChildren(...d.ios.map(t=>{const li=document.createElement("li");li.textContent=t;return li}));return}
+  if(sub){title.textContent=d.onTitle;text.textContent=d.onText;btn.textContent=busy?d.wait:d.off;btn.className="btn line sm";return}
+  title.textContent=d.title;btn.className="btn primary sm";btn.textContent=busy?d.wait:d.on;
+  text.textContent=Notification.permission==="denied"?d.denied:note||d.text;
+}
+async function turnOn(){
+  busy=true;note="";draw();
+  try{
+    if(await Notification.requestPermission()!=="granted")throw 0;
+    const reg=await navigator.serviceWorker.ready;
+    const s=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:key()});
+    await post("/subscribe",{sub:s.toJSON(),lang});
+    sub=s;gcSend({path:"notify-on",title:"Notifications on",event:true});
+  }catch(e){if(Notification.permission!=="denied")note=(NT[lang]||NT.en).fail}
+  busy=false;draw();
+}
+async function turnOff(){
+  busy=true;draw();
+  try{const ep=sub.endpoint;await sub.unsubscribe();sub=null;post("/unsubscribe",{endpoint:ep}).catch(()=>{});gcSend({path:"notify-off",title:"Notifications off",event:true})}catch(e){}
+  busy=false;draw();
+}
+btn.addEventListener("click",()=>{if(!busy)(sub?turnOff:turnOn)()});
+/* Language change: redraw, and tell the worker which language this phone now reads. */
+let sentLang=null;
+window.notifyLang=()=>{draw();if(sub&&sentLang!==lang){sentLang=lang;post("/subscribe",{sub:sub.toJSON(),lang}).catch(()=>{})}};
+if(supported&&location.protocol!=="file:")navigator.serviceWorker.ready.then(r=>r.pushManager.getSubscription()).then(s=>{sub=s;sentLang=null;window.notifyLang()}).catch(()=>{});
+draw();
+/* Opened from a notification: count it, then drop the marker from the address. */
+const m=location.search.match(/[?&]from=push-([\w-]+)/);
+if(m){gcSend({path:"push-open-"+m[1],title:"Opened from notification: "+m[1],event:true});history.replaceState(null,"",location.pathname+location.hash)}
+})();
 </script>
 <script>
 /* Offline cache (sw.js): repeat visits open from the phone, and the directory still works with no signal. */

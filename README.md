@@ -37,6 +37,7 @@ Woo Brothers 农业 App 网站。免费、非营利。
 | `author` | 谁做的：`"bryan"`（Bryan Woo）或 `"stanley"`（Stanley Woo）。卡片名字下面和详情页会显示「开发者」，搜索名字也找得到。要加新的开发者，在 `index.html` 的 `AUTHORS` 里加一行 | `"stanley"` |
 | `logo` / `cover` | 图片路径；没有就写 `null` | `"img/myapp-logo.webp"` |
 | `cover` 多张 | 放几张图片就会自动轮播（每 5 秒换一张，也可以左右滑） | `["img/myapp-cover.webp", "img/myapp-cover-2.webp"]` |
+| `notify` | 可选。写 `false` 就**不**发「新 App」通知给订阅的手机；不写就会发（加进网站后 5 分钟内）。每次加新 App 前先问 Bryan 要不要发 | `false` |
 | `languages` | 支持的语言 | `["BM", "EN", "华"]` |
 | `keywords` | 额外搜索关键字，用空格分开 | `"rain hujan 下雨"` |
 | `screenshots` | 截图路径列表，可以空 `[]` | `["img/myapp-1.webp"]` |
@@ -74,3 +75,14 @@ Woo Brothers 农业 App 网站。免费、非营利。
 - App 图片全部用 WebP；logo 和封面要到画面里才下载（`loading="lazy"`）。
 - 封面和截图有两种大小：手机和电脑屏幕够用小图时就下载 `img/sm/` 里的小图（封面 720 宽、截图 540 宽，大约是原图的一半），屏幕很清晰时才下载原图。小图不见了会自动改用原图。
 - 离线缓存（`sw.js`）：网页和 `apps.json` 先上网拿最新的，断网或超过 1 秒就先用手机里存的（新的下载完会存起来，下次打开就是新的）；字体和图片存在手机里，第二次打开几乎立刻出来。平常更新 app 资料或图片**不用改** `sw.js`；只有 `PRECACHE` 列表里的文件改名时，才把 `VERSION` 加 1。
+
+## 新 App 通知（推送）
+
+网站底部有「🔔 有新 App 时通知我」。开了通知的手机，在 `apps.json` 出现新 App 后 5 分钟内会收到通知（中文、英文、马来文各自的）。
+
+- 推送服务在 `push/`，跑在 Bryan 的 Cloudflare（Workers 免费方案）：`woobrothers-push.hockhynnwoo.workers.dev`。
+- 只发**新 App**。同一个 App 只发一次；改旧 App 不会发。一次加 4 个以上只发一条汇总。
+- **加新 App 前先问 Bryan 要不要发通知**。不要发就在那个 App 加 `"notify": false`。
+- iPhone 要 iOS 16.4 以上，并且先把网站「添加到主屏幕」、从主屏幕打开再按「开启通知」。Android 直接按就可以。
+- GoatCounter 事件：`notify-on`、`notify-off`、`push-open-<id>`（从通知点进来）。
+- 改推送服务：`cd push && npm test && npx wrangler deploy`。密钥（VAPID 私钥、ADMIN_KEY、INTERNAL_KEY）只存在 Cloudflare 的 secrets 里，不在仓库。
