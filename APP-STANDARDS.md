@@ -167,4 +167,15 @@ App 开着的时候如果服务器上有新版本，要出现提示「有新版�
 | `tagline` | 三种语言各一句，短而清楚，说这个 App 帮农友做什么 |
 | 小图 | 上传图片后运行 `python3 tools/make-small-images.py`，在 `img/sm/` 做好手机用的小图。忘了做也能显示，只是慢一点 |
 
-> 首页三部手机轮播是新首页设计的一部分，新设计上线后生效。
+## 7. 每个 App 都要连回 woobrothers.my
+
+每个 App 都放一个回到 woobrothers.my 的连结，让 Google 知道这些 App 都属于 Woo Brothers。47 个 App 都连回来，搜索「Woo Brothers」「woobrothers」时网站才更容易排在前面。
+
+### 怎么做
+
+- 放在 App 的**设置页或关于页**（和第 3 节的二维码、版本放在一起），文字写 **「Woo Brothers · woobrothers.my」**，连到 `https://woobrothers.my/`。
+- 用普通的 `<a href="https://woobrothers.my/">` 连结，不要只放图片，也不要用按钮加程序跳转（Google 看不到）。
+- 不要加 `rel="nofollow"`。
+- 三种语言都用同一个名字「Woo Brothers」，不要翻译。
+- App 的网页 `<title>` 或 `description` 里可以提一次 “by Woo Brothers”。
+

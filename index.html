@@ -3,8 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Woo Brothers</title>
-<meta name="description" content="Woo Brothers: free farm apps for farmers and growers in Malaysia. Non-profit, nothing for sale.">
+<title>Woo Brothers (woobrothers) · Free farm apps for Malaysia · 免费农业 App</title>
+<meta name="description" content="Woo Brothers (woobrothers.my): 47 free farm apps for farmers and growers in Malaysia — weather, pests, durian, oil palm, soil. Aplikasi pertanian percuma. 免费农业 App。Non-profit, nothing for sale.">
+<link rel="canonical" href="https://woobrothers.my/">
+<!-- Tells search engines this site is "Woo Brothers" (also written woobrothers), so the name shows with the result. -->
+<script type="application/ld+json">
+[{"@context":"https://schema.org","@type":"WebSite","name":"Woo Brothers","alternateName":["woobrothers","Woo Brothers Malaysia","woobrothers.my"],"url":"https://woobrothers.my/","inLanguage":["en","ms","zh-Hans"]},
+ {"@context":"https://schema.org","@type":"Organization","name":"Woo Brothers","alternateName":"woobrothers","url":"https://woobrothers.my/","logo":"https://woobrothers.my/img/brand/icon-512.png","description":"Free, non-profit farm apps for farmers and growers in Malaysia.","areaServed":{"@type":"Country","name":"Malaysia"},"founder":[{"@type":"Person","name":"Bryan Woo"},{"@type":"Person","name":"Stanley Woo"}]}]
+</script>
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" href="img/brand/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -17,7 +23,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Woo Brothers">
 <meta property="og:url" content="https://woobrothers.my/">
-<meta property="og:title" content="Woo Brothers · Free farm apps">
+<meta property="og:title" content="Woo Brothers (woobrothers) · Free farm apps for Malaysia">
 <meta property="og:description" content="Free, non-profit farm apps for growers in Malaysia. Aplikasi pertanian percuma. 免费农业 App。">
 <meta property="og:image" content="https://woobrothers.my/img/brand/og-image.jpg?v=2">
 <meta property="og:image:secure_url" content="https://woobrothers.my/img/brand/og-image.jpg?v=2">
@@ -28,6 +34,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://woobrothers.my/img/brand/og-image.jpg?v=2">
 <!-- Start downloading the app list straight away, in parallel with the page. -->
+<script>try{const l=localStorage.getItem("wb-lang");if(l&&l!=="en"){document.documentElement.classList.add("i18n-wait");setTimeout(()=>document.documentElement.classList.remove("i18n-wait"),2500)}}catch(e){}</script>
 <script>window.APPS_REQ=fetch("apps.json",{cache:"no-cache"}).catch(e=>e);</script>
 <link rel="preload" href="fonts/figtree-latin-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -422,6 +429,7 @@ svg.chart .sel{fill:color-mix(in srgb,var(--accent) 16%,transparent)}
 .lp-opts{display:grid;gap:10px}
 .lp-opts .btn{width:100%}
 html.lp-open,html.sheet-open{overflow:hidden}
+html.i18n-wait body{visibility:hidden}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -443,10 +451,10 @@ html.lp-open,html.sheet-open{overflow:hidden}
   <div class="wrap">
     <a class="brand" href="#home" aria-label="Woo Brothers"><i><img src="img/brand/emblem-108.webp" width="26" height="26" alt=""></i>Woo Brothers</a>
     <nav class="nav" aria-label="Main">
-      <a href="#home" id="navHome" data-i18n="navHome"></a>
-      <a href="#apps" id="navApps" data-i18n="navApps"></a>
-      <a href="#why" data-i18n="navAbout"></a>
-      <a href="#faq" data-i18n="navFaq"></a>
+      <a href="#home" id="navHome" data-i18n="navHome">Home</a>
+      <a href="#apps" id="navApps" data-i18n="navApps">App Directory</a>
+      <a href="#why" data-i18n="navAbout">About us</a>
+      <a href="#faq" data-i18n="navFaq">FAQ</a>
     </nav>
     <button class="sq" id="langBtn" type="button" aria-label="Language"></button>
     <button class="sq" id="lookBtn" type="button" aria-haspopup="dialog" aria-controls="sheet" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor"/></svg></button>
@@ -462,13 +470,13 @@ html.lp-open,html.sheet-open{overflow:hidden}
     </div>
     <div class="wrap hgrid">
       <div>
-        <span class="chip" data-i18n="heroChip"></span>
+        <span class="chip" data-i18n="heroChip">Malaysia · Non-profit</span>
         <div class="ttl">
           <div class="appicon"><img src="img/brand/emblem-108.webp" width="70" height="70" alt=""></div>
-          <h1 data-i18n-html="h1"></h1>
+          <h1 data-i18n-html="h1">Farm apps,<br><span class="hl">all free</span></h1>
         </div>
-        <p class="lead" id="lead"></p>
-        <div class="cta"><a class="btn" href="#homeApps"><span data-i18n="ctaAll"></span><span aria-hidden="true">↓</span></a><a class="btn ghost" href="#why" data-i18n="ctaWho"></a></div>
+        <p class="lead" id="lead">Weather, pests, durian, oil palm, soil… 47 useful farm apps in English, Bahasa Malaysia and Chinese. Open and use them straight away: no sign-up, no fees.</p>
+        <div class="cta"><a class="btn" href="#homeApps"><span data-i18n="ctaAll">See all apps</span><span aria-hidden="true">↓</span></a><a class="btn ghost" href="#why" data-i18n="ctaWho">Who we are</a></div>
       </div>
       <div class="fan" id="fan"><a class="ph"><img class="on" alt=""><img alt=""></a><a class="ph"><img class="on" alt=""><img alt=""></a><a class="ph"><img class="on" alt=""><img alt=""></a><div class="fancap" id="fancap" aria-live="off"></div></div>
     </div>
@@ -476,68 +484,68 @@ html.lp-open,html.sheet-open{overflow:hidden}
 
   <div class="wrap">
     <div class="nums">
-      <div><small data-i18n="numApps"></small><b class="hl" id="numApps">47</b></div>
-      <div><small data-i18n="numCost"></small><b>RM <span class="hl">0</span></b></div>
-      <div><small data-i18n="numLangs"></small><b class="hl">3</b></div>
+      <div><small data-i18n="numApps">Apps</small><b class="hl" id="numApps">47</b></div>
+      <div><small data-i18n="numCost">Cost</small><b>RM <span class="hl">0</span></b></div>
+      <div><small data-i18n="numLangs">Languages</small><b class="hl">3</b></div>
     </div>
   </div>
 
   <section id="homeApps"><div class="wrap">
-    <div class="head"><span class="chip" data-i18n="navApps"></span><h2 data-i18n="listTitle"></h2></div>
+    <div class="head"><span class="chip" data-i18n="navApps">App Directory</span><h2 data-i18n="listTitle">Find an app you can use</h2></div>
     <div class="filters" id="homeFilters" role="group" aria-label="Category"></div>
     <div class="list" id="homeList"></div>
     <div class="more"><a class="btn ghost" href="#apps" id="homeMore"></a></div>
   </div></section>
 
   <section id="why" style="padding-top:20px"><div class="wrap">
-    <div class="head"><span class="chip" data-i18n="navAbout"></span></div>
+    <div class="head"><span class="chip" data-i18n="navAbout">About us</span></div>
     <div class="why">
-      <blockquote data-i18n-html="whyQuote"></blockquote>
+      <blockquote data-i18n-html="whyQuote">“Good technology should not be only for <span class="hl">big companies</span>.”</blockquote>
       <div>
-        <p data-i18n="why1"></p>
-        <p data-i18n="why2"></p>
-        <p data-i18n="why3"></p>
+        <p data-i18n="why1">We are a group of friends who care about farming. In our spare time we build farm apps and share them with farmers and growers who need them. No fees. Nothing for sale.</p>
+        <p data-i18n="why2">Farming supports many families in Malaysia. But many good farm tools are costly and hard to use, so small growers rarely get to use them. We turn the technology we know into simple, useful tools and give them free to the people who need them.</p>
+        <p data-i18n="why3">This is not a business, and it is not a hobby we take lightly. We build every app with care, because when every grower understands their own land, farming in Malaysia gets better for everyone.</p>
         <div class="who"><div><b>Bryan Woo</b><span id="cntBryan"></span></div><div><b>Stanley Woo</b><span id="cntStanley"></span></div></div>
       </div>
     </div>
   </div></section>
 
   <section id="problems" style="padding-top:20px"><div class="wrap">
-    <div class="head"><span class="chip" data-i18n="probLabel"></span><h2 data-i18n="probTitle"></h2></div>
-    <div class="probs" id="probs"></div>
+    <div class="head"><span class="chip" data-i18n="probLabel">What we see</span><h2 data-i18n="probTitle">Farmers want to use technology, but are often shut out</h2></div>
+    <div class="probs" id="probs"><div class="prob"><div class="q"><small>Problem 01</small><b>Too expensive</b><p>Many farm software tools need a monthly or yearly subscription that small growers cannot afford.</p></div><div class="s"><small>What we do</small><p>Every app is completely free. No subscription, no fees.</p></div></div><div class="prob"><div class="q"><small>Problem 02</small><b>Too complicated</b><p>Professional tools have busy screens and technical words. They are hard to use without training.</p></div><div class="s"><small>What we do</small><p>Big buttons and few technical words. You know where to look straight away.</p></div></div><div class="prob"><div class="q"><small>Problem 03</small><b>Language barrier</b><p>Most farm tools are in English only, which many farmers are not comfortable with.</p></div><div class="s"><small>What we do</small><p>Almost every app works in Bahasa Malaysia, English and Chinese.</p></div></div><div class="prob"><div class="q"><small>Problem 04</small><b>Data is hard to read</b><p>Satellite images and weather models give lots of data, but it is unclear what it means for your own farm.</p></div><div class="s"><small>What we do</small><p>We turn data into simple answers: which patch to check, and which forecast to trust.</p></div></div></div>
   </div></section>
 
   <section id="promise" style="padding-top:20px"><div class="wrap">
-    <div class="head"><span class="chip" data-i18n="promLabel"></span><h2 data-i18n-html="promTitle"></h2></div>
+    <div class="head"><span class="chip" data-i18n="promLabel">Our promise</span><h2 data-i18n-html="promTitle">Free, and done <span class="hl">properly</span></h2></div>
     <div class="proms">
-      <div class="prom"><i>01</i><h3 data-i18n="pr1t"></h3><p data-i18n="pr1"></p></div>
-      <div class="prom"><i>02</i><h3 data-i18n="pr2t"></h3><p data-i18n="pr2"></p></div>
-      <div class="prom"><i>03</i><h3 data-i18n="pr3t"></h3><p data-i18n="pr3"></p></div>
-      <div class="prom"><i>04</i><h3 data-i18n="pr4t"></h3><p data-i18n="pr4"></p></div>
+      <div class="prom"><i>01</i><h3 data-i18n="pr1t">Completely free</h3><p data-i18n="pr1">No fees, no subscriptions, no hidden charges. Now and later.</p></div>
+      <div class="prom"><i>02</i><h3 data-i18n="pr2t">Not a company</h3><p data-i18n="pr2">We sell no products, and we do not make money from these apps.</p></div>
+      <div class="prom"><i>03</i><h3 data-i18n="pr3t">Built with care</h3><p data-i18n="pr3">Not built for fun. Every app is made to truly help people who need it.</p></div>
+      <div class="prom"><i>04</i><h3 data-i18n="pr4t">Open data sources</h3><p data-i18n="pr4">Built on open data such as Copernicus satellites and Open-Meteo weather. Every source is clearly shown.</p></div>
     </div>
   </div></section>
 
   <section id="faq" style="padding-top:20px"><div class="wrap" style="max-width:780px">
-    <div class="head"><span class="chip" data-i18n="navFaq"></span><h2 data-i18n="faqTitle"></h2></div>
-    <div class="faq" id="faqList"></div>
+    <div class="head"><span class="chip" data-i18n="navFaq">FAQ</span><h2 data-i18n="faqTitle">Questions people ask</h2></div>
+    <div class="faq" id="faqList"><details open><summary>Is it really free?</summary><p>Yes. No subscription, no hidden charges, now and later.</p></details><details><summary>Do I need to sign up or download anything?</summary><p>No. Open it in your phone&#x27;s browser. You can also “Add to Home Screen” and open it like any other app.</p></details><details><summary>Does it work without internet?</summary><p>Many apps still open without internet once you have opened them before. Parts that need fresh weather or satellite data still need a connection.</p></details><details><summary>Which languages are there?</summary><p>Almost every app is in Bahasa Malaysia, English and Chinese; a few are in English and Chinese only. Each app&#x27;s page shows its languages.</p></details></div>
   </div></section>
 
   <section id="contact" style="padding-block:0"><div class="wrap">
     <div class="card">
-      <div><h3 data-i18n="contactTitle"></h3><p data-i18n="contactText"></p></div>
+      <div><h3 data-i18n="contactTitle">Have an idea, or want to help farmers with us?</h3><p data-i18n="contactText">If you also want to help farmers, or have suggestions for our apps, please get in touch. WhatsApp is the fastest way.</p></div>
       <div class="people">
         <div class="person">
           <div><b id="wa">+60 11-4001 5077</b><span>Bryan Woo</span></div>
           <div class="acts">
             <a class="btn sm" href="https://wa.me/601140015077" target="_blank" rel="noopener" data-gc-event="contact-whatsapp">WhatsApp</a>
-            <button class="btn sm ghost copy" type="button" data-copy="wa" data-i18n="copy"></button>
+            <button class="btn sm ghost copy" type="button" data-copy="wa" data-i18n="copy">Copy</button>
           </div>
         </div>
         <div class="person">
           <div><b id="wa2">+60 19-382 4740</b><span>Stanley Woo</span></div>
           <div class="acts">
             <a class="btn sm" href="https://wa.me/60193824740" target="_blank" rel="noopener" data-gc-event="contact-whatsapp-stanley">WhatsApp</a>
-            <button class="btn sm ghost copy" type="button" data-copy="wa2" data-i18n="copy"></button>
+            <button class="btn sm ghost copy" type="button" data-copy="wa2" data-i18n="copy">Copy</button>
           </div>
         </div>
       </div>
@@ -548,24 +556,24 @@ html.lp-open,html.sheet-open{overflow:hidden}
 <!-- ================= APP DIRECTORY ================= -->
 <main id="viewApps" hidden>
   <div class="wrap dir">
-    <span class="chip" data-i18n="navApps"></span>
-    <h1 data-i18n="dirTitle"></h1>
-    <p class="intro" data-i18n="dirText"></p>
+    <span class="chip" data-i18n="navApps">App Directory</span>
+    <h1 data-i18n="dirTitle">Our farm apps</h1>
+    <p class="intro" data-i18n="dirText">Search by keyword or filter by category. Every app is free to use.</p>
     <div class="toolbar">
       <label class="search" for="q">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
         <input id="q" type="search" autocomplete="off" aria-label="Search">
-        <button type="button" id="qClear" hidden data-i18n="clear"></button>
+        <button type="button" id="qClear" hidden data-i18n="clear">Clear</button>
       </label>
       <div class="filters" id="filters" role="group" aria-label="Category"></div>
     </div>
     <div class="result-line"><span id="resultCount" aria-live="polite"></span><label class="sortsel"><span id="sortLbl"></span><select id="sortSel"></select></label></div>
-    <div class="load-error" id="loadError" hidden role="alert"><h3 data-i18n="errTitle"></h3><p data-i18n="errText"></p><code id="errDetail"></code></div>
+    <div class="load-error" id="loadError" hidden role="alert"><h3 data-i18n="errTitle">Could not load the app list</h3><p data-i18n="errText">apps.json may have a formatting mistake. Check near the position below for a missing or extra comma, or curly quotes.</p><code id="errDetail"></code></div>
     <div class="list" id="appGrid"></div>
-    <div class="empty" id="emptyState" hidden><h3 data-i18n="emptyTitle"></h3><p data-i18n="emptyText"></p></div>
+    <div class="empty" id="emptyState" hidden><h3 data-i18n="emptyTitle">No matching apps</h3><p data-i18n="emptyText">Try another keyword, or choose "All".</p></div>
     <div class="soon">
-      <div><h3 data-i18n="soonTitle"></h3><p data-i18n="soonText"></p></div>
-      <a class="btn ghost" href="#contact"><span data-i18n="ctaContact"></span><span aria-hidden="true">→</span></a>
+      <div><h3 data-i18n="soonTitle">More apps on the way</h3><p data-i18n="soonText">We and our friends will keep building new farm apps. Have an idea or a need? Tell us.</p></div>
+      <a class="btn ghost" href="#contact"><span data-i18n="ctaContact">Contact us</span><span aria-hidden="true">→</span></a>
     </div>
   </div>
 </main>
@@ -573,7 +581,7 @@ html.lp-open,html.sheet-open{overflow:hidden}
 <!-- ================= APP DETAIL ================= -->
 <main id="viewApp" hidden>
   <div class="wrap">
-    <a class="back" href="#apps"><span aria-hidden="true">←</span><span data-i18n="navApps"></span></a>
+    <a class="back" href="#apps"><span aria-hidden="true">←</span><span data-i18n="navApps">App Directory</span></a>
     <div class="dhero" id="dHero">
       <div>
         <div class="idrow"><div class="dlogo" id="dLogo"></div><div><div class="cat" id="dCat"></div><h1 id="dName"></h1></div></div>
@@ -584,15 +592,15 @@ html.lp-open,html.sheet-open{overflow:hidden}
       </div>
       <div id="dCover"></div>
     </div>
-    <div class="dsec" id="shotsBox" hidden><h2 class="s" data-i18n="shots"></h2><div class="gallery" id="gallery"></div></div>
+    <div class="dsec" id="shotsBox" hidden><h2 class="s" data-i18n="shots">Screenshots</h2><div class="gallery" id="gallery"></div></div>
     <div class="dsec"><div class="two">
-      <div><h2 class="s" data-i18n="aboutApp"></h2><p class="desc" id="dDesc"></p></div>
-      <div id="featsBox"><h2 class="s" data-i18n="featsTitle"></h2><ul class="feats" id="dFeats"></ul></div>
+      <div><h2 class="s" data-i18n="aboutApp">About this app</h2><p class="desc" id="dDesc"></p></div>
+      <div id="featsBox"><h2 class="s" data-i18n="featsTitle">Features</h2><ul class="feats" id="dFeats"></ul></div>
     </div></div>
     <div class="dsec" id="demoBox" hidden>
       <h2 class="s" id="demoTitle"></h2>
       <div class="demo">
-        <div class="demo-head"><span data-i18n="sample"></span></div>
+        <div class="demo-head"><span data-i18n="sample">Example</span></div>
         <div class="cseg" id="demoChips" role="group"></div>
         <svg class="chart" id="demoChart" viewBox="0 0 360 180" role="img"></svg>
         <div class="legend" id="demoLegend"></div>
@@ -609,19 +617,19 @@ html.lp-open,html.sheet-open{overflow:hidden}
   <section class="share" aria-labelledby="shareTitle" style="padding-block:28px">
     <div class="qr"><img src="img/qr-woobrothers.svg" width="112" height="112" alt="QR code: woobrothers.my"></div>
     <div class="t">
-      <h2 id="shareTitle" data-i18n="shareTitle"></h2>
-      <p data-i18n="shareText"></p>
+      <h2 id="shareTitle" data-i18n="shareTitle">Share Woo Brothers</h2>
+      <p data-i18n="shareText">Scan the QR code with another phone to open the site, or send the link on WhatsApp.</p>
       <div class="url" id="shareUrl">woobrothers.my</div>
       <div class="acts">
-        <a class="btn sm" id="shareWa" href="https://wa.me/?text=https%3A%2F%2Fwoobrothers.my%2F" target="_blank" rel="noopener" data-gc-event="share-whatsapp"><span data-i18n="shareWa"></span></a>
-        <button class="btn sm ghost copy" type="button" data-copy="shareUrl" data-i18n="copyLink"></button>
+        <a class="btn sm" id="shareWa" href="https://wa.me/?text=https%3A%2F%2Fwoobrothers.my%2F" target="_blank" rel="noopener" data-gc-event="share-whatsapp"><span data-i18n="shareWa">Share on WhatsApp</span></a>
+        <button class="btn sm ghost copy" type="button" data-copy="shareUrl" data-i18n="copyLink">Copy link</button>
       </div>
     </div>
   </section>
 </div>
 <div class="noff" id="noff" hidden><div class="wrap"><span id="noffMsg"></span><button id="noffBtn" type="button"></button></div></div>
 <footer><div class="wrap">
-  <div><div class="b"><img src="img/brand/emblem-108.webp" alt="">Woo Brothers</div><small data-i18n="foot"></small></div>
+  <div><div class="b"><img src="img/brand/emblem-108.webp" alt="">Woo Brothers</div><small data-i18n="foot">© 2026 · Non-profit · Shared free</small></div>
   <div class="s">woobrothers.my</div>
 </div></footer>
 <button class="totop" id="toTop" type="button" aria-label="Back to top"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
@@ -629,10 +637,10 @@ html.lp-open,html.sheet-open{overflow:hidden}
 <div class="scrim" id="scrim" hidden></div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" tabindex="-1" hidden>
   <div class="grab" aria-hidden="true"></div>
-  <div class="hd"><h3 id="sheetTitle" data-i18n="look"></h3><button class="close" id="sheetX" type="button">✕</button></div>
+  <div class="hd"><h3 id="sheetTitle" data-i18n="look">Appearance</h3><button class="close" id="sheetX" type="button">✕</button></div>
   <div class="mseg" id="modeSeg" role="group"></div>
-  <div class="lk" data-i18n="lightLooks"></div><div class="looks" id="lightLooks"></div>
-  <div class="lk" data-i18n="darkLooks"></div><div class="looks" id="darkLooks"></div>
+  <div class="lk" data-i18n="lightLooks">Light theme</div><div class="looks" id="lightLooks"></div>
+  <div class="lk" data-i18n="darkLooks">Dark theme</div><div class="looks" id="darkLooks"></div>
 </div>
 <script>
 /* App data is in apps.json. Categories are below; a new category needs a new key here. The category chips follow this order. */
@@ -1097,6 +1105,12 @@ async function loadApps(){
   if(appsReady)fanShow(true);
 }
 
+/* Browser tab / search title: the app's name on its page, the directory name on #apps, otherwise the site title. */
+const HOME_TITLE=document.title;
+function setTitle(){
+  const a=current&&APPS.find(x=>x.id===current);
+  document.title=a?`${NM(a)} · Woo Brothers`:location.hash==="#apps"?`${T[lang].navApps} · Woo Brothers`:HOME_TITLE;
+}
 /* ---------- views: #home, #apps, #app-<id>; any other #id is a section of the home page ---------- */
 function route(){
   const h=location.hash.replace("#","");
@@ -1109,6 +1123,7 @@ function route(){
   $("navHome").removeAttribute("aria-current");$("navApps").removeAttribute("aria-current");
   (isHome?$("navHome"):$("navApps")).setAttribute("aria-current","page");
   if(isDetail){current=h.slice(4);drawDetail()}else{current=null;$("sticky").classList.remove("on")}
+  setTitle();
   const target=isHome&&h&&h!=="home"?$(h):null;
   if(target)requestAnimationFrame(()=>target.scrollIntoView());else window.scrollTo(0,0);
 }
@@ -1200,7 +1215,8 @@ function apply(){
   $("langBtn").textContent=d.pill;
   $("shareWa").href="https://wa.me/?text="+encodeURIComponent(d.shareMsg+" https://woobrothers.my/");
   $("toTop").setAttribute("aria-label",d.toTop);$("toTop").title=d.toTop;
-  drawHome();drawDir();drawLook();if(current)drawDetail();
+  drawHome();drawDir();drawLook();if(current)drawDetail();setTitle();
+  document.documentElement.classList.remove("i18n-wait");
   if(appsReady)fanShow(true);
   if(window.notifyLang)notifyLang();
 }

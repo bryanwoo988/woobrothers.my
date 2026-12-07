@@ -1,12 +1,12 @@
 {
   "name": "Woo Brothers",
   "short_name": "Woo Brothers",
-  "description": "Free farm apps for growers in Malaysia. Non-profit.",
+  "description": "Woo Brothers (woobrothers): free farm apps for growers in Malaysia. Non-profit.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#000000",
-  "theme_color": "#122E20",
+  "background_color": "#eef7f3",
+  "theme_color": "#0b7f62",
   "icons": [
     { "src": "img/brand/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
     { "src": "img/brand/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
