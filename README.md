@@ -9,7 +9,7 @@ Woo Brothers 农业 App 网站。免费、非营利。
 | `index.html` | 网站页面（首页、App 目录、App 详情页） |
 | `apps.json` | **所有 App 的资料**。加 App 只改这个文件 |
 | `img/` | logo、封面、截图 |
-| `img/sm/` | 封面和截图的小图，给手机和 App 卡片用。由 `tools/make-small-images.py` 自动生成，不要手动改 |
+| `img/sm/` | 封面和截图的小图，给手机、首页三部手机和 App 详情页用。由 `tools/make-small-images.py` 自动生成，不要手动改 |
 | `img/brand/` | 网站 logo、主屏幕图标、WhatsApp 分享图。`logo-source.png` 是原图 |
 | `favicon.ico` `apple-touch-icon.png` `site.webmanifest` | 浏览器图标和加到主屏幕的设定，不要删 |
 | `CNAME` | 域名 woobrothers.my，不要删 |
@@ -33,8 +33,8 @@ Woo Brothers 农业 App 网站。免费、非营利。
 | `ms.name` | 可选。App 在马来文界面里自己用的名字，网站选马来文时显示它；没有就显示英文名 | `"Sains Tanah"` |
 | `category` | 类别：`weather`（天气与气候）`field` `pest` `learn` `manage`。类别按钮按这个顺序排列 | `"weather"` |
 | `url` | App 网址；还没有就写 `null` | `"https://…"` |
-| `added` | 加进网站的日期（马来西亚时间）。用途：「最新在前 / 最旧在前」排序；详情页显示「上架日期」；7 天内加的 App 卡片上自动显示「新」标签。同一天的按 `apps.json` 里的先后，所以新 App 一律加在最后 | `"2026-10-22"` |
-| `author` | 谁做的：`"bryan"`（Bryan Woo）或 `"stanley"`（Stanley Woo）。卡片名字下面和详情页会显示「开发者」，搜索名字也找得到。要加新的开发者，在 `index.html` 的 `AUTHORS` 里加一行 | `"stanley"` |
+| `added` | 加进网站的日期（马来西亚时间）。用途：「最新在前 / 最旧在前」排序；详情页显示「上架日期」；7 天内加的 App 名字旁边自动显示「新」标签；首页列表显示最新的 8 个。同一天的按 `apps.json` 里的先后，所以新 App 一律加在最后 | `"2026-10-22"` |
+| `author` | 谁做的：`"bryan"`（Bryan Woo）或 `"stanley"`（Stanley Woo）。App 目录和详情页会显示「开发者」，首页「关于我们」会算出每人做了几个，搜索名字也找得到。要加新的开发者，在 `index.html` 的 `AUTHORS` 里加一行 | `"stanley"` |
 | `logo` / `cover` | 图片路径；没有就写 `null` | `"img/myapp-logo.webp"` |
 | `cover` 多张 | 放几张图片就会自动轮播（每 5 秒换一张，也可以左右滑） | `["img/myapp-cover.webp", "img/myapp-cover-2.webp"]` |
 | `notify` | 可选。写 `false` 就**不**发「新 App」通知给订阅的手机；不写就会发（加进网站后 5 分钟内）。每次加新 App 前先问 Bryan 要不要发 | `false` |
@@ -65,16 +65,31 @@ Woo Brothers 农业 App 网站。免费、非营利。
 网站用 GoatCounter 统计（不用 cookie，不追踪个人）：<https://woobrothers.goatcounter.com>
 
 - 页面浏览：首页记为 `/`，App 目录记为 `/apps`，每个 App 的详情页记为 `/app/<代号>`（也就是「查看详情」的次数）。
-- 按钮点击（Events）：`open-<代号>` 是「打开网站」，`share-whatsapp` 是分享按钮，`contact-whatsapp` 和 `contact-whatsapp-stanley` 是联系按钮。
+- 按钮点击（Events）：`open-<代号>` 是列表的「打开」或详情页的「打开 App」，`share-whatsapp` 是分享网站按钮，`share-app-<代号>` 是详情页的「分享」，`contact-whatsapp` 和 `contact-whatsapp-stanley` 是联系按钮。
 - 要统计新的按钮，在按钮上加 `data-gc-event="名字"` 就行。
 
 ## 速度
 
 - 字体放在 `fonts/`（自己托管，不连 Google Fonts）；中文用手机自带的系统字体，不用下载。
-- `apps.json` 在页面一开始就并行下载；下载完之前，App 目录显示灰色占位卡片，QR 分享区和页脚先隐藏。
+- `apps.json` 在页面一开始就并行下载；下载完之前，首页列表和 App 目录显示灰色占位行，QR 分享区和页脚先隐藏。
 - App 图片全部用 WebP；logo 和封面要到画面里才下载（`loading="lazy"`）。
 - 封面和截图有两种大小：手机和电脑屏幕够用小图时就下载 `img/sm/` 里的小图（封面 720 宽、截图 540 宽，大约是原图的一半），屏幕很清晰时才下载原图。小图不见了会自动改用原图。
 - 离线缓存（`sw.js`）：网页和 `apps.json` 先上网拿最新的，断网或超过 1 秒就先用手机里存的（新的下载完会存起来，下次打开就是新的）；字体和图片存在手机里，第二次打开几乎立刻出来。平常更新 app 资料或图片**不用改** `sw.js`；只有 `PRECACHE` 列表里的文件改名时，才把 `VERSION` 加 1。
+
+## 外观（颜色）
+
+右上角两个按钮：**华 / EN / BM** 按一下换语言；半黑半白的圆圈打开「外观」，可以选 自动 / 浅色 / 深色，再各选一个颜色（跟 Entomology App 一样）：
+
+- 浅色：经典、纸张、**薄荷**（默认）、薰衣草
+- 深色：**午夜**（默认）、纯黑 OLED、石板、葡萄
+
+选择存在手机里（`wb-look`），下次打开还是一样；以前按过旧的月亮按钮的人，会沿用当时的浅色或深色。颜色都在 `index.html` 开头的 `:root[data-palette=…]` 里。
+
+## 首页
+
+由上到下：通知横条 → 标题和三部手机（一个 App 的第 1、2、3 张截图，每 3 秒换下一个 App，最新的在前；截图少于 3 张的不出现；点手机进那个 App 的介绍页）→ 数字（App 数量 / RM 0 / 3 种语言）→ 最新 App 列表（可按类别筛选）→ 关于我们 → 我们看到的问题 → 我们的承诺 → 常见问题 → 联系 → 分享。
+
+列表的每一行：点 logo 或名字进 App 介绍页；点「打开」直接在新分页打开 App。
 
 ## 新 App 通知（推送）
 
