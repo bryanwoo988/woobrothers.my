@@ -13,6 +13,7 @@ Woo Brothers 农业 App 网站。免费、非营利。
 | `img/brand/` | 网站 logo、主屏幕图标、WhatsApp 分享图。`logo-source.png` 是原图 |
 | `favicon.ico` `apple-touch-icon.png` `site.webmanifest` | 浏览器图标和加到主屏幕的设定，不要删 |
 | `CNAME` | 域名 woobrothers.my，不要删 |
+| `robots.txt` `sitemap.xml` | 给 Google 等搜索引擎用，不要删 |
 
 ## 加一个新 App
 
@@ -90,6 +91,21 @@ Woo Brothers 农业 App 网站。免费、非营利。
 由上到下：通知横条 → 标题和三部手机（一个 App 的第 1、2、3 张截图，每 3 秒换下一个 App，最新的在前；截图少于 3 张的不出现；点手机进那个 App 的介绍页）→ 数字（App 数量 / RM 0 / 3 种语言）→ 最新 App 列表（可按类别筛选）→ 关于我们 → 我们看到的问题 → 我们的承诺 → 常见问题 → 联系 → 分享。
 
 列表的每一行：点 logo 或名字进 App 介绍页；点「打开」直接在新分页打开 App。
+
+## 搜索引擎（Google）
+
+- 网页标题写 「Woo Brothers (woobrothers) · Free farm apps for Malaysia · 免费农业 App」，开头有结构化资料（`application/ld+json`），告诉 Google 这个网站叫 Woo Brothers，也写作 woobrothers。
+- 网页里的文字先写好英文版本，所以 Google 不跑程序也看得到标题和介绍；用户选了华文或马来文，打开时会马上换成那个语言。**改 `index.html` 里 `T` 的英文文字时，HTML 里对应的英文也要一起改**（`data-i18n` 那些元素里面的字）。
+- `robots.txt` 和 `sitemap.xml` 给搜索引擎用。App 介绍页的网址是 `#app-代号`，Google 不把 `#` 后面当成独立网页，所以 sitemap 只有首页。
+- Google Search Console 由 Bryan 管理（2026-12-07 已验证，类型：整个域名 Domain property）：提交 `https://woobrothers.my/sitemap.xml`。
+- 验证靠 Hostinger 的 DNS 记录，**不要删**，删了 Google 就会取消验证。要是不见了，在 hPanel → Domains → woobrothers.my → DNS / Nameservers → Manage DNS records 照这样加回去：
+
+  | Type | Name | Value | TTL |
+  |---|---|---|---|
+  | TXT | `@` | `google-site-verification=_nbeBmpGaT5Q3AB9kPeVHBAi_OI93_6sMwhV8Mp3y0Q` | 14400 |
+
+  这串不是密码，公开也没关系（任何人都查得到 DNS 记录）。整个域名类型只能用 DNS 验证，放在网页里没有用。
+- 每个 App 都要连回 woobrothers.my（APP-STANDARDS 第 7 节）。
 
 ## 新 App 通知（推送）
 

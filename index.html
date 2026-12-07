@@ -3,8 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Woo Brothers</title>
-<meta name="description" content="Woo Brothers: free farm apps for farmers and growers in Malaysia. Non-profit, nothing for sale.">
+<title>Woo Brothers (woobrothers) · Free farm apps for Malaysia · 免费农业 App</title>
+<meta name="description" content="Woo Brothers (woobrothers.my): 47 free farm apps for farmers and growers in Malaysia — weather, pests, durian, oil palm, soil. Aplikasi pertanian percuma. 免费农业 App。Non-profit, nothing for sale.">
+<link rel="canonical" href="https://woobrothers.my/">
+<!-- Tells search engines this site is "Woo Brothers" (also written woobrothers), so the name shows with the result. -->
+<script type="application/ld+json">
+[{"@context":"https://schema.org","@type":"WebSite","name":"Woo Brothers","alternateName":["woobrothers","Woo Brothers Malaysia","woobrothers.my"],"url":"https://woobrothers.my/","inLanguage":["en","ms","zh-Hans"]},
+ {"@context":"https://schema.org","@type":"Organization","name":"Woo Brothers","alternateName":"woobrothers","url":"https://woobrothers.my/","logo":"https://woobrothers.my/img/brand/icon-512.png","description":"Free, non-profit farm apps for farmers and growers in Malaysia.","areaServed":{"@type":"Country","name":"Malaysia"},"founder":[{"@type":"Person","name":"Bryan Woo"},{"@type":"Person","name":"Stanley Woo"}]}]
+</script>
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" href="img/brand/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -17,7 +23,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Woo Brothers">
 <meta property="og:url" content="https://woobrothers.my/">
-<meta property="og:title" content="Woo Brothers · Free farm apps">
+<meta property="og:title" content="Woo Brothers (woobrothers) · Free farm apps for Malaysia">
 <meta property="og:description" content="Free, non-profit farm apps for growers in Malaysia. Aplikasi pertanian percuma. 免费农业 App。">
 <meta property="og:image" content="https://woobrothers.my/img/brand/og-image.jpg?v=2">
 <meta property="og:image:secure_url" content="https://woobrothers.my/img/brand/og-image.jpg?v=2">
@@ -28,6 +34,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://woobrothers.my/img/brand/og-image.jpg?v=2">
 <!-- Start downloading the app list straight away, in parallel with the page. -->
+<script>try{const l=localStorage.getItem("wb-lang");if(l&&l!=="en"){document.documentElement.classList.add("i18n-wait");setTimeout(()=>document.documentElement.classList.remove("i18n-wait"),2500)}}catch(e){}</script>
 <script>window.APPS_REQ=fetch("apps.json",{cache:"no-cache"}).catch(e=>e);</script>
 <link rel="preload" href="fonts/figtree-latin-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -76,7 +83,7 @@ window.LOOK=(()=>{
 :root[data-theme="dark"][data-palette="oled"]{--bg:#000;--surface:#0d0d0d;--soft:#1a1a1a;--ink:#ededed;--ink2:#cfcfcf;--muted:#9b9b9b;--line:#262626}
 :root[data-theme="dark"][data-palette="slate"]{--bg:#23272f;--surface:#2c313b;--soft:#363c48;--ink:#e2e6ec;--ink2:#c6ccd6;--muted:#a0aab6;--line:#404857;--accent:#8cbcea;--on-accent:#23272f}
 :root[data-theme="dark"][data-palette="grape"]{--bg:#17121f;--surface:#221a2e;--soft:#2d243c;--ink:#ede7f8;--ink2:#d2c8e6;--muted:#ab9fc2;--line:#3a2f4d;--accent:#b89dff;--on-accent:#17121f}
-:root{--btn:var(--accent);--on-btn:var(--on-accent);--hl:color-mix(in srgb,var(--accent) 22%,transparent);--fg:var(--ink);--green:#1E5A3A}
+:root{--btn:var(--accent);--on-btn:var(--on-accent);--accent-ink:color-mix(in srgb,var(--accent) 78%,var(--ink));--hl:color-mix(in srgb,var(--accent) 22%,transparent);--fg:var(--ink);--green:#1E5A3A}
 *{box-sizing:border-box;margin:0;padding:0}
 html{padding-top:env(safe-area-inset-top,0px)}
 body{background:var(--bg);color:var(--ink);font:400 16px/1.65 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
@@ -205,12 +212,14 @@ body.loading .nbar{display:none}
 .row .rl>img,.row .ini,.dlogo img,.dlogo .ini{flex:none;width:58px;height:58px;border-radius:15px;border:1px solid var(--line);object-fit:cover;background:var(--surface)}
 .ini{display:grid;place-items:center;font:800 18px var(--display);font-style:normal;color:var(--ink)}
 .row .t{flex:1;min-width:0}
-.row b{display:block;font:700 16.5px/1.3 var(--display);letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row b{display:flex;align-items:center;min-width:0;font:700 16.5px/1.3 var(--display);letter-spacing:-.01em}
+.row b .nm{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row b .new{flex:none}
 .row .tl{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:14px;line-height:1.45;color:var(--muted);margin-top:2px}
 .row small{display:block;font-size:12.5px;color:var(--muted);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.85}
 .new{display:inline-block;font:800 10.5px/1.5 var(--body);font-style:normal;background:var(--hl);color:var(--ink);border-radius:4px;padding:1px 5px;margin-left:6px;vertical-align:2px;letter-spacing:.04em}
 h1 .new{font-size:13px;vertical-align:8px}
-.row .open{flex:none;height:32px;padding:0 14px;border-radius:999px;background:var(--soft);color:var(--accent);font:700 13.5px/32px var(--body);white-space:nowrap}
+.row .open{flex:none;height:32px;padding:0 14px;border-radius:999px;background:var(--soft);color:var(--accent-ink);font:700 13.5px/32px var(--body);white-space:nowrap}
 .row .open:hover{background:var(--hl)}
 .row .open.off{color:var(--muted);background:transparent;border:1px dashed var(--line);line-height:30px}
 .row .rl:hover b{text-decoration:underline;text-underline-offset:3px}
@@ -243,14 +252,14 @@ mark{background:color-mix(in srgb,var(--accent) 30%,transparent);color:inherit;p
 .prob .q b{display:block;font:800 21px/1.25 var(--display);letter-spacing:-.01em}
 .prob .q p{color:var(--ink2);margin-top:6px;font-size:15px}
 .prob .s{background:var(--soft);padding:16px 22px 18px;border-top:1px solid var(--line)}
-.prob .s small{color:var(--accent)}
+.prob .s small{color:var(--accent-ink)}
 .prob .s p{font-size:15px;color:var(--ink)}
 /* promises */
 .proms{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 20px}
 @media (max-width:900px){.proms{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:480px){.proms{grid-template-columns:minmax(0,1fr)}}
 .prom{border-top:2px solid var(--ink);padding-top:16px}
-.prom i{font:800 13px var(--body);font-style:normal;color:var(--accent);letter-spacing:.08em}
+.prom i{font:800 13px var(--body);font-style:normal;color:var(--accent-ink);letter-spacing:.08em}
 .prom h3{font-size:20px;line-height:1.25;margin-top:8px}
 .prom p{color:var(--ink2);font-size:15px;margin-top:6px}
 /* faq */
@@ -332,7 +341,7 @@ footer .s{color:#9a9a96;font-size:13.5px}
 @media (max-width:860px){.dhero{grid-template-columns:minmax(0,1fr);gap:26px}}
 .idrow{display:flex;gap:18px;align-items:center}
 .dlogo img,.dlogo .ini{width:88px;height:88px;border-radius:22px;font-size:26px}
-.idrow .cat{font:800 12px var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.idrow .cat{font:800 12px var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--accent-ink)}
 .dhero h1{font-size:clamp(30px,4.4vw,44px);margin-top:4px;overflow-wrap:anywhere}
 .dtag{font-size:19px;line-height:1.5;color:var(--ink);margin-top:18px;font-weight:500}
 .meta{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,auto);margin-top:20px;border:1px solid var(--line);border-radius:16px;background:var(--surface);width:fit-content;max-width:100%}
@@ -420,6 +429,7 @@ svg.chart .sel{fill:color-mix(in srgb,var(--accent) 16%,transparent)}
 .lp-opts{display:grid;gap:10px}
 .lp-opts .btn{width:100%}
 html.lp-open,html.sheet-open{overflow:hidden}
+html.i18n-wait body{visibility:hidden}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -441,13 +451,13 @@ html.lp-open,html.sheet-open{overflow:hidden}
   <div class="wrap">
     <a class="brand" href="#home" aria-label="Woo Brothers"><i><img src="img/brand/emblem-108.webp" width="26" height="26" alt=""></i>Woo Brothers</a>
     <nav class="nav" aria-label="Main">
-      <a href="#home" id="navHome" data-i18n="navHome"></a>
-      <a href="#apps" id="navApps" data-i18n="navApps"></a>
-      <a href="#why" data-i18n="navAbout"></a>
-      <a href="#faq" data-i18n="navFaq"></a>
+      <a href="#home" id="navHome" data-i18n="navHome">Home</a>
+      <a href="#apps" id="navApps" data-i18n="navApps">App Directory</a>
+      <a href="#why" data-i18n="navAbout">About us</a>
+      <a href="#faq" data-i18n="navFaq">FAQ</a>
     </nav>
     <button class="sq" id="langBtn" type="button" aria-label="Language"></button>
-    <button class="sq" id="lookBtn" type="button" aria-haspopup="dialog" aria-controls="sheet"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor"/></svg></button>
+    <button class="sq" id="lookBtn" type="button" aria-haspopup="dialog" aria-controls="sheet" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor"/></svg></button>
   </div>
 </header>
 
@@ -460,13 +470,13 @@ html.lp-open,html.sheet-open{overflow:hidden}
     </div>
     <div class="wrap hgrid">
       <div>
-        <span class="chip" data-i18n="heroChip"></span>
+        <span class="chip" data-i18n="heroChip">Malaysia · Non-profit</span>
         <div class="ttl">
           <div class="appicon"><img src="img/brand/emblem-108.webp" width="70" height="70" alt=""></div>
-          <h1 data-i18n-html="h1"></h1>
+          <h1 data-i18n-html="h1">Farm apps,<br><span class="hl">all free</span></h1>
         </div>
-        <p class="lead" id="lead"></p>
-        <div class="cta"><a class="btn" href="#homeApps"><span data-i18n="ctaAll"></span><span aria-hidden="true">↓</span></a><a class="btn ghost" href="#why" data-i18n="ctaWho"></a></div>
+        <p class="lead" id="lead">Weather, pests, durian, oil palm, soil… 47 useful farm apps in English, Bahasa Malaysia and Chinese. Open and use them straight away: no sign-up, no fees.</p>
+        <div class="cta"><a class="btn" href="#homeApps"><span data-i18n="ctaAll">See all apps</span><span aria-hidden="true">↓</span></a><a class="btn ghost" href="#why" data-i18n="ctaWho">Who we are</a></div>
       </div>
       <div class="fan" id="fan"><a class="ph"><img class="on" alt=""><img alt=""></a><a class="ph"><img class="on" alt=""><img alt=""></a><a class="ph"><img class="on" alt=""><img alt=""></a><div class="fancap" id="fancap" aria-live="off"></div></div>
     </div>
@@ -474,68 +484,68 @@ html.lp-open,html.sheet-open{overflow:hidden}
 
   <div class="wrap">
     <div class="nums">
-      <div><small data-i18n="numApps"></small><b class="hl" id="numApps">47</b></div>
-      <div><small data-i18n="numCost"></small><b>RM <span class="hl">0</span></b></div>
-      <div><small data-i18n="numLangs"></small><b class="hl">3</b></div>
+      <div><small data-i18n="numApps">Apps</small><b class="hl" id="numApps">47</b></div>
+      <div><small data-i18n="numCost">Cost</small><b>RM <span class="hl">0</span></b></div>
+      <div><small data-i18n="numLangs">Languages</small><b class="hl">3</b></div>
     </div>
   </div>
 
   <section id="homeApps"><div class="wrap">
-    <div class="head"><span class="chip" data-i18n="navApps"></span><h2 data-i18n="listTitle"></h2></div>
+    <div class="head"><span class="chip" data-i18n="navApps">App Directory</span><h2 data-i18n="listTitle">Find an app you can use</h2></div>
     <div class="filters" id="homeFilters" role="group" aria-label="Category"></div>
     <div class="list" id="homeList"></div>
     <div class="more"><a class="btn ghost" href="#apps" id="homeMore"></a></div>
   </div></section>
 
   <section id="why" style="padding-top:20px"><div class="wrap">
-    <div class="head"><span class="chip" data-i18n="navAbout"></span></div>
+    <div class="head"><span class="chip" data-i18n="navAbout">About us</span></div>
     <div class="why">
-      <blockquote data-i18n-html="whyQuote"></blockquote>
+      <blockquote data-i18n-html="whyQuote">“Good technology should not be only for <span class="hl">big companies</span>.”</blockquote>
       <div>
-        <p data-i18n="why1"></p>
-        <p data-i18n="why2"></p>
-        <p data-i18n="why3"></p>
+        <p data-i18n="why1">We are a group of friends who care about farming. In our spare time we build farm apps and share them with farmers and growers who need them. No fees. Nothing for sale.</p>
+        <p data-i18n="why2">Farming supports many families in Malaysia. But many good farm tools are costly and hard to use, so small growers rarely get to use them. We turn the technology we know into simple, useful tools and give them free to the people who need them.</p>
+        <p data-i18n="why3">This is not a business, and it is not a hobby we take lightly. We build every app with care, because when every grower understands their own land, farming in Malaysia gets better for everyone.</p>
         <div class="who"><div><b>Bryan Woo</b><span id="cntBryan"></span></div><div><b>Stanley Woo</b><span id="cntStanley"></span></div></div>
       </div>
     </div>
   </div></section>
 
   <section id="problems" style="padding-top:20px"><div class="wrap">
-    <div class="head"><span class="chip" data-i18n="probLabel"></span><h2 data-i18n="probTitle"></h2></div>
-    <div class="probs" id="probs"></div>
+    <div class="head"><span class="chip" data-i18n="probLabel">What we see</span><h2 data-i18n="probTitle">Farmers want to use technology, but are often shut out</h2></div>
+    <div class="probs" id="probs"><div class="prob"><div class="q"><small>Problem 01</small><b>Too expensive</b><p>Many farm software tools need a monthly or yearly subscription that small growers cannot afford.</p></div><div class="s"><small>What we do</small><p>Every app is completely free. No subscription, no fees.</p></div></div><div class="prob"><div class="q"><small>Problem 02</small><b>Too complicated</b><p>Professional tools have busy screens and technical words. They are hard to use without training.</p></div><div class="s"><small>What we do</small><p>Big buttons and few technical words. You know where to look straight away.</p></div></div><div class="prob"><div class="q"><small>Problem 03</small><b>Language barrier</b><p>Most farm tools are in English only, which many farmers are not comfortable with.</p></div><div class="s"><small>What we do</small><p>Almost every app works in Bahasa Malaysia, English and Chinese.</p></div></div><div class="prob"><div class="q"><small>Problem 04</small><b>Data is hard to read</b><p>Satellite images and weather models give lots of data, but it is unclear what it means for your own farm.</p></div><div class="s"><small>What we do</small><p>We turn data into simple answers: which patch to check, and which forecast to trust.</p></div></div></div>
   </div></section>
 
   <section id="promise" style="padding-top:20px"><div class="wrap">
-    <div class="head"><span class="chip" data-i18n="promLabel"></span><h2 data-i18n-html="promTitle"></h2></div>
+    <div class="head"><span class="chip" data-i18n="promLabel">Our promise</span><h2 data-i18n-html="promTitle">Free, and done <span class="hl">properly</span></h2></div>
     <div class="proms">
-      <div class="prom"><i>01</i><h3 data-i18n="pr1t"></h3><p data-i18n="pr1"></p></div>
-      <div class="prom"><i>02</i><h3 data-i18n="pr2t"></h3><p data-i18n="pr2"></p></div>
-      <div class="prom"><i>03</i><h3 data-i18n="pr3t"></h3><p data-i18n="pr3"></p></div>
-      <div class="prom"><i>04</i><h3 data-i18n="pr4t"></h3><p data-i18n="pr4"></p></div>
+      <div class="prom"><i>01</i><h3 data-i18n="pr1t">Completely free</h3><p data-i18n="pr1">No fees, no subscriptions, no hidden charges. Now and later.</p></div>
+      <div class="prom"><i>02</i><h3 data-i18n="pr2t">Not a company</h3><p data-i18n="pr2">We sell no products, and we do not make money from these apps.</p></div>
+      <div class="prom"><i>03</i><h3 data-i18n="pr3t">Built with care</h3><p data-i18n="pr3">Not built for fun. Every app is made to truly help people who need it.</p></div>
+      <div class="prom"><i>04</i><h3 data-i18n="pr4t">Open data sources</h3><p data-i18n="pr4">Built on open data such as Copernicus satellites and Open-Meteo weather. Every source is clearly shown.</p></div>
     </div>
   </div></section>
 
   <section id="faq" style="padding-top:20px"><div class="wrap" style="max-width:780px">
-    <div class="head"><span class="chip" data-i18n="navFaq"></span><h2 data-i18n="faqTitle"></h2></div>
-    <div class="faq" id="faqList"></div>
+    <div class="head"><span class="chip" data-i18n="navFaq">FAQ</span><h2 data-i18n="faqTitle">Questions people ask</h2></div>
+    <div class="faq" id="faqList"><details open><summary>Is it really free?</summary><p>Yes. No subscription, no hidden charges, now and later.</p></details><details><summary>Do I need to sign up or download anything?</summary><p>No. Open it in your phone&#x27;s browser. You can also “Add to Home Screen” and open it like any other app.</p></details><details><summary>Does it work without internet?</summary><p>Many apps still open without internet once you have opened them before. Parts that need fresh weather or satellite data still need a connection.</p></details><details><summary>Which languages are there?</summary><p>Almost every app is in Bahasa Malaysia, English and Chinese; a few are in English and Chinese only. Each app&#x27;s page shows its languages.</p></details></div>
   </div></section>
 
   <section id="contact" style="padding-block:0"><div class="wrap">
     <div class="card">
-      <div><h3 data-i18n="contactTitle"></h3><p data-i18n="contactText"></p></div>
+      <div><h3 data-i18n="contactTitle">Have an idea, or want to help farmers with us?</h3><p data-i18n="contactText">If you also want to help farmers, or have suggestions for our apps, please get in touch. WhatsApp is the fastest way.</p></div>
       <div class="people">
         <div class="person">
           <div><b id="wa">+60 11-4001 5077</b><span>Bryan Woo</span></div>
           <div class="acts">
             <a class="btn sm" href="https://wa.me/601140015077" target="_blank" rel="noopener" data-gc-event="contact-whatsapp">WhatsApp</a>
-            <button class="btn sm ghost copy" type="button" data-copy="wa" data-i18n="copy"></button>
+            <button class="btn sm ghost copy" type="button" data-copy="wa" data-i18n="copy">Copy</button>
           </div>
         </div>
         <div class="person">
           <div><b id="wa2">+60 19-382 4740</b><span>Stanley Woo</span></div>
           <div class="acts">
             <a class="btn sm" href="https://wa.me/60193824740" target="_blank" rel="noopener" data-gc-event="contact-whatsapp-stanley">WhatsApp</a>
-            <button class="btn sm ghost copy" type="button" data-copy="wa2" data-i18n="copy"></button>
+            <button class="btn sm ghost copy" type="button" data-copy="wa2" data-i18n="copy">Copy</button>
           </div>
         </div>
       </div>
@@ -546,24 +556,24 @@ html.lp-open,html.sheet-open{overflow:hidden}
 <!-- ================= APP DIRECTORY ================= -->
 <main id="viewApps" hidden>
   <div class="wrap dir">
-    <span class="chip" data-i18n="navApps"></span>
-    <h1 data-i18n="dirTitle"></h1>
-    <p class="intro" data-i18n="dirText"></p>
+    <span class="chip" data-i18n="navApps">App Directory</span>
+    <h1 data-i18n="dirTitle">Our farm apps</h1>
+    <p class="intro" data-i18n="dirText">Search by keyword or filter by category. Every app is free to use.</p>
     <div class="toolbar">
       <label class="search" for="q">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
         <input id="q" type="search" autocomplete="off" aria-label="Search">
-        <button type="button" id="qClear" hidden data-i18n="clear"></button>
+        <button type="button" id="qClear" hidden data-i18n="clear">Clear</button>
       </label>
       <div class="filters" id="filters" role="group" aria-label="Category"></div>
     </div>
     <div class="result-line"><span id="resultCount" aria-live="polite"></span><label class="sortsel"><span id="sortLbl"></span><select id="sortSel"></select></label></div>
-    <div class="load-error" id="loadError" hidden role="alert"><h3 data-i18n="errTitle"></h3><p data-i18n="errText"></p><code id="errDetail"></code></div>
+    <div class="load-error" id="loadError" hidden role="alert"><h3 data-i18n="errTitle">Could not load the app list</h3><p data-i18n="errText">apps.json may have a formatting mistake. Check near the position below for a missing or extra comma, or curly quotes.</p><code id="errDetail"></code></div>
     <div class="list" id="appGrid"></div>
-    <div class="empty" id="emptyState" hidden><h3 data-i18n="emptyTitle"></h3><p data-i18n="emptyText"></p></div>
+    <div class="empty" id="emptyState" hidden><h3 data-i18n="emptyTitle">No matching apps</h3><p data-i18n="emptyText">Try another keyword, or choose "All".</p></div>
     <div class="soon">
-      <div><h3 data-i18n="soonTitle"></h3><p data-i18n="soonText"></p></div>
-      <a class="btn ghost" href="#contact"><span data-i18n="ctaContact"></span><span aria-hidden="true">→</span></a>
+      <div><h3 data-i18n="soonTitle">More apps on the way</h3><p data-i18n="soonText">We and our friends will keep building new farm apps. Have an idea or a need? Tell us.</p></div>
+      <a class="btn ghost" href="#contact"><span data-i18n="ctaContact">Contact us</span><span aria-hidden="true">→</span></a>
     </div>
   </div>
 </main>
@@ -571,7 +581,7 @@ html.lp-open,html.sheet-open{overflow:hidden}
 <!-- ================= APP DETAIL ================= -->
 <main id="viewApp" hidden>
   <div class="wrap">
-    <a class="back" href="#apps"><span aria-hidden="true">←</span><span data-i18n="navApps"></span></a>
+    <a class="back" href="#apps"><span aria-hidden="true">←</span><span data-i18n="navApps">App Directory</span></a>
     <div class="dhero" id="dHero">
       <div>
         <div class="idrow"><div class="dlogo" id="dLogo"></div><div><div class="cat" id="dCat"></div><h1 id="dName"></h1></div></div>
@@ -582,15 +592,15 @@ html.lp-open,html.sheet-open{overflow:hidden}
       </div>
       <div id="dCover"></div>
     </div>
-    <div class="dsec" id="shotsBox" hidden><h2 class="s" data-i18n="shots"></h2><div class="gallery" id="gallery"></div></div>
+    <div class="dsec" id="shotsBox" hidden><h2 class="s" data-i18n="shots">Screenshots</h2><div class="gallery" id="gallery"></div></div>
     <div class="dsec"><div class="two">
-      <div><h2 class="s" data-i18n="aboutApp"></h2><p class="desc" id="dDesc"></p></div>
-      <div id="featsBox"><h2 class="s" data-i18n="featsTitle"></h2><ul class="feats" id="dFeats"></ul></div>
+      <div><h2 class="s" data-i18n="aboutApp">About this app</h2><p class="desc" id="dDesc"></p></div>
+      <div id="featsBox"><h2 class="s" data-i18n="featsTitle">Features</h2><ul class="feats" id="dFeats"></ul></div>
     </div></div>
     <div class="dsec" id="demoBox" hidden>
       <h2 class="s" id="demoTitle"></h2>
       <div class="demo">
-        <div class="demo-head"><span data-i18n="sample"></span></div>
+        <div class="demo-head"><span data-i18n="sample">Example</span></div>
         <div class="cseg" id="demoChips" role="group"></div>
         <svg class="chart" id="demoChart" viewBox="0 0 360 180" role="img"></svg>
         <div class="legend" id="demoLegend"></div>
@@ -607,19 +617,19 @@ html.lp-open,html.sheet-open{overflow:hidden}
   <section class="share" aria-labelledby="shareTitle" style="padding-block:28px">
     <div class="qr"><img src="img/qr-woobrothers.svg" width="112" height="112" alt="QR code: woobrothers.my"></div>
     <div class="t">
-      <h2 id="shareTitle" data-i18n="shareTitle"></h2>
-      <p data-i18n="shareText"></p>
+      <h2 id="shareTitle" data-i18n="shareTitle">Share Woo Brothers</h2>
+      <p data-i18n="shareText">Scan the QR code with another phone to open the site, or send the link on WhatsApp.</p>
       <div class="url" id="shareUrl">woobrothers.my</div>
       <div class="acts">
-        <a class="btn sm" id="shareWa" href="https://wa.me/?text=https%3A%2F%2Fwoobrothers.my%2F" target="_blank" rel="noopener" data-gc-event="share-whatsapp"><span data-i18n="shareWa"></span></a>
-        <button class="btn sm ghost copy" type="button" data-copy="shareUrl" data-i18n="copyLink"></button>
+        <a class="btn sm" id="shareWa" href="https://wa.me/?text=https%3A%2F%2Fwoobrothers.my%2F" target="_blank" rel="noopener" data-gc-event="share-whatsapp"><span data-i18n="shareWa">Share on WhatsApp</span></a>
+        <button class="btn sm ghost copy" type="button" data-copy="shareUrl" data-i18n="copyLink">Copy link</button>
       </div>
     </div>
   </section>
 </div>
 <div class="noff" id="noff" hidden><div class="wrap"><span id="noffMsg"></span><button id="noffBtn" type="button"></button></div></div>
 <footer><div class="wrap">
-  <div><div class="b"><img src="img/brand/emblem-108.webp" alt="">Woo Brothers</div><small data-i18n="foot"></small></div>
+  <div><div class="b"><img src="img/brand/emblem-108.webp" alt="">Woo Brothers</div><small data-i18n="foot">© 2026 · Non-profit · Shared free</small></div>
   <div class="s">woobrothers.my</div>
 </div></footer>
 <button class="totop" id="toTop" type="button" aria-label="Back to top"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
@@ -627,10 +637,10 @@ html.lp-open,html.sheet-open{overflow:hidden}
 <div class="scrim" id="scrim" hidden></div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" tabindex="-1" hidden>
   <div class="grab" aria-hidden="true"></div>
-  <div class="hd"><h3 id="sheetTitle" data-i18n="look"></h3><button class="close" id="sheetX" type="button">✕</button></div>
+  <div class="hd"><h3 id="sheetTitle" data-i18n="look">Appearance</h3><button class="close" id="sheetX" type="button">✕</button></div>
   <div class="mseg" id="modeSeg" role="group"></div>
-  <div class="lk" data-i18n="lightLooks"></div><div class="looks" id="lightLooks"></div>
-  <div class="lk" data-i18n="darkLooks"></div><div class="looks" id="darkLooks"></div>
+  <div class="lk" data-i18n="lightLooks">Light theme</div><div class="looks" id="lightLooks"></div>
+  <div class="lk" data-i18n="darkLooks">Dark theme</div><div class="looks" id="darkLooks"></div>
 </div>
 <script>
 /* App data is in apps.json. Categories are below; a new category needs a new key here. The category chips follow this order. */
@@ -667,14 +677,14 @@ why2:"农业养活了马来西亚许多家庭。可是很多好用的农业技�
 why3:"这不是生意，也不是随便玩玩。每一个 App 我们都认真做，因为我们相信，当每一位种植户都能看懂自己的园地，整个马来西亚的农业都会更好。",
 probLabel:"我们看到的问题",probTitle:"农友想用科技，却常常被挡在门外",
 kProblem:"问题",kOurs:"我们的做法",
-probs:[["价格太高","很多农业软件要按月或按年订阅，小园主和种植户负担不起。","所有 App 完全免费，不用订阅，也不用付任何费用。"],["操作太复杂","专业工具界面复杂、术语很多，没有受过训练很难上手。","大按钮、少术语，打开就知道该看哪里。"],["语言不通","大部分农业工具只有英文，很多农友看不习惯。","每个 App 都支持 Bahasa Malaysia、English 和华文。"],["数据看不懂","卫星图和天气模型数据很多，却不知道对自己的园地有什么意义。","把数据变成简单的答案：哪块地要去看、哪个预报比较准。"]],
+probs:[["价格太高","很多农业软件要按月或按年订阅，小园主和种植户负担不起。","所有 App 完全免费，不用订阅，也不用付任何费用。"],["操作太复杂","专业工具界面复杂、术语很多，没有受过训练很难上手。","大按钮、少术语，打开就知道该看哪里。"],["语言不通","大部分农业工具只有英文，很多农友看不习惯。","几乎每个 App 都支持 Bahasa Malaysia、English 和华文。"],["数据看不懂","卫星图和天气模型数据很多，却不知道对自己的园地有什么意义。","把数据变成简单的答案：哪块地要去看、哪个预报比较准。"]],
 promLabel:"我们的承诺",promTitle:"免费，而且<span class=\"hl\">认真</span>",
 pr1t:"完全免费",pr1:"不收费、不订阅、没有隐藏收费，以后也一样。",
 pr2t:"不是公司",pr2:"我们不卖产品，也不靠这些 App 赚钱。",
 pr3t:"认真做",pr3:"不是做来玩的。每个 App 都是为了真正帮到有需要的人。",
 pr4t:"数据来源公开",pr4:"使用 Copernicus 卫星、Open-Meteo 天气等公开数据，每个来源都写清楚。",
 faqTitle:"常见问题",
-faq:[["真的完全免费吗？","是的。不用订阅，没有隐藏收费，以后也一样。"],["要注册或下载吗？","不用。在手机浏览器打开就能用，也可以「添加到主屏幕」，像一般 App 一样打开。"],["没有网络也能用吗？","很多 App 打开过一次后，没有网络也能打开。需要最新天气或卫星资料的部分，还是要上网。"],["有哪些语言？","每个 App 都有 Bahasa Malaysia、English 和华文。"]],
+faq:[["真的完全免费吗？","是的。不用订阅，没有隐藏收费，以后也一样。"],["要注册或下载吗？","不用。在手机浏览器打开就能用，也可以「添加到主屏幕」，像一般 App 一样打开。"],["没有网络也能用吗？","很多 App 打开过一次后，没有网络也能打开。需要最新天气或卫星资料的部分，还是要上网。"],["有哪些语言？","几乎每个 App 都有 Bahasa Malaysia、English 和华文，少数只有 English 和华文。每个 App 的介绍页都写明支持哪些语言。"]],
 contactTitle:"有建议，或想一起帮农友？",contactText:"如果你也想为农友出一分力，或者对我们的 App 有建议，欢迎联系我们。WhatsApp 最快。",
 copy:"复制",copied:"已复制",shareTitle:"分享 Woo Brothers",shareText:"用另一部手机扫描二维码就能打开，或者把链接发到 WhatsApp。",shareWa:"分享到 WhatsApp",copyLink:"复制链接",shareMsg:"免费的农业 App，全部放在一起：天气、病虫害、榴莲和油棕。",
 dirTitle:"我们的农业 App",dirText:"输入关键字搜索，或者按类别筛选。所有 App 都免费使用。",
@@ -703,14 +713,14 @@ why2:"Farming supports many families in Malaysia. But many good farm tools are c
 why3:"This is not a business, and it is not a hobby we take lightly. We build every app with care, because when every grower understands their own land, farming in Malaysia gets better for everyone.",
 probLabel:"What we see",probTitle:"Farmers want to use technology, but are often shut out",
 kProblem:"Problem",kOurs:"What we do",
-probs:[["Too expensive","Many farm software tools need a monthly or yearly subscription that small growers cannot afford.","Every app is completely free. No subscription, no fees."],["Too complicated","Professional tools have busy screens and technical words. They are hard to use without training.","Big buttons and few technical words. You know where to look straight away."],["Language barrier","Most farm tools are in English only, which many farmers are not comfortable with.","Every app works in Bahasa Malaysia, English and Chinese."],["Data is hard to read","Satellite images and weather models give lots of data, but it is unclear what it means for your own farm.","We turn data into simple answers: which patch to check, and which forecast to trust."]],
+probs:[["Too expensive","Many farm software tools need a monthly or yearly subscription that small growers cannot afford.","Every app is completely free. No subscription, no fees."],["Too complicated","Professional tools have busy screens and technical words. They are hard to use without training.","Big buttons and few technical words. You know where to look straight away."],["Language barrier","Most farm tools are in English only, which many farmers are not comfortable with.","Almost every app works in Bahasa Malaysia, English and Chinese."],["Data is hard to read","Satellite images and weather models give lots of data, but it is unclear what it means for your own farm.","We turn data into simple answers: which patch to check, and which forecast to trust."]],
 promLabel:"Our promise",promTitle:"Free, and done <span class=\"hl\">properly</span>",
 pr1t:"Completely free",pr1:"No fees, no subscriptions, no hidden charges. Now and later.",
 pr2t:"Not a company",pr2:"We sell no products, and we do not make money from these apps.",
 pr3t:"Built with care",pr3:"Not built for fun. Every app is made to truly help people who need it.",
 pr4t:"Open data sources",pr4:"Built on open data such as Copernicus satellites and Open-Meteo weather. Every source is clearly shown.",
 faqTitle:"Questions people ask",
-faq:[["Is it really free?","Yes. No subscription, no hidden charges, now and later."],["Do I need to sign up or download anything?","No. Open it in your phone's browser. You can also “Add to Home Screen” and open it like any other app."],["Does it work without internet?","Many apps still open without internet once you have opened them before. Parts that need fresh weather or satellite data still need a connection."],["Which languages are there?","Every app is in Bahasa Malaysia, English and Chinese."]],
+faq:[["Is it really free?","Yes. No subscription, no hidden charges, now and later."],["Do I need to sign up or download anything?","No. Open it in your phone's browser. You can also “Add to Home Screen” and open it like any other app."],["Does it work without internet?","Many apps still open without internet once you have opened them before. Parts that need fresh weather or satellite data still need a connection."],["Which languages are there?","Almost every app is in Bahasa Malaysia, English and Chinese; a few are in English and Chinese only. Each app's page shows its languages."]],
 contactTitle:"Have an idea, or want to help farmers with us?",contactText:"If you also want to help farmers, or have suggestions for our apps, please get in touch. WhatsApp is the fastest way.",
 copy:"Copy",copied:"Copied",shareTitle:"Share Woo Brothers",shareText:"Scan the QR code with another phone to open the site, or send the link on WhatsApp.",shareWa:"Share on WhatsApp",copyLink:"Copy link",shareMsg:"Free farm apps in one place: weather, pests, durian and oil palm.",
 dirTitle:"Our farm apps",dirText:"Search by keyword or filter by category. Every app is free to use.",
@@ -739,14 +749,14 @@ why2:"Pertanian menyara ramai keluarga di Malaysia. Tetapi banyak teknologi pert
 why3:"Ini bukan perniagaan, dan bukan sekadar suka-suka. Setiap aplikasi dibina dengan teliti, kerana apabila setiap pekebun faham keadaan kebun sendiri, pertanian Malaysia akan jadi lebih baik.",
 probLabel:"Masalah yang kami lihat",probTitle:"Petani mahu guna teknologi, tetapi sering terhalang",
 kProblem:"Masalah",kOurs:"Cara kami",
-probs:[["Terlalu mahal","Banyak perisian pertanian perlu langganan bulanan atau tahunan yang tidak mampu dibayar oleh pekebun kecil.","Semua aplikasi percuma sepenuhnya. Tiada langganan, tiada bayaran."],["Terlalu rumit","Alat profesional ada skrin yang padat dan banyak istilah teknikal. Susah diguna tanpa latihan.","Butang besar, kurang istilah. Terus tahu apa yang perlu dilihat."],["Halangan bahasa","Kebanyakan alat pertanian hanya dalam bahasa Inggeris, dan ramai petani kurang selesa.","Setiap aplikasi boleh diguna dalam Bahasa Malaysia, Bahasa Inggeris dan Bahasa Cina."],["Data susah difahami","Imej satelit dan model cuaca beri banyak data, tetapi tidak jelas apa maksudnya untuk kebun sendiri.","Kami jadikan data sebagai jawapan mudah: kawasan mana perlu diperiksa, ramalan mana boleh dipercayai."]],
+probs:[["Terlalu mahal","Banyak perisian pertanian perlu langganan bulanan atau tahunan yang tidak mampu dibayar oleh pekebun kecil.","Semua aplikasi percuma sepenuhnya. Tiada langganan, tiada bayaran."],["Terlalu rumit","Alat profesional ada skrin yang padat dan banyak istilah teknikal. Susah diguna tanpa latihan.","Butang besar, kurang istilah. Terus tahu apa yang perlu dilihat."],["Halangan bahasa","Kebanyakan alat pertanian hanya dalam bahasa Inggeris, dan ramai petani kurang selesa.","Hampir setiap aplikasi boleh diguna dalam Bahasa Malaysia, Bahasa Inggeris dan Bahasa Cina."],["Data susah difahami","Imej satelit dan model cuaca beri banyak data, tetapi tidak jelas apa maksudnya untuk kebun sendiri.","Kami jadikan data sebagai jawapan mudah: kawasan mana perlu diperiksa, ramalan mana boleh dipercayai."]],
 promLabel:"Janji kami",promTitle:"Percuma, dan dibuat dengan <span class=\"hl\">serius</span>",
 pr1t:"Percuma sepenuhnya",pr1:"Tiada bayaran, tiada langganan, tiada caj tersembunyi. Sekarang dan akan datang.",
 pr2t:"Bukan syarikat",pr2:"Kami tidak menjual produk dan tidak mengaut untung daripada aplikasi ini.",
 pr3t:"Dibina dengan teliti",pr3:"Bukan untuk suka-suka. Setiap aplikasi dibuat untuk benar-benar membantu yang memerlukan.",
 pr4t:"Sumber data terbuka",pr4:"Guna data terbuka seperti satelit Copernicus dan cuaca Open-Meteo. Setiap sumber dinyatakan dengan jelas.",
 faqTitle:"Soalan lazim",
-faq:[["Betul-betul percuma?","Ya. Tiada langganan, tiada caj tersembunyi, sekarang dan akan datang."],["Perlu daftar atau muat turun?","Tidak. Buka dalam pelayar telefon. Anda juga boleh “Tambah ke Skrin Utama” dan buka seperti aplikasi biasa."],["Boleh guna tanpa internet?","Banyak aplikasi masih boleh dibuka tanpa internet selepas pernah dibuka sekali. Bahagian yang perlukan data cuaca atau satelit terkini masih perlu internet."],["Ada bahasa apa?","Setiap aplikasi ada dalam Bahasa Malaysia, English dan Bahasa Cina."]],
+faq:[["Betul-betul percuma?","Ya. Tiada langganan, tiada caj tersembunyi, sekarang dan akan datang."],["Perlu daftar atau muat turun?","Tidak. Buka dalam pelayar telefon. Anda juga boleh “Tambah ke Skrin Utama” dan buka seperti aplikasi biasa."],["Boleh guna tanpa internet?","Banyak aplikasi masih boleh dibuka tanpa internet selepas pernah dibuka sekali. Bahagian yang perlukan data cuaca atau satelit terkini masih perlu internet."],["Ada bahasa apa?","Hampir setiap aplikasi ada dalam Bahasa Malaysia, English dan Bahasa Cina; beberapa hanya dalam English dan Bahasa Cina. Halaman setiap aplikasi menunjukkan bahasanya."]],
 contactTitle:"Ada cadangan, atau mahu bantu petani bersama kami?",contactText:"Jika anda juga mahu membantu petani, atau ada cadangan untuk aplikasi kami, sila hubungi kami. WhatsApp paling cepat.",
 copy:"Salin",copied:"Disalin",shareTitle:"Kongsi Woo Brothers",shareText:"Imbas kod QR dengan telefon lain untuk membuka laman ini, atau hantar pautan melalui WhatsApp.",shareWa:"Kongsi ke WhatsApp",copyLink:"Salin pautan",shareMsg:"Aplikasi pertanian percuma di satu tempat: cuaca, perosak, durian dan sawit.",
 dirTitle:"Aplikasi pertanian kami",dirText:"Cari dengan kata kunci atau tapis mengikut kategori. Semua aplikasi percuma.",
@@ -806,7 +816,7 @@ function rowHTML(a,full){
   const open=a.url?`<a class="open" href="${esc(a.url)}" target="_blank" rel="noopener" data-gc-event="open-${esc(a.id)}" aria-label="${esc(d.openShort+" "+NM(a))}">${esc(d.openShort)}</a>`
                   :`<span class="open off">${esc(d.soonShort)}</span>`;
   const meta=full?`<small>${H(c[lang])}${a.author?" · "+H(AUTHORS[a.author]||""):""} · ${esc(LG(a).join(" · "))}</small>`:"";
-  return `<div class="row"><a class="rl" href="#app-${esc(a.id)}">${logoHTML(a,true)}<span class="t"><b>${H(NM(a))}${newTag(a)}</b><span class="tl">${H(t.tagline||"")}</span>${meta}</span></a>${open}</div>`;
+  return `<div class="row"><a class="rl" href="#app-${esc(a.id)}">${logoHTML(a,true)}<span class="t"><b><span class="nm">${H(NM(a))}</span>${newTag(a)}</b><span class="tl">${H(t.tagline||"")}</span>${meta}</span></a>${open}</div>`;
 }
 const SKROWS=n=>'<div class="skrow" aria-hidden="true"><i class="a"></i><span><i class="b"></i><i class="c"></i></span></div>'.repeat(n);
 function chipsHTML(sel,count,disabled){
@@ -824,7 +834,7 @@ function drawHome(){
   $("numApps").textContent=n||"–";
   $("cntBryan").textContent=d.appsN(APPS.filter(a=>a.author==="bryan").length);
   $("cntStanley").textContent=d.appsN(APPS.filter(a=>a.author==="stanley").length);
-  $("homeMore").textContent=d.more(n||"");
+  $("homeMore").textContent=d.more(n||"");$("homeMore").parentElement.hidden=!n;
   $("probs").innerHTML=d.probs.map((p,i)=>`<div class="prob"><div class="q"><small>${esc(d.kProblem)} 0${i+1}</small><b>${esc(p[0])}</b><p>${esc(p[1])}</p></div><div class="s"><small>${esc(d.kOurs)}</small><p>${esc(p[2])}</p></div></div>`).join("");
   const open=[...document.querySelectorAll("#faqList details")].map(x=>x.open);
   $("faqList").innerHTML=d.faq.map((f,i)=>`<details${(open.length?open[i]:i===0)?" open":""}><summary>${esc(f[0])}</summary><p>${esc(f[1])}</p></details>`).join("");
@@ -1080,7 +1090,7 @@ async function loadApps(){
     let data;
     try{data=JSON.parse(text)}catch(e){
       const m=String(e.message).match(/position (\d+)/);
-      throw new Error(m?`${e.message} (${lineCol(text,+m[1])})`:e.message);
+      throw new Error(m&&!/line \d/.test(e.message)?`${e.message} (${lineCol(text,+m[1])})`:e.message);
     }
     if(!Array.isArray(data))throw new Error("apps.json must start with [ and end with ]");
     data.forEach((a,i)=>{if(!a.id||!a.name)throw new Error(`App #${i+1} is missing "id" or "name"`)});
@@ -1095,6 +1105,12 @@ async function loadApps(){
   if(appsReady)fanShow(true);
 }
 
+/* Browser tab / search title: the app's name on its page, the directory name on #apps, otherwise the site title. */
+const HOME_TITLE=document.title;
+function setTitle(){
+  const a=current&&APPS.find(x=>x.id===current);
+  document.title=a?`${NM(a)} · Woo Brothers`:location.hash==="#apps"?`${T[lang].navApps} · Woo Brothers`:HOME_TITLE;
+}
 /* ---------- views: #home, #apps, #app-<id>; any other #id is a section of the home page ---------- */
 function route(){
   const h=location.hash.replace("#","");
@@ -1107,6 +1123,7 @@ function route(){
   $("navHome").removeAttribute("aria-current");$("navApps").removeAttribute("aria-current");
   (isHome?$("navHome"):$("navApps")).setAttribute("aria-current","page");
   if(isDetail){current=h.slice(4);drawDetail()}else{current=null;$("sticky").classList.remove("on")}
+  setTitle();
   const target=isHome&&h&&h!=="home"?$(h):null;
   if(target)requestAnimationFrame(()=>target.scrollIntoView());else window.scrollTo(0,0);
 }
@@ -1173,13 +1190,20 @@ sheet.addEventListener("click",e=>{
   sheet.querySelector(b.dataset.m?`[data-m="${b.dataset.m}"]`:`[data-n="${b.dataset.n}"]`)?.focus();
 });
 function openSheet(v){
-  sheet.hidden=scrim.hidden=!v;document.documentElement.classList.toggle("sheet-open",v&&innerWidth<700);
+  sheet.hidden=scrim.hidden=!v;document.documentElement.classList.toggle("sheet-open",v&&innerWidth<700);$("lookBtn").setAttribute("aria-expanded",v);
   if(v){sheetFrom=document.activeElement;drawLook();sheet.focus()}else if(sheetFrom)sheetFrom.focus();
 }
 $("lookBtn").addEventListener("click",()=>openSheet(sheet.hidden));
 scrim.addEventListener("click",()=>openSheet(false));
 $("sheetX").addEventListener("click",()=>openSheet(false));
-document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!sheet.hidden)openSheet(false)});
+document.addEventListener("keydown",e=>{
+  if(sheet.hidden)return;
+  if(e.key==="Escape")openSheet(false);
+  if(e.key==="Tab"){ // keep Tab inside the sheet while it is open
+    const f=[...sheet.querySelectorAll("button")],i=f.indexOf(document.activeElement);
+    if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus()}
+  }
+});
 LOOK.onchange=drawLook;
 
 /* ---------- language ---------- */
@@ -1191,7 +1215,8 @@ function apply(){
   $("langBtn").textContent=d.pill;
   $("shareWa").href="https://wa.me/?text="+encodeURIComponent(d.shareMsg+" https://woobrothers.my/");
   $("toTop").setAttribute("aria-label",d.toTop);$("toTop").title=d.toTop;
-  drawHome();drawDir();drawLook();if(current)drawDetail();
+  drawHome();drawDir();drawLook();if(current)drawDetail();setTitle();
+  document.documentElement.classList.remove("i18n-wait");
   if(appsReady)fanShow(true);
   if(window.notifyLang)notifyLang();
 }
