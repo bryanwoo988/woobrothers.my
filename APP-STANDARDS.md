@@ -148,3 +148,23 @@ App 开着的时候如果服务器上有新版本，要出现提示「有新版�
 | woobrothers.my 网站 | 有（`home-woobrothers`） |
 | CompareCast、NDVI、Bugs · Entomology、Meteorology、Crop Physiology、Oil Palm Wiki、Oil Palm Basics | 有（2026-12-01 加上） |
 | Stanley 的 40 个 App（包括 Fieldwise） | 还没有，需要开发者加上 |
+
+## 6. 在 woobrothers.my 上架要准备的图片
+
+网站首页会**自动**用 `apps.json` 里的资料展示每个 App，新 App 加进去就会出现，不用改网页：
+
+- **首页的三部手机**：每 3 秒换一批，轮流显示每个 App 的**第一张截图**，最新上架的先出现。中间那部手机下面写着 App 名字，按一下打开那个 App 的介绍页。
+- **App 列表**：显示 logo、名字和一句介绍（`tagline`），最新的排在最前面。
+- **新 App 通知**：标题是 App 名字，内容是 `tagline`（见 README「新 App 通知」）。
+
+所以每个 App 上架时都要有：
+
+| 东西 | 要求 |
+|---|---|
+| logo | 正方形，240×240 WebP |
+| 截图 | 手机**直式**截图，至少 1 张，最多 5 张，宽 780 WebP（约 780×1688）。**第一张最重要**：首页手机显示的就是它，请放最能看出这个 App 做什么的画面，不要放启动画面、空白页或设定页 |
+| 截图按语言 | App 有几种语言，就尽量每种语言各截一组（`{"en": [...], "zh": [...], "ms": [...]}`），网站会按用户选的语言显示；缺的语言显示英文那组 |
+| `tagline` | 三种语言各一句，短而清楚，说这个 App 帮农友做什么 |
+| 小图 | 上传图片后运行 `python3 tools/make-small-images.py`，在 `img/sm/` 做好手机用的小图。忘了做也能显示，只是慢一点 |
+
+> 首页三部手机轮播是新首页设计的一部分，新设计上线后生效。
