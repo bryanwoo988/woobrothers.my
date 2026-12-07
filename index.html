@@ -9,11 +9,11 @@
 <link rel="icon" href="img/brand/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
-<meta name="theme-color" content="#122E20">
+<meta name="theme-color" content="#eef7f3">
 <meta name="apple-mobile-web-app-title" content="Woo Brothers">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Woo Brothers">
 <meta property="og:url" content="https://woobrothers.my/">
@@ -31,436 +31,422 @@
 <script>window.APPS_REQ=fetch("apps.json",{cache:"no-cache"}).catch(e=>e);</script>
 <link rel="preload" href="fonts/figtree-latin-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<!-- Appearance (light/dark and colour look) is set before the page draws, so it never flashes the wrong colours. -->
+<script>
+window.LOOK=(()=>{
+  const light=["classic","paper","mint","lavender"],dark=["midnight","oled","slate","grape"];
+  const BG={classic:"#f8fafd",paper:"#f6f1e7",mint:"#eef7f3",lavender:"#f5f3fc",midnight:"#0e141e",oled:"#000000",slate:"#23272f",grape:"#17121f"};
+  const st={mode:"auto",light:"mint",dark:"midnight"};
+  try{
+    const s=JSON.parse(localStorage.getItem("wb-look")||"null");
+    if(s){if(["auto","light","dark"].includes(s.mode))st.mode=s.mode;if(light.includes(s.light))st.light=s.light;if(dark.includes(s.dark))st.dark=s.dark}
+    else{const o=localStorage.getItem("wb-theme");if(o==="light"||o==="dark")st.mode=o} // the old light/dark button
+  }catch(e){}
+  const mq=matchMedia("(prefers-color-scheme: dark)"),r=document.documentElement;
+  const L={st,light,dark,
+    apply(){const d=st.mode==="dark"||(st.mode==="auto"&&mq.matches);r.dataset.theme=d?"dark":"light";r.dataset.palette=d?st.dark:st.light;
+      const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=BG[r.dataset.palette]},
+    save(){try{localStorage.setItem("wb-look",JSON.stringify(st))}catch(e){}}};
+  L.apply();mq.addEventListener("change",()=>{L.apply();if(L.onchange)L.onchange()});
+  return L;
+})();
+</script>
 <style>
 /* Self-hosted Latin fonts (fonts/, SIL OFL). Chinese uses the phone's own system font, which needs no download. */
-@font-face{font-family:"Bricolage Grotesque";src:url(fonts/bricolage-grotesque-latin.woff2) format("woff2");font-weight:400 700;font-style:normal;font-display:swap}
+@font-face{font-family:"Bricolage Grotesque";src:url(fonts/bricolage-grotesque-latin.woff2) format("woff2");font-weight:200 800;font-style:normal;font-display:swap}
 @font-face{font-family:"Figtree";src:url(fonts/figtree-latin-400.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Figtree";src:url(fonts/figtree-latin-500.woff2) format("woff2");font-weight:500;font-display:swap}
 @font-face{font-family:"Figtree";src:url(fonts/figtree-latin-600.woff2) format("woff2");font-weight:600 900;font-display:swap}
 @font-face{font-family:"JetBrains Mono";src:url(fonts/jetbrains-mono-latin-500.woff2) format("woff2");font-weight:500;font-display:swap}
-/* Layout: three views in one file — Home, App Directory (#apps, searchable grid) and App Detail (#app-<id>). App data lives in apps.json. Deep field green, durian yellow used sparingly, square-cornered controls. */
+/* Layout: three views in one file — Home, App Directory (#apps) and App Detail (#app-<id>). App data lives in apps.json.
+   Colours: eight looks, the same as the Entomology app. data-theme = light/dark, data-palette = the look.
+   Classic (light) and Midnight (dark) are the base values; the others override them. */
 :root{
-  --bg:#F3F5EF;--surface:#FFFFFF;--fg:#11241A;--muted:#4D5F53;--line:#D3DACD;--line-strong:#AEB9A8;
-  --deep:#122E20;--on-deep:#ECF1E7;--on-deep-2:#B7C6B6;--deep-line:#2B4A38;
-  --accent:#D9A821;--accent-ink:#7A5800;--on-accent:#1A1400;
+  --bg:#f8fafd;--surface:#fff;--soft:#f1f5fb;--ink:#111827;--ink2:#374151;--muted:#6b7280;--line:#e3e8f0;--accent:#3762cc;--on-accent:#fff;
   --fc:#2F7FC1;--good:#2F8F46;--mid:#7E9426;--weak:#C0612A;--error:#B3261E;
-  --r:4px;--r-card:6px;
-  --font-display:"Bricolage Grotesque","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC","Noto Sans SC",system-ui,sans-serif;
-  --font-body:"Figtree","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC","Noto Sans SC",system-ui,sans-serif;
-  --font-data:"JetBrains Mono",ui-monospace,monospace;
+  --cjk:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC","Noto Sans SC",system-ui,sans-serif;
+  --display:"Bricolage Grotesque",var(--cjk);--body:"Figtree",var(--cjk);--data:"JetBrains Mono",ui-monospace,monospace;
   color-scheme:light;
 }
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --bg:#0C1A12;--surface:#122319;--fg:#E7EDE2;--muted:#9FB1A3;--line:#243A2C;--line-strong:#3A5544;
-    --deep:#08130D;--on-deep:#E7EDE2;--on-deep-2:#9FB1A3;--deep-line:#1F3528;
-    --accent:#E9BC3A;--accent-ink:#E9BC3A;--on-accent:#1A1400;
-    --fc:#62A9E6;--good:#52B469;--mid:#B3C04A;--weak:#E3814A;--error:#F2B8B5;color-scheme:dark;
-  }
-}
-:root[data-theme="dark"]{
-  --bg:#0C1A12;--surface:#122319;--fg:#E7EDE2;--muted:#9FB1A3;--line:#243A2C;--line-strong:#3A5544;
-  --deep:#08130D;--on-deep:#E7EDE2;--on-deep-2:#9FB1A3;--deep-line:#1F3528;
-  --accent:#E9BC3A;--accent-ink:#E9BC3A;--on-accent:#1A1400;
-  --fc:#62A9E6;--good:#52B469;--mid:#B3C04A;--weak:#E3814A;--error:#F2B8B5;color-scheme:dark;
-}
-*{box-sizing:border-box}
+:root[data-theme="dark"]{--bg:#0e141e;--surface:#151d2a;--soft:#1b2534;--ink:#e6ebf2;--ink2:#c3ccd8;--muted:#8b97a8;--line:#263245;--accent:#7fa2f0;--on-accent:#0e141e;
+  --fc:#62A9E6;--good:#52B469;--mid:#B3C04A;--weak:#E3814A;--error:#F2B8B5;color-scheme:dark}
+:root[data-palette="paper"]{--bg:#f6f1e7;--surface:#fffdf8;--soft:#efe7d8;--ink:#2b2620;--ink2:#4a4136;--muted:#6e6455;--line:#e3d9c6;--accent:#a8571a}
+:root[data-palette="mint"]{--bg:#eef7f3;--surface:#fff;--soft:#e0f1ea;--ink:#15302a;--ink2:#2c4a42;--muted:#557069;--line:#cde4da;--accent:#0b7f62}
+:root[data-palette="lavender"]{--bg:#f5f3fc;--surface:#fff;--soft:#ebe7f8;--ink:#231f3a;--ink2:#3d3760;--muted:#625c80;--line:#dcd6f0;--accent:#5b45c4}
+:root[data-theme="dark"][data-palette="oled"]{--bg:#000;--surface:#0d0d0d;--soft:#1a1a1a;--ink:#ededed;--ink2:#cfcfcf;--muted:#9b9b9b;--line:#262626}
+:root[data-theme="dark"][data-palette="slate"]{--bg:#23272f;--surface:#2c313b;--soft:#363c48;--ink:#e2e6ec;--ink2:#c6ccd6;--muted:#a0aab6;--line:#404857;--accent:#8cbcea;--on-accent:#23272f}
+:root[data-theme="dark"][data-palette="grape"]{--bg:#17121f;--surface:#221a2e;--soft:#2d243c;--ink:#ede7f8;--ink2:#d2c8e6;--muted:#ab9fc2;--line:#3a2f4d;--accent:#b89dff;--on-accent:#17121f}
+:root{--btn:var(--accent);--on-btn:var(--on-accent);--hl:color-mix(in srgb,var(--accent) 22%,transparent);--fg:var(--ink);--green:#1E5A3A}
+*{box-sizing:border-box;margin:0;padding:0}
 html{padding-top:env(safe-area-inset-top,0px)}
-body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:17px;line-height:1.7;margin:0;-webkit-font-smoothing:antialiased}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.65 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 img{max-width:100%}
 [hidden]{display:none!important}
-.wrap{--gutter:24px;max-width:1120px;margin:0 auto;padding-inline:var(--gutter)}
-h1,h2,h3{font-family:var(--font-display);text-wrap:balance;margin:0;line-height:1.12;letter-spacing:-.01em;font-weight:600}
-p{margin:0}
-a{color:inherit}
-button,input{font-family:inherit}
+a{color:inherit;text-decoration:none}
+button,input,select{font-family:inherit}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-.label{font:600 12px var(--font-body);letter-spacing:.18em;text-transform:uppercase;color:var(--accent-ink);display:flex;align-items:center;gap:12px}
-.label::before{content:"";width:24px;height:1px;background:currentColor}
+.wrap{--gutter:24px;max-width:1080px;margin:0 auto;padding-inline:var(--gutter)}
+@media (max-width:600px){.wrap{--gutter:20px}}
+h1,h2,h3{font-family:var(--display);font-weight:800;letter-spacing:-.025em;line-height:1.08;text-wrap:balance}
+h2{font-size:clamp(30px,4.6vw,46px)}
+.hl{background:linear-gradient(transparent 55%,var(--hl) 55%,var(--hl) 95%,transparent 95%)}
+.chip{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:4px 14px;font:700 12px var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--ink2);background:var(--bg)}
+.chip::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 26px;border-radius:999px;font:700 16px var(--body);border:1px solid var(--btn);background:var(--btn);color:var(--on-btn);white-space:nowrap;cursor:pointer;transition:filter .2s,border-color .2s}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--ink2);filter:none}
+.btn.sm{min-height:40px;padding:0 16px;font-size:14px}
+.btn.off{background:transparent;color:var(--muted);border:1px dashed var(--line);cursor:default;filter:none}
+.btn svg{flex:none}
+section{padding-block:80px;scroll-margin-top:72px}
+.head{display:flex;flex-direction:column;align-items:flex-start;gap:14px;margin-bottom:32px}
+.head p{color:var(--muted);max-width:40em}
 
-/* top bar */
-.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--deep);color:var(--on-deep);border-bottom:1px solid var(--deep-line)}
-.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:12px}
-.brand-mark{display:block;width:44px;height:44px}
-.brand-word{display:block;height:32px;width:auto}
-.brand{font-family:var(--font-display);font-weight:600;font-size:19px;letter-spacing:.01em;text-decoration:none;display:flex;align-items:center;gap:14px}
-.nav{display:flex;align-items:center;gap:6px}
-.nav a{font:500 15px var(--font-body);text-decoration:none;padding:10px 12px;color:var(--on-deep-2)}
-.nav a:hover,.nav a[aria-current="page"]{color:var(--on-deep)}
-.nav a[aria-current="page"]{box-shadow:inset 0 -2px 0 var(--accent)}
-.sq{font:600 14px var(--font-body);background:transparent;color:var(--on-deep);border:1px solid var(--deep-line);border-radius:var(--r);min-width:44px;min-height:44px;padding:0 12px;cursor:pointer;display:grid;place-items:center}
-.sq:hover{border-color:var(--on-deep-2)}
-.sep{width:1px;height:24px;background:var(--deep-line);margin-inline:6px}
+/* header */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:12px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font:800 18px var(--display);letter-spacing:-.01em;margin-right:auto;white-space:nowrap}
+.brand i,.lp-logo i{flex:none;width:34px;height:34px;border-radius:10px;background:var(--green);display:grid;place-items:center}
+.brand i img{width:26px;height:26px}
+.nav{display:flex;gap:4px;font-size:15px;color:var(--ink2);margin-right:8px}
+.nav a{padding:8px 10px;border-radius:8px}
+.nav a:hover,.nav a[aria-current="page"]{color:var(--ink)}
+.nav a[aria-current="page"]{box-shadow:inset 0 -2px 0 var(--accent);border-radius:0}
+@media (max-width:820px){.nav{display:none}}
+.sq{flex:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);display:grid;place-items:center;font:700 16px var(--body);cursor:pointer}
+.sq:hover{border-color:var(--ink2)}
 
-/* buttons */
-.btn{display:inline-flex;align-items:center;justify-content:space-between;gap:18px;min-height:52px;padding:14px 22px;border-radius:var(--r);font:600 16px var(--font-body);letter-spacing:.01em;text-decoration:none;cursor:pointer;border:1px solid transparent;transition:background-color .2s,border-color .2s,color .2s;background:transparent}
-.btn svg{transition:transform .2s;flex:none}
-.btn:hover svg{transform:translateX(4px)}
-.btn.primary{background:var(--accent);color:var(--on-accent)}
-.btn.primary:hover{background:color-mix(in srgb,var(--accent) 88%,#fff)}
-.btn.line-dark{color:var(--on-deep);border-color:color-mix(in srgb,var(--on-deep) 35%,transparent)}
-.btn.line-dark:hover{border-color:var(--on-deep)}
-.btn.line{color:var(--fg);border-color:var(--line-strong)}
-.btn.line:hover{border-color:var(--fg)}
-.btn.off{color:var(--muted);border:1px dashed var(--line-strong);cursor:default}
-.btn.off:hover svg{transform:none}
-.btn.sm{min-height:44px;padding:10px 16px;font-size:15px;gap:12px}
+/* appearance sheet: bottom sheet on phones, small panel at the top right on wider screens */
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:30}
+.sheet{position:fixed;z-index:31;left:0;right:0;bottom:0;background:var(--surface);color:var(--ink);border-radius:22px 22px 0 0;padding:10px 20px calc(24px + env(safe-area-inset-bottom));box-shadow:0 -10px 40px rgba(0,0,0,.18);max-width:560px;margin:0 auto;max-height:90vh;overflow:auto}
+.sheet .grab{width:40px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 14px}
+.sheet .hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.sheet h3{font-size:22px}
+.sheet .close{width:36px;height:36px;border-radius:50%;border:0;background:var(--soft);color:var(--ink);font-size:16px;cursor:pointer}
+.mseg{display:flex;background:var(--soft);border-radius:12px;padding:4px;gap:4px;margin-bottom:22px}
+.mseg button{flex:1;height:40px;border:0;border-radius:9px;background:none;color:var(--ink2);font:600 15px var(--body);cursor:pointer}
+.mseg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.lk{font:800 12.5px var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:4px 0 10px}
+.looks{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:18px}
+.look{border:2px solid transparent;border-radius:18px;background:none;padding:6px 4px 8px;display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--ink);font:700 13.5px/1.2 var(--body);cursor:pointer;text-align:center}
+.look[aria-pressed="true"]{border-color:var(--accent)}
+.look .p{width:100%;aspect-ratio:1.18;border-radius:14px;border:1px solid rgba(128,128,128,.28);display:grid;place-items:center}
+.look .c{width:64%;height:56%;border-radius:9px;display:flex;flex-direction:column;justify-content:center;gap:7px;padding-left:16%}
+.look .c i{width:34%;height:9px;border-radius:5px}
+.look .c b{width:55%;height:7px;border-radius:4px;background:rgba(128,128,128,.35)}
+@media (min-width:700px){.sheet{bottom:auto;top:76px;right:max(24px,calc((100vw - 1080px)/2 + 24px));left:auto;width:420px;border-radius:20px;margin:0}.sheet .grab{display:none}}
 
 /* home hero */
-.hero{background:var(--deep);color:var(--on-deep);padding-block:88px 96px;position:relative;overflow:hidden}
-.hero::after{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--deep-line) 1px,transparent 1px),linear-gradient(90deg,var(--deep-line) 1px,transparent 1px);background-size:56px 56px;opacity:.35;mask-image:linear-gradient(100deg,transparent 45%,#000 85%);-webkit-mask-image:linear-gradient(100deg,transparent 45%,#000 85%);pointer-events:none}
-.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:64px;align-items:end}
-.hero .label,.dir-hero .label{color:var(--accent)}
-.hero h1{font-size:clamp(38px,6vw,68px);margin-top:22px}
-.hero h1 em{font-style:normal;color:var(--accent)}
-.hero .lead{font-size:19px;max-width:32em;margin-top:24px;color:var(--on-deep-2)}
-.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:40px}
-.facts{border-top:1px solid var(--deep-line)}
-.fact{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;padding-block:18px;border-bottom:1px solid var(--deep-line);align-items:baseline}
-.fact b{font:500 26px var(--font-data);color:var(--accent)}
-.fact span{color:var(--on-deep-2);font-size:15px}
-
-section{padding-block:96px}
-.sec-head{max-width:42em}
-.sec-head h2{font-size:clamp(28px,4vw,44px);margin-top:16px}
-.sec-head p{color:var(--muted);margin-top:16px;font-size:18px}
-
-.why .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:72px}
-.why .quote{font-family:var(--font-display);font-weight:500;font-size:clamp(24px,3vw,34px);line-height:1.3;margin-top:28px;padding-left:24px;border-left:2px solid var(--accent)}
-.why .body{display:flex;flex-direction:column;gap:20px;font-size:18px;padding-top:44px}
-
-.problems{background:var(--surface);border-block:1px solid var(--line)}
-.pgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);margin-top:48px;border:1px solid var(--line);border-radius:var(--r-card);overflow:hidden}
-.plist{display:flex;flex-direction:column;border-right:1px solid var(--line)}
-.ptab{display:grid;grid-template-columns:44px minmax(0,1fr) 20px;gap:12px;align-items:center;text-align:left;padding:22px 24px;min-height:76px;background:transparent;border:0;border-bottom:1px solid var(--line);color:var(--muted);cursor:pointer;font:500 17px var(--font-body)}
-.ptab:last-child{border-bottom:0}
-.ptab .n{font:500 13px var(--font-data);color:var(--muted)}
-.ptab svg{opacity:0;transition:opacity .2s,transform .2s;color:var(--accent-ink)}
-.ptab:hover{color:var(--fg)}
-.ptab[aria-selected="true"]{background:var(--bg);color:var(--fg);font-weight:600;box-shadow:inset 3px 0 0 var(--accent)}
-.ptab[aria-selected="true"] svg{opacity:1;transform:translateX(2px)}
-.ppanel{padding:40px;display:flex;flex-direction:column;gap:28px;min-width:0}
-.pblock .k{font:600 12px var(--font-body);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
-.pblock p{margin-top:10px;font-size:18px}
-.pblock.ours .k{color:var(--accent-ink)}
-.pblock.ours p{font-family:var(--font-display);font-size:clamp(20px,2.4vw,26px);line-height:1.35;font-weight:500}
-.pdots{display:flex;gap:6px;margin-top:auto}
-.pdots i{width:22px;height:3px;background:var(--line)}
-.pdots i.on{background:var(--accent)}
-@media (max-width:900px){
-  .plist .ppanel{padding:4px 20px 22px 80px;gap:14px;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:inset 3px 0 0 var(--accent)}
-  .plist .ppanel:last-child{border-bottom:0}
-  .plist .pdots{display:none}
-  .pgrid>.plist{border-bottom:0}
-  .ptab[aria-expanded="true"]{border-bottom:0}
-  .ptab svg{opacity:.6;transform:rotate(90deg)}
-  .ptab[aria-expanded="true"] svg{opacity:1;transform:rotate(-90deg)}
+.hero{position:relative;padding-block:56px 40px;overflow:hidden}
+.hgrid{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px;align-items:center}
+.ttl{display:flex;gap:20px;align-items:center;margin-top:22px}
+.appicon{flex:none;width:96px;height:96px;border-radius:24px;background:linear-gradient(145deg,#2C7A50,#123A26);display:grid;place-items:center;box-shadow:0 16px 32px -14px rgba(18,58,38,.6)}
+.appicon img{width:70px;height:70px}
+.hero h1{font-size:clamp(40px,6.4vw,66px)}
+.lead{margin-top:22px;font-size:18px;color:var(--ink2);max-width:28em}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+/* three phones: one app's screenshots 1, 2, 3 from left to right; the next app every 3 s */
+.fan{position:relative;height:440px;margin-bottom:64px}
+.fan .ph{position:absolute;top:0;width:196px;aspect-ratio:780/1688;border-radius:30px;border:7px solid #111;box-shadow:0 24px 50px -24px rgba(0,0,0,.45);background:#222;overflow:hidden;display:block}
+.fan .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .7s ease}
+.fan .ph img.on{opacity:1}
+.fan .ph:nth-child(1){left:8%;transform:rotate(-7deg) translateY(36px)}
+.fan .ph:nth-child(2){left:31%;z-index:2}
+.fan .ph:nth-child(3){left:54%;transform:rotate(7deg) translateY(36px)}
+.fancap{position:absolute;left:0;right:0;top:calc(100% + 36px);font:600 14px var(--body);color:var(--ink2);z-index:3;display:flex;justify-content:center;align-items:center;gap:8px;min-height:24px}
+.fancap img{width:24px;height:24px;border-radius:7px}
+@media (max-width:820px){
+  .hero{padding-top:36px}
+  .hgrid{grid-template-columns:minmax(0,1fr);gap:28px}
+  .ttl{gap:16px}.appicon{width:76px;height:76px;border-radius:20px}.appicon img{width:54px;height:54px}
+  .lead{font-size:17px}
+  .fan{height:340px;margin-bottom:40px;margin-inline:calc(var(--gutter)*-1)}
+  .fancap{top:calc(100% + 8px)}
+  .fan .ph{width:136px;border-width:5px;border-radius:22px}
+  .fan .ph:nth-child(1){left:calc(50% - 190px)}.fan .ph:nth-child(2){left:calc(50% - 68px)}.fan .ph:nth-child(3){left:calc(50% + 54px)}
 }
-@media (max-width:560px){.plist .ppanel{padding-left:20px}}
-
-.promise-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:48px;border-top:1px solid var(--line-strong)}
-.pr{padding:28px 24px 8px 0;display:flex;flex-direction:column;gap:12px}
-.pr+.pr{padding-left:24px;border-left:1px solid var(--line)}
-.pr .ix{font:500 13px var(--font-data);color:var(--accent-ink)}
-.pr h3{font-size:21px}
-.pr p{color:var(--muted);font-size:16px}
-
-.band{background:var(--deep);color:var(--on-deep)}
-.band .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) auto;gap:40px;align-items:center}
-.band h2{font-size:clamp(28px,4vw,44px)}
-.band p{color:var(--on-deep-2);margin-top:14px;max-width:34em}
-.band .count{font:500 13px var(--font-data);color:var(--accent);letter-spacing:.06em}
-
-.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:start}
-.cards{display:flex;flex-direction:column;border-top:1px solid var(--line-strong)}
-.ccard{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-block:24px;border-bottom:1px solid var(--line)}
-.ccard .k{font:600 12px var(--font-body);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
-.ccard .v{font:500 24px var(--font-data);user-select:all;margin-top:4px}
-.ccard .who{color:var(--muted);font-size:15px;margin-top:2px}
-.cacts{display:flex;gap:8px;flex-wrap:wrap}
-.copy{font:600 14px var(--font-body);background:transparent;color:var(--fg);border:1px solid var(--line-strong);border-radius:var(--r);padding:0 16px;min-height:44px;cursor:pointer}
-.copy:hover{border-color:var(--fg)}
-
-.shareband{background:var(--surface);border-top:1px solid var(--line)}
-.shareband .wrap{padding-block:32px;display:flex;align-items:center;gap:24px;flex-wrap:wrap}
-/* Until apps.json has loaded, the views are nearly empty; keep the share band and footer out of sight so a refresh does not open on the QR code. */
-body.loading .shareband,body.loading footer,body.loading .soon{display:none}
-body.loading #appGrid{min-height:100vh}
-/* Placeholder cards shown for the fraction of a second while the app list loads */
-.skel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);overflow:hidden;padding-bottom:22px}
-.skel i{display:block;background:var(--line);border-radius:4px;animation:skpulse 1.1s ease-in-out infinite alternate}
-.skel .sk-cover{aspect-ratio:16/9;border-radius:0;margin-bottom:34px}
-.skel .sk-line{height:12px;margin:12px 20px 0}
-.skel .w60{width:60%;height:20px}.skel .w90{width:85%}.skel .w40{width:40%}
-@keyframes skpulse{from{opacity:.55}to{opacity:1}}
-@media (prefers-reduced-motion:reduce){.skel i{animation:none}}
-.shareband .qr{flex:none;width:132px;height:132px;padding:8px;background:#fff;border:1px solid var(--line);border-radius:var(--r)}
-.shareband .qr img{width:100%;height:100%;display:block;image-rendering:pixelated}
-.shareband .txt{flex:1;min-width:220px;display:flex;flex-direction:column;gap:8px}
-.shareband h2{font-size:24px}
-.shareband p{color:var(--muted);font-size:15px}
-.shareband .url{font:500 15px var(--font-data);user-select:all}
-.shareband .cacts{margin-top:4px}
+@media (prefers-reduced-motion:reduce){.fan .ph img{transition:none}}
 /* New-app notifications: one slim bar at the top of the home page */
-.nbar{position:relative;z-index:1;margin-bottom:48px}
-.nbar[hidden]{display:none}
-.nbar .in{display:flex;align-items:center;gap:12px;padding:10px 10px 10px 16px;border:1px solid var(--deep-line);border-radius:var(--r);background:color-mix(in srgb,var(--on-deep) 5%,transparent)}
+.nbar{position:relative;z-index:1;margin-bottom:28px}
+.nbar .in{display:flex;align-items:center;gap:12px;padding:8px 8px 8px 16px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}
 .nbar .bell{flex:none;font-size:18px;line-height:1}
-.nbar .msg{flex:1;min-width:0;font:500 15px/1.35 var(--font-body);color:var(--on-deep)}
-.nbar .msg small{display:block;font-size:13px;font-weight:400;color:var(--on-deep-2);margin-top:2px}
-.nbar .go{flex:none;min-height:40px;padding:8px 14px;border:0;border-radius:var(--r);background:var(--accent);color:var(--on-accent);font:600 14px var(--font-body);cursor:pointer}
+.nbar .msg{flex:1;min-width:0;font:600 15px/1.35 var(--body);color:var(--ink)}
+.nbar .msg small{display:block;font-size:13px;font-weight:400;color:var(--muted);margin-top:2px}
+.nbar .go{flex:none;min-height:40px;padding:0 16px;border:0;border-radius:999px;background:var(--btn);color:var(--on-btn);font:700 14px var(--body);cursor:pointer}
 .nbar .go:disabled{opacity:.6;cursor:default}
-.nbar .x{flex:none;width:40px;height:40px;border:0;background:transparent;color:var(--on-deep-2);font-size:20px;cursor:pointer;border-radius:var(--r)}
-.nbar .x:hover{color:var(--on-deep)}
-.nbar ol{margin:10px 0 0;padding:12px 16px 12px 34px;border:1px solid var(--deep-line);border-radius:var(--r);color:var(--on-deep-2);font-size:14px;display:flex;flex-direction:column;gap:6px}
-.nbar ol[hidden]{display:none}
-.hero.with-nbar{padding-top:24px}
+.nbar .x{flex:none;width:40px;height:40px;border:0;background:transparent;color:var(--muted);font-size:18px;cursor:pointer;border-radius:50%}
+.nbar .x:hover{color:var(--ink)}
+.nbar ol{margin:10px 0 0;padding:12px 16px 12px 34px;border:1px solid var(--line);border-radius:16px;background:var(--surface);color:var(--ink2);font-size:14px;display:flex;flex-direction:column;gap:6px}
+.hero.with-nbar{padding-top:20px}
 body.loading .nbar{display:none}
+
+/* numbers */
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.nums div{padding:26px 0;min-width:0}
+.nums div+div{padding-left:24px;border-left:1px solid var(--line)}
+.nums small{display:block;font:700 12px var(--body);letter-spacing:.1em;color:var(--muted);text-transform:uppercase}
+.nums b{display:inline-block;font:800 clamp(34px,6vw,58px)/1.05 var(--display);letter-spacing:-.03em;margin-top:6px;white-space:nowrap}
+@media (max-width:600px){.nums div+div{padding-left:14px}.nums small{font-size:11px;letter-spacing:.04em}}
+
+/* app rows (home list, directory, "more like this") */
+.filters{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px;margin-bottom:8px}
+.filters::-webkit-scrollbar{display:none}
+.fchip{flex:none;min-height:38px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink2);font:600 14px var(--body);cursor:pointer;white-space:nowrap}
+.fchip:hover{border-color:var(--ink2)}
+.fchip[aria-pressed="true"]{background:var(--btn);color:var(--on-btn);border-color:var(--btn)}
+.fchip span{opacity:.6;margin-left:6px;font-weight:500}
+@media (max-width:820px){.filters{margin-inline:calc(var(--gutter)*-1);padding-inline:var(--gutter);-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 var(--gutter),#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent 0,#000 var(--gutter),#000 calc(100% - 28px),transparent)}}
+.list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px}
+@media (max-width:820px){.list{grid-template-columns:minmax(0,1fr)}}
+.row{display:flex;gap:12px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line);min-width:0}
+.row .rl{flex:1;min-width:0;display:flex;gap:14px;align-items:center}
+.row .rl>img,.row .ini,.dlogo img,.dlogo .ini{flex:none;width:58px;height:58px;border-radius:15px;border:1px solid var(--line);object-fit:cover;background:var(--surface)}
+.ini{display:grid;place-items:center;font:800 18px var(--display);font-style:normal;color:var(--ink)}
+.row .t{flex:1;min-width:0}
+.row b{display:block;font:700 16.5px/1.3 var(--display);letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .tl{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:14px;line-height:1.45;color:var(--muted);margin-top:2px}
+.row small{display:block;font-size:12.5px;color:var(--muted);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.85}
+.new{display:inline-block;font:800 10.5px/1.5 var(--body);font-style:normal;background:var(--hl);color:var(--ink);border-radius:4px;padding:1px 5px;margin-left:6px;vertical-align:2px;letter-spacing:.04em}
+h1 .new{font-size:13px;vertical-align:8px}
+.row .open{flex:none;height:32px;padding:0 14px;border-radius:999px;background:var(--soft);color:var(--accent);font:700 13.5px/32px var(--body);white-space:nowrap}
+.row .open:hover{background:var(--hl)}
+.row .open.off{color:var(--muted);background:transparent;border:1px dashed var(--line);line-height:30px}
+.row .rl:hover b{text-decoration:underline;text-underline-offset:3px}
+mark{background:color-mix(in srgb,var(--accent) 30%,transparent);color:inherit;padding:0 1px;border-radius:2px}
+.more{display:flex;justify-content:center;margin-top:28px}
+/* placeholder rows while the app list loads */
+.skrow{display:flex;gap:14px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
+.skrow i{display:block;background:var(--line);border-radius:8px;animation:skpulse 1.1s ease-in-out infinite alternate}
+.skrow .a{width:58px;height:58px;border-radius:15px;flex:none}
+.skrow span{flex:1;display:flex;flex-direction:column;gap:8px}
+.skrow .b{height:14px;width:55%}.skrow .c{height:11px;width:85%}
+@keyframes skpulse{from{opacity:.55}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.skrow i{animation:none}}
+
+/* about */
+.why{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:start}
+@media (max-width:820px){.why{grid-template-columns:minmax(0,1fr);gap:24px}}
+.why blockquote{font:800 clamp(28px,3.6vw,40px)/1.2 var(--display);letter-spacing:-.02em}
+.why p{color:var(--ink2);margin-bottom:14px}
+.who{display:flex;gap:12px;margin-top:22px}
+.who div{flex:1;min-width:0;border:1px solid var(--line);border-radius:16px;padding:14px 16px;background:var(--surface)}
+.who b{display:block;font:700 15px var(--display)}
+.who span{font-size:13px;color:var(--muted)}
+/* problems */
+.probs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media (max-width:820px){.probs{grid-template-columns:minmax(0,1fr)}}
+.prob{border:1px solid var(--line);border-radius:20px;background:var(--surface);overflow:hidden;display:flex;flex-direction:column}
+.prob .q{padding:20px 22px 16px;flex:1}
+.prob small{display:block;font:800 11.5px var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.prob .q b{display:block;font:800 21px/1.25 var(--display);letter-spacing:-.01em}
+.prob .q p{color:var(--ink2);margin-top:6px;font-size:15px}
+.prob .s{background:var(--soft);padding:16px 22px 18px;border-top:1px solid var(--line)}
+.prob .s small{color:var(--accent)}
+.prob .s p{font-size:15px;color:var(--ink)}
+/* promises */
+.proms{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 20px}
+@media (max-width:900px){.proms{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:480px){.proms{grid-template-columns:minmax(0,1fr)}}
+.prom{border-top:2px solid var(--ink);padding-top:16px}
+.prom i{font:800 13px var(--body);font-style:normal;color:var(--accent);letter-spacing:.08em}
+.prom h3{font-size:20px;line-height:1.25;margin-top:8px}
+.prom p{color:var(--ink2);font-size:15px;margin-top:6px}
+/* faq */
+.faq details{border-top:1px solid var(--line)}
+.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;display:flex;justify-content:space-between;gap:12px;padding:20px 0;font:700 17px var(--display);cursor:pointer}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font:400 24px/1 var(--body);color:var(--muted)}
+.faq details[open] summary::after{content:"–"}
+.faq p{padding-bottom:20px;color:var(--ink2);max-width:40em}
+/* contact */
+.card{background:var(--soft);border:1px solid var(--line);border-radius:24px;padding:32px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center}
+.card h3{font-size:clamp(24px,3vw,30px)}
+.card p{color:var(--ink2);margin-top:8px}
+.people{display:flex;flex-direction:column;gap:10px}
+.person{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.person b{display:block;font:500 18px var(--data);user-select:all}
+.person span{font-size:13.5px;color:var(--muted)}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+@media (max-width:820px){.card{grid-template-columns:minmax(0,1fr);padding:24px}}
+/* share */
+.share{display:flex;gap:24px;align-items:center;flex-wrap:wrap;border:1px solid var(--line);border-radius:24px;padding:28px;background:var(--surface);margin-top:16px}
+.share .qr{flex:none;width:132px;height:132px;background:#fff;border-radius:16px;padding:10px;border:1px solid var(--line)}
+.share .qr img{width:100%;height:100%;display:block;image-rendering:pixelated}
+.share .t{flex:1;min-width:220px}
+.share h2{font-size:clamp(22px,2.6vw,28px)}
+.share p{color:var(--ink2);margin-top:6px}
+.share .url{font:500 15px var(--data);margin-top:10px;user-select:all}
+.share .acts{margin-top:14px}
+.sharewrap{padding-top:16px}
+@media (max-width:600px){.card,.share{border-radius:20px}.share{padding:22px}}
+/* Until apps.json has loaded, the views are nearly empty; keep the share card and footer out of sight so a refresh does not open on the QR code. */
+body.loading .sharewrap,body.loading footer,body.loading .soon,body.loading .noff{display:none}
+body.loading #appGrid{min-height:100vh}
 /* Bottom line for people who have notifications on: lets them turn them off here */
-.noff{border-top:1px solid var(--line);background:var(--surface)}
-.noff[hidden]{display:none}
-.noff .wrap{padding-block:14px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px;color:var(--muted)}
-.noff button{border:0;background:none;padding:6px 4px;min-height:36px;color:var(--fg);font:600 14px var(--font-body);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.noff{margin-top:40px}
+.noff .wrap{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px;color:var(--muted);padding-block:6px}
+.noff button{border:0;background:none;padding:6px 4px;min-height:36px;color:var(--ink);font:600 14px var(--body);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .noff button:disabled{opacity:.6;cursor:default}
-body.loading .noff{display:none}
-footer{background:var(--deep);color:var(--on-deep-2);font-size:14px}
-footer .wrap{padding-block:28px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+footer{background:color-mix(in srgb,var(--ink) 92%,var(--accent));color:var(--bg);margin-top:40px}
+:root[data-theme="dark"] footer{background:color-mix(in srgb,var(--bg) 55%,#000);color:var(--ink);border-top:1px solid var(--line)}
+:root[data-theme="dark"] footer small,:root[data-theme="dark"] footer .s{color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-block:32px calc(32px + env(safe-area-inset-bottom,0px))}
+footer .b{display:flex;align-items:center;gap:10px;font:800 16px var(--display)}
+footer .b img{width:24px;height:24px}
+footer small{display:block;color:#9a9a96;font-size:13px;margin-top:4px}
+footer .s{color:#9a9a96;font-size:13.5px}
 
 /* directory */
-.dir-hero{background:var(--deep);color:var(--on-deep);padding-block:40px 0}
-.dir-hero h1{font-size:clamp(30px,5vw,52px);margin-top:12px}
-.dir-hero p{color:var(--on-deep-2);margin-top:10px;max-width:36em;font-size:16px;line-height:1.55}
-.toolbar{margin-top:24px;padding-block:0 20px;display:flex;flex-direction:column;gap:12px}
-.search{display:flex;align-items:center;gap:12px;background:var(--bg);color:var(--fg);border-radius:var(--r);padding:0 14px;min-height:50px;border:1px solid var(--deep-line)}
+.dir{padding-block:44px 0}
+.dir h1{font-size:clamp(34px,5vw,52px);margin-top:16px}
+.dir .intro{color:var(--muted);margin-top:10px;max-width:36em}
+.toolbar{margin-top:24px;display:flex;flex-direction:column;gap:12px}
+.search{display:flex;align-items:center;gap:12px;background:var(--surface);color:var(--ink);border-radius:999px;padding:0 8px 0 18px;min-height:52px;border:1px solid var(--line)}
 .search:focus-within{border-color:var(--accent)}
 .search svg{flex:none;color:var(--muted)}
-.search input{flex:1;min-width:0;border:0;background:transparent;color:var(--fg);font:500 16px var(--font-body);min-height:48px;outline:0}
+.search input{flex:1;min-width:0;border:0;background:transparent;color:var(--ink);font:500 16px var(--body);min-height:48px;outline:0}
 .search input::placeholder{color:var(--muted)}
-.search button{background:transparent;border:0;color:var(--muted);cursor:pointer;min-width:44px;min-height:44px;font-size:14px}
-.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.fchip{font:500 14px var(--font-body);background:transparent;color:var(--on-deep-2);border:1px solid var(--deep-line);border-radius:999px;min-height:36px;padding:0 14px;white-space:nowrap;flex:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
-.fchip span{font:500 12px var(--font-data);opacity:.7}
-.fchip:hover{color:var(--on-deep);border-color:var(--on-deep-2)}
-.fchip[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
-.sortsel{display:inline-flex;align-items:center;gap:8px;color:var(--muted)}
-.sortsel select{font:600 13px var(--font-body);color:var(--fg);background:transparent;border:1px solid var(--line);border-radius:999px;padding:6px 30px 6px 12px;min-height:34px;cursor:pointer;-webkit-appearance:none;appearance:none;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:calc(100% - 15px) 50%,calc(100% - 10px) 50%;background-size:5px 5px;background-repeat:no-repeat}
-.sortsel select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-/* Phones and tablets: categories become one row that scrolls sideways; the right edge fades to show there is more */
-@media (max-width:900px){
-  .filters{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(var(--gutter,20px)*-1);padding-inline:var(--gutter,20px);scroll-padding-inline:var(--gutter,20px);-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 var(--gutter,20px),#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent 0,#000 var(--gutter,20px),#000 calc(100% - 28px),transparent)}
-  .filters::-webkit-scrollbar{display:none}
-}
-.totop{position:fixed;right:max(16px,env(safe-area-inset-right,0px) + 16px);bottom:calc(env(safe-area-inset-bottom,0px) + 20px);z-index:40;width:48px;height:48px;border-radius:50%;border:1px solid var(--deep-line);background:var(--deep);color:var(--on-deep);display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.22);opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .2s,transform .2s,visibility .2s}
-.totop.show{opacity:1;visibility:visible;transform:none}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .totop{background:var(--line-strong);color:var(--fg);border-color:var(--muted)}}
-:root[data-theme="dark"] .totop{background:var(--line-strong);color:var(--fg);border-color:var(--muted)}
-.totop:hover{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
-@media (prefers-reduced-motion: reduce){.totop{transition:none}}
-.result-line{font:500 13px var(--font-data);color:var(--muted);padding-block:18px 14px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.app-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
-.acard{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);display:flex;flex-direction:column;overflow:hidden;transition:border-color .2s,transform .2s}
-.acard:hover{border-color:var(--line-strong);transform:translateY(-2px)}
-.cover{aspect-ratio:16/9;max-width:100%;position:relative;background:var(--deep);display:block}
+.search input::-webkit-search-cancel-button{display:none}
+.search button{background:transparent;border:0;color:var(--muted);cursor:pointer;min-width:44px;min-height:44px;font-size:14px;border-radius:999px}
+.result-line{font-size:13.5px;color:var(--muted);padding-block:14px 4px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+.sortsel{display:inline-flex;align-items:center;gap:8px}
+.sortsel select{font:600 13px var(--body);color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 30px 6px 12px;min-height:34px;cursor:pointer;-webkit-appearance:none;appearance:none;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:calc(100% - 15px) 50%,calc(100% - 10px) 50%;background-size:5px 5px;background-repeat:no-repeat}
+.empty{border:1px dashed var(--line);border-radius:20px;padding:48px 24px;text-align:center;color:var(--muted);margin-top:20px}
+.empty h3{color:var(--ink);font-size:22px;margin-bottom:8px}
+.load-error{border:1px solid var(--error);border-left-width:4px;border-radius:12px;padding:20px 24px;margin-top:20px;background:var(--surface)}
+.load-error h3{color:var(--error);font-size:20px}
+.load-error p{margin-top:8px;color:var(--muted)}
+.load-error code{font:500 14px var(--data);color:var(--ink);display:block;margin-top:10px;white-space:pre-wrap;overflow-wrap:anywhere}
+.soon{border:1px dashed var(--line);border-radius:24px;padding:32px;display:flex;justify-content:space-between;gap:24px;align-items:center;flex-wrap:wrap;margin-top:40px}
+.soon h3{font-size:24px}
+.soon p{color:var(--muted);margin-top:8px;max-width:34em}
+
+/* detail */
+.back{display:inline-flex;align-items:center;gap:6px;margin-top:22px;font:600 15px var(--body);color:var(--ink2);min-height:44px}
+.back:hover{color:var(--ink)}
+.dhero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:44px;align-items:start;margin-top:14px}
+.dhero.nocover{grid-template-columns:minmax(0,1fr)}
+@media (max-width:860px){.dhero{grid-template-columns:minmax(0,1fr);gap:26px}}
+.idrow{display:flex;gap:18px;align-items:center}
+.dlogo img,.dlogo .ini{width:88px;height:88px;border-radius:22px;font-size:26px}
+.idrow .cat{font:800 12px var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.dhero h1{font-size:clamp(30px,4.4vw,44px);margin-top:4px;overflow-wrap:anywhere}
+.dtag{font-size:19px;line-height:1.5;color:var(--ink);margin-top:18px;font-weight:500}
+.meta{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,auto);margin-top:20px;border:1px solid var(--line);border-radius:16px;background:var(--surface);width:fit-content;max-width:100%}
+.meta div{padding:12px 16px;min-width:0}
+.meta div+div{border-left:1px solid var(--line)}
+.meta small{display:block;font:700 11.5px var(--body);letter-spacing:.08em;color:var(--muted);text-transform:uppercase}
+.meta b{font:700 15px/1.4 var(--body);display:block}
+@media (max-width:600px){.meta div{padding:10px 12px}.meta b{font-size:14px}}
+.dcta{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+.dcta .btn{min-height:54px;font-size:17px}
+.dcta .btn.main{flex:1;min-width:200px}
+.dnote{color:var(--muted);font-size:14px;margin-top:10px}
+.cover{border-radius:22px;overflow:hidden;border:1px solid var(--line);aspect-ratio:16/9;position:relative;background:var(--soft);display:block}
 .cover img.cimg{width:100%;height:100%;object-fit:cover;display:block}
 .cover .slides{display:flex;width:100%;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
 .cover .slides::-webkit-scrollbar{display:none}
 .cover .slides img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;display:block;scroll-snap-align:start}
-.cover .dots{position:absolute;right:8px;bottom:6px;display:flex;z-index:2}
+.cover .dots{position:absolute;right:10px;bottom:8px;display:flex;z-index:2}
 .cover .dots span{padding:6px;cursor:pointer}
-.cover .dots span::before{content:"";display:block;width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.45);box-shadow:0 0 2px rgba(0,0,0,.5)}
+.cover .dots span::before{content:"";display:block;width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.5);box-shadow:0 0 2px rgba(0,0,0,.5)}
 .cover .dots span.on::before{background:#fff}
-.cover .pattern{position:absolute;inset:0;background-image:linear-gradient(var(--deep-line) 1px,transparent 1px),linear-gradient(90deg,var(--deep-line) 1px,transparent 1px);background-size:28px 28px;opacity:.6}
-.cover .glyph{position:absolute;right:20px;bottom:16px;color:var(--accent);opacity:.9}
-.logo{position:absolute;left:20px;bottom:-22px;width:56px;height:56px;border-radius:var(--r);background:var(--surface);border:1px solid var(--line);display:grid;place-items:center;font:700 18px var(--font-display);color:var(--fg);overflow:hidden;z-index:1}
-.logo img{width:100%;height:100%;object-fit:cover}
-.acard .body{padding:36px 20px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
-.acard .meta{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center}
-.acard h3{font-size:22px}
-.acard .by{font-size:13px;color:var(--muted);margin-top:-6px}
-.acard .q{color:var(--muted);font-size:15px;flex:1}
-.acard .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
-.acard .acts .btn{flex:1 1 auto}
-.tags{display:flex;gap:6px;flex-wrap:wrap}
-.tag{font:600 11px var(--font-body);letter-spacing:.1em;text-transform:uppercase;padding:4px 8px;border:1px solid var(--line-strong);border-radius:2px;color:var(--muted)}
-.tag.free{border-color:var(--good);color:var(--good)}
-.newmark{display:inline-flex;align-items:center;align-self:center;font:800 11px var(--font-body);letter-spacing:.12em;text-transform:uppercase;color:var(--on-accent);padding:3px 10px;border-radius:999px;background-color:var(--accent);background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.28) 0 4px,transparent 4px 9px),linear-gradient(100deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);background-size:auto,250% 100%;background-position:0 0,150% 0;box-shadow:0 1px 3px rgba(0,0,0,.25);animation:newshine 3.2s ease-in-out infinite}
-@keyframes newshine{0%,55%{background-position:0 0,150% 0}100%{background-position:0 0,-50% 0}}
-@media (prefers-reduced-motion: reduce){.newmark{animation:none}}
-.acard .body{position:relative}
-.acard .body>.newmark{position:absolute;top:2px;left:88px}
-.langs{font:500 12px var(--font-data);color:var(--muted)}
-mark{background:color-mix(in srgb,var(--accent) 35%,transparent);color:inherit;padding:0 1px}
-.empty{border:1px dashed var(--line-strong);border-radius:var(--r-card);padding:48px 24px;text-align:center;color:var(--muted)}
-.empty h3{color:var(--fg);font-size:22px;margin-bottom:8px}
-.load-error{border:1px solid var(--error);border-left-width:4px;border-radius:var(--r);padding:20px 24px;margin-bottom:20px;background:var(--surface)}
-.load-error h3{color:var(--error);font-size:20px}
-.load-error p{margin-top:8px;color:var(--muted)}
-.load-error code{font:500 14px var(--font-data);color:var(--fg);display:block;margin-top:10px;white-space:pre-wrap;overflow-wrap:anywhere}
-.soon{border:1px dashed var(--line-strong);border-radius:var(--r-card);padding:36px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center;margin-block:24px 96px}
-.soon h3{font-size:24px}
-.soon p{color:var(--muted);margin-top:8px}
-
-/* detail */
-.detail-top{background:var(--deep);color:var(--on-deep);padding-block:28px 56px}
-.back{display:inline-flex;align-items:center;gap:10px;color:var(--on-deep-2);text-decoration:none;font:500 15px var(--font-body);min-height:44px}
-.back:hover{color:var(--on-deep)}
-.dhead{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:24px;align-items:center;margin-top:20px}
-.dlogo{width:80px;height:80px;border-radius:var(--r);background:var(--surface);color:var(--fg);display:grid;place-items:center;font:700 26px var(--font-display);overflow:hidden}
-.dlogo img{width:100%;height:100%;object-fit:cover}
-.dhead h1{font-size:clamp(32px,5vw,52px)}
-.dhead .q{font-family:var(--font-display);font-size:20px;color:var(--accent);margin-top:6px}
-.dhead .tags .tag{border-color:var(--deep-line);color:var(--on-deep-2)}
-.dhead .tags .tag.free{border-color:var(--good);color:#8FD6A1}
-.dbody{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px;padding-block:56px 40px}
-.dinfo{display:flex;flex-direction:column;gap:20px;min-width:0}
-.dinfo .desc{font-size:18px}
-.feats{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 20px;font-size:16px;border-top:1px solid var(--line);padding-top:20px}
-.feats li{display:flex;gap:10px;align-items:flex-start}
-.feats li::before{content:"";flex:none;width:6px;height:6px;margin-top:10px;background:var(--accent)}
-.dinfo small{color:var(--muted);font-size:13px;display:block}
-.dinfo small+small{margin-top:-16px}
-/* No sample chart: use the full width — description on the left, features and details on the right (desktop) */
-@media (min-width:901px){
-  .dbody.nodemo{grid-template-columns:minmax(0,1fr)}
-  .dbody.nodemo>div:last-child{display:none}
-  .dbody.nodemo .dinfo{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);column-gap:56px;row-gap:0;align-items:start}
-  .dbody.nodemo .desc{grid-column:1;grid-row:1/span 5}
-  .dbody.nodemo .feats{grid-column:2;grid-template-columns:minmax(0,1fr);border-top:0;padding-top:4px;margin-bottom:20px}
-  .dbody.nodemo small{grid-column:2;margin-top:0}
-  .dbody.nodemo small+small{margin-top:4px}
-}
-.demo{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);padding:28px;min-width:0}
-.demo-head{display:flex;justify-content:space-between;gap:8px;font:500 12px var(--font-data);color:var(--muted)}
-.seg{display:grid;margin-top:16px;border:1px solid var(--line-strong);border-radius:var(--r)}
-.seg button{background:transparent;border:0;border-right:1px solid var(--line-strong);padding:10px 12px;min-height:56px;cursor:pointer;color:var(--fg);text-align:left;display:flex;flex-direction:column;gap:4px;min-width:0}
-.seg button:last-child{border-right:0}
-.seg .cn{font:500 12px var(--font-data);color:var(--muted);overflow-wrap:anywhere}
-.seg .cv{font:600 14px var(--font-body);font-variant-numeric:tabular-nums}
-.seg .bar{height:3px;background:var(--line);width:100%}
-.seg .bar i{display:block;height:100%;background:var(--accent)}
-.seg button[aria-pressed="true"]{background:var(--bg);box-shadow:inset 0 -2px 0 var(--accent)}
-.seg button[aria-pressed="true"] .cn{color:var(--fg)}
+.dsec{padding-block:64px 0}
+h2.s{font-size:clamp(24px,3vw,30px);margin-bottom:18px}
+.gallery{display:flex;gap:16px;overflow-x:auto;scrollbar-width:none;padding:4px 2px 12px;scroll-snap-type:x mandatory}
+.gallery::-webkit-scrollbar{display:none}
+.gallery img{flex:none;width:200px;height:auto;aspect-ratio:780/1688;object-fit:cover;border-radius:26px;border:6px solid #111;scroll-snap-align:start;box-shadow:0 16px 34px -20px rgba(0,0,0,.45);background:#222}
+@media (max-width:600px){.gallery img{width:168px;border-width:5px;border-radius:22px}.gallery{margin-inline:calc(var(--gutter)*-1);padding-inline:var(--gutter);scroll-padding-inline:var(--gutter)}}
+.two{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:44px}
+@media (max-width:860px){.two{grid-template-columns:minmax(0,1fr);gap:36px}}
+.desc{font-size:17px;color:var(--ink2);line-height:1.75}
+.feats{list-style:none;display:grid;gap:10px}
+.feats li{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--surface);font-size:15.5px}
+.feats li::before{content:"✓";flex:none;width:22px;height:22px;border-radius:50%;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;font:800 12px var(--body);margin-top:1px}
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:9;padding:12px 20px calc(12px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);display:none;gap:12px;align-items:center}
+.sticky img,.sticky .ini{width:40px;height:40px;border-radius:11px;flex:none;font-size:14px}
+.sticky b{flex:1;min-width:0;font:700 15px var(--display);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:860px){.sticky{display:flex;transform:translateY(110%);transition:transform .25s;visibility:hidden}.sticky.on{transform:none;visibility:visible}#viewApp{padding-bottom:40px}body.on-detail .totop{bottom:calc(env(safe-area-inset-bottom,0px) + 84px)}}
+/* sample chart */
+.demo{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:24px;min-width:0;max-width:640px}
+.demo-head{display:flex;justify-content:flex-end;font:500 12px var(--data);color:var(--muted)}
+.cseg{display:grid;margin-top:8px;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.cseg button{background:transparent;border:0;border-right:1px solid var(--line);padding:10px 12px;min-height:56px;cursor:pointer;color:var(--ink);text-align:left;display:flex;flex-direction:column;gap:4px;min-width:0}
+.cseg button:last-child{border-right:0}
+.cseg .cn{font:500 12px var(--data);color:var(--muted);overflow-wrap:anywhere}
+.cseg .cv{font:600 14px var(--body);font-variant-numeric:tabular-nums}
+.cseg .bar{height:3px;background:var(--line);width:100%;border-radius:2px}
+.cseg .bar i{display:block;height:100%;background:var(--accent);border-radius:2px}
+.cseg button[aria-pressed="true"]{background:var(--soft);box-shadow:inset 0 -2px 0 var(--accent)}
+.cseg button[aria-pressed="true"] .cn{color:var(--ink)}
 svg.chart{width:100%;height:auto;display:block;margin-top:14px;touch-action:manipulation}
 svg.chart .hit{cursor:pointer;fill:transparent}
-svg.chart .sel{fill:color-mix(in srgb,var(--accent) 18%,transparent)}
+svg.chart .sel{fill:color-mix(in srgb,var(--accent) 16%,transparent)}
 .legend{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--muted)}
 .legend span{display:flex;align-items:center;gap:6px}
 .legend i{width:16px;height:2px;display:inline-block}
-.info{margin-top:12px;min-height:52px;padding:12px 14px;background:var(--bg);border:1px solid var(--line);border-radius:var(--r);font-size:15px;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center}
-.info b{font:500 15px var(--font-data);font-variant-numeric:tabular-nums}
-.st{font:600 11px var(--font-body);letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:2px;color:#fff}
+.info{margin-top:12px;min-height:52px;padding:12px 14px;background:var(--soft);border:1px solid var(--line);border-radius:12px;font-size:15px;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center}
+.info b{font:500 15px var(--data);font-variant-numeric:tabular-nums}
+.st{font:600 11px var(--body);letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:4px;color:#fff}
+:root[data-theme="dark"] .st{color:#111}
 .note{font-size:12px;margin-top:10px;color:var(--muted)}
-.shots{padding-bottom:96px}
-.shots h2{font-size:24px;margin-bottom:16px}
-.gallery{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px}
-.gallery img{flex:none;height:min(520px,70vh);width:auto;max-width:85%;border-radius:var(--r-card);border:1px solid var(--line);scroll-snap-align:start;object-fit:contain;background:var(--surface)}
 
-@media (max-width:900px){
-  .hero .wrap,.why .wrap,.contact .wrap,.band .wrap,.pgrid,.soon,.dbody{grid-template-columns:minmax(0,1fr)}
-  .why .body{padding-top:0}
-  .plist{border-right:0;border-bottom:1px solid var(--line)}
-  .promise-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .pr:nth-child(3){padding-left:0;border-left:0}
-  .ppanel{padding:28px}
-  section{padding-block:64px}
-  .hero{padding-block:56px 64px}
-  .dhead{grid-template-columns:auto minmax(0,1fr)}
-  .dhead .dact{grid-column:1/-1}
+/* back to top */
+.totop{position:fixed;right:max(16px,env(safe-area-inset-right,0px) + 16px);bottom:calc(env(safe-area-inset-bottom,0px) + 20px);z-index:20;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.18);opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .2s,transform .2s,visibility .2s,bottom .25s}
+.totop.show{opacity:1;visibility:visible;transform:none}
+.totop:hover{background:var(--btn);color:var(--on-btn);border-color:var(--btn)}
+
+/* phones: tighter vertical rhythm */
+@media (max-width:600px){
+  section{padding-block:56px}
+  .hero{padding-block:28px 32px}
+  .dir{padding-top:28px}
+  .dsec{padding-top:48px}
+  .cta .btn{flex:1}
+  .soon{padding:24px}.soon .btn{width:100%}
+  .who{flex-direction:column}
 }
-@media (max-width:560px){
-  .brand-mark{width:38px;height:38px}
-  .lp-logo img:first-child{width:46px;height:46px}
-  .lp-logo img:last-child{height:30px}
-  .brand-word{height:24px}
-  .wrap{--gutter:16px}
-  .nav .navlink{display:none}
-  .promise-grid{grid-template-columns:minmax(0,1fr)}
-  .pr,.pr+.pr{padding-left:0;border-left:0;border-bottom:1px solid var(--line);padding-bottom:24px}
-  .feats{grid-template-columns:minmax(0,1fr)}
-  .fact{grid-template-columns:96px minmax(0,1fr)}
-  .cta .btn,.soon .btn{width:100%}
-  .sep{display:none}
-  .app-grid{grid-template-columns:minmax(0,1fr)}
-  .dlogo{width:56px;height:56px}
-  .dhead{grid-template-columns:56px minmax(0,1fr);row-gap:14px}
-  .dhead>div:nth-child(2){display:contents}
-  .dhead .tags{grid-column:2;align-self:center}
-  .dhead #dName{grid-column:1/-1;margin-top:0!important}
-  .dhead .q{grid-column:1/-1;font-size:17px;margin-top:-6px}
-  .dinfo .desc{font-size:16.5px}
-  .demo{padding:20px}
-}
-/* Phones: tighter vertical rhythm on every page, so content starts sooner and sections do not float apart */
-@media (max-width:560px){
-  .hero{padding-block:32px 40px}
-  .hero .wrap{gap:28px}
-  .hero h1{margin-top:14px}
-  .hero .lead{margin-top:16px;font-size:17px}
-  .cta{margin-top:24px}
-  section{padding-block:44px}
-  .sec-head h2{margin-top:12px}
-  .sec-head p{margin-top:10px;font-size:16px}
-  .why .quote{margin-top:20px}
-  .pgrid,.promise-grid{margin-top:28px}
-  .dir-hero{padding-top:24px}
-  .toolbar{margin-top:18px}
-  .detail-top{padding-block:16px 28px}
-  .dhead{margin-top:14px;gap:16px}
-  .dbody{padding-block:28px 24px;gap:28px}
-  .shots{padding-bottom:40px}
-  .shareband .wrap{padding-block:24px}
-  footer .wrap{padding-block:20px}
-  .why .wrap,.contact .wrap{gap:24px}
-  .why .body{font-size:16px;gap:14px}
-  .pr,.pr+.pr{padding-top:18px;padding-bottom:18px;gap:8px}
-  .pr h3{font-size:19px}
-  .ppanel{padding:22px;gap:18px}
-  .band .wrap{gap:24px}
-  .ccard{padding-block:16px}
-}
-@media (max-width:380px){.brand-mark{width:34px;height:34px}.brand-word{height:21px}.brand{gap:8px}}
-.lp{position:fixed;inset:0;z-index:50;background:var(--deep);color:var(--on-deep);display:grid;place-items:center;padding:24px 16px;overflow:auto}
-.lp[hidden]{display:none}
+/* first visit: choose a language */
+.lp{position:fixed;inset:0;z-index:50;background:var(--bg);color:var(--ink);display:grid;place-items:center;padding:24px 16px;overflow:auto}
 .lp-box{width:100%;max-width:400px;text-align:center}
-.lp-logo{display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:40px}
-.lp-logo img:first-child{width:56px;height:56px}
-.lp-logo img:last-child{height:36px;width:auto}
-.lp h2{font:600 22px var(--font-display);margin:0 0 6px}
-.lp p{color:var(--on-deep-2);margin:0 0 28px;font-size:15px}
+.lp-logo{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:36px;font:800 24px var(--display)}
+.lp-logo i{width:52px;height:52px;border-radius:15px}
+.lp-logo i img{width:40px;height:40px}
+.lp h2{font-size:24px;margin:0 0 6px}
+.lp p{color:var(--muted);margin:0 0 28px;font-size:15px}
 .lp-opts{display:grid;gap:10px}
-.lp-opts .btn{width:100%;justify-content:center}
-.lp-opts .btn.line-dark{background:transparent}
-html.lp-open{overflow:hidden}
+.lp-opts .btn{width:100%}
+html.lp-open,html.sheet-open{overflow:hidden}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body class="loading">
 <div class="lp" id="langPick" role="dialog" aria-modal="true" aria-labelledby="lpTitle" hidden>
   <div class="lp-box">
-    <div class="lp-logo"><img src="img/brand/emblem-108.webp" alt=""><img src="img/brand/wordmark.webp" alt="Woo Brothers"></div>
+    <div class="lp-logo"><i><img src="img/brand/emblem-108.webp" alt=""></i>Woo Brothers</div>
     <h2 id="lpTitle">Choose your language</h2>
     <p>Pilih bahasa · 选择语言</p>
     <div class="lp-opts">
-      <button class="btn primary" type="button" data-pick="en" lang="en">English</button>
-      <button class="btn line-dark" type="button" data-pick="ms" lang="ms">Bahasa Malaysia</button>
-      <button class="btn line-dark" type="button" data-pick="zh" lang="zh-Hans">华文</button>
+      <button class="btn" type="button" data-pick="en" lang="en">English</button>
+      <button class="btn ghost" type="button" data-pick="ms" lang="ms">Bahasa Malaysia</button>
+      <button class="btn ghost" type="button" data-pick="zh" lang="zh-Hans">华文</button>
     </div>
   </div>
 </div>
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="#home" aria-label="Woo Brothers">
-      <img class="brand-mark" src="img/brand/emblem-108.webp" width="36" height="36" alt="">
-      <img class="brand-word" src="img/brand/wordmark.webp" width="248" height="32" alt="">
-    </a>
+    <a class="brand" href="#home" aria-label="Woo Brothers"><i><img src="img/brand/emblem-108.webp" width="26" height="26" alt=""></i>Woo Brothers</a>
     <nav class="nav" aria-label="Main">
-      <a class="navlink" href="#home" id="navHome" data-i18n="navHome"></a>
-      <a class="navlink" href="#apps" id="navApps" data-i18n="navApps"></a>
-      <span class="sep" aria-hidden="true"></span>
-      <button class="sq" id="langBtn" type="button" aria-label="Language"></button>
-      <button class="sq" id="themeBtn" type="button" aria-label="Light or dark mode"><svg id="themeIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"></svg></button>
+      <a href="#home" id="navHome" data-i18n="navHome"></a>
+      <a href="#apps" id="navApps" data-i18n="navApps"></a>
+      <a href="#why" data-i18n="navAbout"></a>
+      <a href="#faq" data-i18n="navFaq"></a>
     </nav>
+    <button class="sq" id="langBtn" type="button" aria-label="Language"></button>
+    <button class="sq" id="lookBtn" type="button" aria-haspopup="dialog" aria-controls="sheet"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor"/></svg></button>
   </div>
 </header>
 
@@ -471,204 +457,180 @@ html.lp-open{overflow:hidden}
       <div class="in"><span class="bell" aria-hidden="true">🔔</span><span class="msg" id="nbarMsg"></span><button class="go" id="nbarGo" type="button"></button><button class="x" id="nbarX" type="button">✕</button></div>
       <ol id="nbarSteps" hidden></ol>
     </div>
-    <div class="wrap">
+    <div class="wrap hgrid">
       <div>
-        <div class="label" data-i18n="heroLabel"></div>
-        <h1 data-i18n-html="h1"></h1>
-        <p class="lead" data-i18n="lead"></p>
-        <div class="cta">
-          <a class="btn primary" href="#apps"><span data-i18n="ctaApps"></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-          <a class="btn line-dark" href="#contact"><span data-i18n="ctaContact"></span></a>
+        <span class="chip" data-i18n="heroChip"></span>
+        <div class="ttl">
+          <div class="appicon"><img src="img/brand/emblem-108.webp" width="70" height="70" alt=""></div>
+          <h1 data-i18n-html="h1"></h1>
         </div>
+        <p class="lead" id="lead"></p>
+        <div class="cta"><a class="btn" href="#homeApps"><span data-i18n="ctaAll"></span><span aria-hidden="true">↓</span></a><a class="btn ghost" href="#why" data-i18n="ctaWho"></a></div>
       </div>
-      <div class="facts">
-        <div class="fact"><b>RM 0</b><span data-i18n="f1"></span></div>
-        <div class="fact"><b>0</b><span data-i18n="f2"></span></div>
-        <div class="fact"><b>3</b><span data-i18n="f3"></span></div>
-      </div>
+      <div class="fan" id="fan"><a class="ph"><img class="on" alt=""><img alt=""></a><a class="ph"><img class="on" alt=""><img alt=""></a><a class="ph"><img class="on" alt=""><img alt=""></a><div class="fancap" id="fancap" aria-live="off"></div></div>
     </div>
   </div>
 
-  <section class="why">
-    <div class="wrap">
+  <div class="wrap">
+    <div class="nums">
+      <div><small data-i18n="numApps"></small><b class="hl" id="numApps">47</b></div>
+      <div><small data-i18n="numCost"></small><b>RM <span class="hl">0</span></b></div>
+      <div><small data-i18n="numLangs"></small><b class="hl">3</b></div>
+    </div>
+  </div>
+
+  <section id="homeApps"><div class="wrap">
+    <div class="head"><span class="chip" data-i18n="navApps"></span><h2 data-i18n="listTitle"></h2></div>
+    <div class="filters" id="homeFilters" role="group" aria-label="Category"></div>
+    <div class="list" id="homeList"></div>
+    <div class="more"><a class="btn ghost" href="#apps" id="homeMore"></a></div>
+  </div></section>
+
+  <section id="why" style="padding-top:20px"><div class="wrap">
+    <div class="head"><span class="chip" data-i18n="navAbout"></span></div>
+    <div class="why">
+      <blockquote data-i18n-html="whyQuote"></blockquote>
       <div>
-        <div class="label" data-i18n="whyLabel"></div>
-        <h2 style="font-size:clamp(28px,4vw,44px);margin-top:16px" data-i18n="whyTitle"></h2>
-        <p class="quote" data-i18n="whyQuote"></p>
-      </div>
-      <div class="body">
         <p data-i18n="why1"></p>
         <p data-i18n="why2"></p>
         <p data-i18n="why3"></p>
+        <div class="who"><div><b>Bryan Woo</b><span id="cntBryan"></span></div><div><b>Stanley Woo</b><span id="cntStanley"></span></div></div>
       </div>
     </div>
-  </section>
+  </div></section>
 
-  <section class="problems">
-    <div class="wrap">
-      <div class="sec-head">
-        <div class="label" data-i18n="probLabel"></div>
-        <h2 data-i18n="probTitle"></h2>
-        <p data-i18n="probSub"></p>
-      </div>
-      <div class="pgrid">
-        <div class="plist" role="tablist" id="plist" aria-label="Problems"></div>
-        <div class="ppanel" role="tabpanel" id="ppanel" aria-live="polite">
-          <div class="pblock"><div class="k" data-i18n="kProblem"></div><p id="pProblem"></p></div>
-          <div class="pblock ours"><div class="k" data-i18n="kOurs"></div><p id="pOurs"></p></div>
-          <div class="pdots" id="pdots" aria-hidden="true"></div>
-        </div>
-      </div>
+  <section id="problems" style="padding-top:20px"><div class="wrap">
+    <div class="head"><span class="chip" data-i18n="probLabel"></span><h2 data-i18n="probTitle"></h2></div>
+    <div class="probs" id="probs"></div>
+  </div></section>
+
+  <section id="promise" style="padding-top:20px"><div class="wrap">
+    <div class="head"><span class="chip" data-i18n="promLabel"></span><h2 data-i18n-html="promTitle"></h2></div>
+    <div class="proms">
+      <div class="prom"><i>01</i><h3 data-i18n="pr1t"></h3><p data-i18n="pr1"></p></div>
+      <div class="prom"><i>02</i><h3 data-i18n="pr2t"></h3><p data-i18n="pr2"></p></div>
+      <div class="prom"><i>03</i><h3 data-i18n="pr3t"></h3><p data-i18n="pr3"></p></div>
+      <div class="prom"><i>04</i><h3 data-i18n="pr4t"></h3><p data-i18n="pr4"></p></div>
     </div>
-  </section>
+  </div></section>
 
-  <section class="promise">
-    <div class="wrap">
-      <div class="sec-head">
-        <div class="label" data-i18n="promLabel"></div>
-        <h2 data-i18n="promTitle"></h2>
-      </div>
-      <div class="promise-grid">
-        <div class="pr"><span class="ix">01</span><h3 data-i18n="pr1t"></h3><p data-i18n="pr1"></p></div>
-        <div class="pr"><span class="ix">02</span><h3 data-i18n="pr2t"></h3><p data-i18n="pr2"></p></div>
-        <div class="pr"><span class="ix">03</span><h3 data-i18n="pr3t"></h3><p data-i18n="pr3"></p></div>
-        <div class="pr"><span class="ix">04</span><h3 data-i18n="pr4t"></h3><p data-i18n="pr4"></p></div>
-      </div>
-    </div>
-  </section>
+  <section id="faq" style="padding-top:20px"><div class="wrap" style="max-width:780px">
+    <div class="head"><span class="chip" data-i18n="navFaq"></span><h2 data-i18n="faqTitle"></h2></div>
+    <div class="faq" id="faqList"></div>
+  </div></section>
 
-  <section class="band">
-    <div class="wrap">
-      <div>
-        <div class="count" id="bandCount"></div>
-        <h2 style="margin-top:12px" data-i18n="bandTitle"></h2>
-        <p data-i18n="bandText"></p>
-      </div>
-      <a class="btn primary" href="#apps"><span data-i18n="ctaApps"></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-    </div>
-  </section>
-
-  <section class="contact" id="contact">
-    <div class="wrap">
-      <div class="sec-head">
-        <div class="label" data-i18n="contactLabel"></div>
-        <h2 data-i18n="contactTitle"></h2>
-        <p data-i18n="contactText"></p>
-      </div>
-      <div class="cards">
-        <div class="ccard">
-          <div>
-            <div class="k">WhatsApp</div>
-            <div class="v" id="wa">+60 11-4001 5077</div>
-            <div class="who">Bryan Woo</div>
-          </div>
-          <div class="cacts">
-            <a class="btn primary sm" href="https://wa.me/601140015077" target="_blank" rel="noopener" data-gc-event="contact-whatsapp"><span data-i18n="waBtn"></span></a>
-            <button class="copy" type="button" data-copy="wa" data-i18n="copy"></button>
+  <section id="contact" style="padding-block:0"><div class="wrap">
+    <div class="card">
+      <div><h3 data-i18n="contactTitle"></h3><p data-i18n="contactText"></p></div>
+      <div class="people">
+        <div class="person">
+          <div><b id="wa">+60 11-4001 5077</b><span>Bryan Woo</span></div>
+          <div class="acts">
+            <a class="btn sm" href="https://wa.me/601140015077" target="_blank" rel="noopener" data-gc-event="contact-whatsapp">WhatsApp</a>
+            <button class="btn sm ghost copy" type="button" data-copy="wa" data-i18n="copy"></button>
           </div>
         </div>
-        <div class="ccard">
-          <div>
-            <div class="k">WhatsApp</div>
-            <div class="v" id="wa2">+60 19-382 4740</div>
-            <div class="who">Stanley Woo</div>
-          </div>
-          <div class="cacts">
-            <a class="btn primary sm" href="https://wa.me/60193824740" target="_blank" rel="noopener" data-gc-event="contact-whatsapp-stanley"><span data-i18n="waBtn"></span></a>
-            <button class="copy" type="button" data-copy="wa2" data-i18n="copy"></button>
+        <div class="person">
+          <div><b id="wa2">+60 19-382 4740</b><span>Stanley Woo</span></div>
+          <div class="acts">
+            <a class="btn sm" href="https://wa.me/60193824740" target="_blank" rel="noopener" data-gc-event="contact-whatsapp-stanley">WhatsApp</a>
+            <button class="btn sm ghost copy" type="button" data-copy="wa2" data-i18n="copy"></button>
           </div>
         </div>
       </div>
     </div>
-  </section>
+  </div></section>
 </main>
 
 <!-- ================= APP DIRECTORY ================= -->
 <main id="viewApps" hidden>
-  <div class="dir-hero">
-    <div class="wrap">
-      <div class="label" data-i18n="dirLabel"></div>
-      <h1 data-i18n="dirTitle"></h1>
-      <p data-i18n="dirText"></p>
-      <div class="toolbar">
-        <label class="search" for="q">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
-          <input id="q" type="search" autocomplete="off" aria-label="Search">
-          <button type="button" id="qClear" hidden data-i18n="clear"></button>
-        </label>
-        <div class="filters" id="filters" role="group" aria-label="Category"></div>
-      </div>
+  <div class="wrap dir">
+    <span class="chip" data-i18n="navApps"></span>
+    <h1 data-i18n="dirTitle"></h1>
+    <p class="intro" data-i18n="dirText"></p>
+    <div class="toolbar">
+      <label class="search" for="q">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+        <input id="q" type="search" autocomplete="off" aria-label="Search">
+        <button type="button" id="qClear" hidden data-i18n="clear"></button>
+      </label>
+      <div class="filters" id="filters" role="group" aria-label="Category"></div>
     </div>
-  </div>
-  <div class="wrap">
     <div class="result-line"><span id="resultCount" aria-live="polite"></span><label class="sortsel"><span id="sortLbl"></span><select id="sortSel"></select></label></div>
     <div class="load-error" id="loadError" hidden role="alert"><h3 data-i18n="errTitle"></h3><p data-i18n="errText"></p><code id="errDetail"></code></div>
-    <div class="app-grid" id="appGrid"></div>
+    <div class="list" id="appGrid"></div>
     <div class="empty" id="emptyState" hidden><h3 data-i18n="emptyTitle"></h3><p data-i18n="emptyText"></p></div>
     <div class="soon">
       <div><h3 data-i18n="soonTitle"></h3><p data-i18n="soonText"></p></div>
-      <a class="btn line" href="#contact"><span data-i18n="ctaContact"></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="btn ghost" href="#contact"><span data-i18n="ctaContact"></span><span aria-hidden="true">→</span></a>
     </div>
   </div>
 </main>
 
 <!-- ================= APP DETAIL ================= -->
 <main id="viewApp" hidden>
-  <div class="detail-top">
-    <div class="wrap">
-      <a class="back" href="#apps"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span data-i18n="back"></span></a>
-      <div class="dhead">
-        <div class="dlogo" id="dLogo"></div>
-        <div>
-          <div class="tags" id="dTags"></div>
-          <h1 id="dName" style="margin-top:10px"></h1>
-          <p class="q" id="dQ"></p>
-        </div>
-        <div class="dact" id="dAct"></div>
+  <div class="wrap">
+    <a class="back" href="#apps"><span aria-hidden="true">←</span><span data-i18n="navApps"></span></a>
+    <div class="dhero" id="dHero">
+      <div>
+        <div class="idrow"><div class="dlogo" id="dLogo"></div><div><div class="cat" id="dCat"></div><h1 id="dName"></h1></div></div>
+        <p class="dtag" id="dQ"></p>
+        <div class="meta" id="dMeta"></div>
+        <div class="dcta" id="dAct"></div>
+        <p class="dnote" id="dNote" hidden></p>
       </div>
+      <div id="dCover"></div>
     </div>
-  </div>
-  <div class="wrap dbody">
-    <div class="dinfo">
-      <p class="desc" id="dDesc"></p>
-      <ul class="feats" id="dFeats"></ul>
-      <small id="dLangs"></small>
-      <small id="dBy"></small>
-      <small id="dAdded"></small>
-    </div>
-    <div>
-      <div class="demo" id="demoBox" hidden>
-        <div class="demo-head"><span id="demoTitle"></span><span data-i18n="sample"></span></div>
-        <div class="seg" id="demoChips" role="group"></div>
+    <div class="dsec" id="shotsBox" hidden><h2 class="s" data-i18n="shots"></h2><div class="gallery" id="gallery"></div></div>
+    <div class="dsec"><div class="two">
+      <div><h2 class="s" data-i18n="aboutApp"></h2><p class="desc" id="dDesc"></p></div>
+      <div id="featsBox"><h2 class="s" data-i18n="featsTitle"></h2><ul class="feats" id="dFeats"></ul></div>
+    </div></div>
+    <div class="dsec" id="demoBox" hidden>
+      <h2 class="s" id="demoTitle"></h2>
+      <div class="demo">
+        <div class="demo-head"><span data-i18n="sample"></span></div>
+        <div class="cseg" id="demoChips" role="group"></div>
         <svg class="chart" id="demoChart" viewBox="0 0 360 180" role="img"></svg>
         <div class="legend" id="demoLegend"></div>
         <div class="info" id="demoInfo" aria-live="polite"></div>
         <p class="note" id="demoHint"></p>
       </div>
     </div>
+    <div class="dsec" id="sameBox" hidden><h2 class="s" id="sameTitle"></h2><div class="list" id="sameList"></div></div>
   </div>
-  <div class="wrap shots" id="shotsBox" hidden>
-    <h2 data-i18n="shots"></h2>
-    <div class="gallery" id="gallery"></div>
-  </div>
+  <div class="sticky" id="sticky"></div>
 </main>
 
-<section class="shareband" aria-labelledby="shareTitle"><div class="wrap">
-  <div class="qr"><img src="img/qr-woobrothers.svg" width="116" height="116" alt="QR code: woobrothers.my"></div>
-  <div class="txt">
-    <h2 id="shareTitle" data-i18n="shareTitle"></h2>
-    <p data-i18n="shareText"></p>
-    <div class="url" id="shareUrl">woobrothers.my</div>
-    <div class="cacts">
-      <a class="btn primary sm" id="shareWa" href="https://wa.me/?text=https%3A%2F%2Fwoobrothers.my%2F" target="_blank" rel="noopener" data-gc-event="share-whatsapp"><span data-i18n="shareWa"></span></a>
-      <button class="copy" type="button" data-copy="shareUrl" data-i18n="copyLink"></button>
+<div class="wrap sharewrap">
+  <section class="share" aria-labelledby="shareTitle" style="padding-block:28px">
+    <div class="qr"><img src="img/qr-woobrothers.svg" width="112" height="112" alt="QR code: woobrothers.my"></div>
+    <div class="t">
+      <h2 id="shareTitle" data-i18n="shareTitle"></h2>
+      <p data-i18n="shareText"></p>
+      <div class="url" id="shareUrl">woobrothers.my</div>
+      <div class="acts">
+        <a class="btn sm" id="shareWa" href="https://wa.me/?text=https%3A%2F%2Fwoobrothers.my%2F" target="_blank" rel="noopener" data-gc-event="share-whatsapp"><span data-i18n="shareWa"></span></a>
+        <button class="btn sm ghost copy" type="button" data-copy="shareUrl" data-i18n="copyLink"></button>
+      </div>
     </div>
-  </div>
-</div></section>
+  </section>
+</div>
 <div class="noff" id="noff" hidden><div class="wrap"><span id="noffMsg"></span><button id="noffBtn" type="button"></button></div></div>
-<footer><div class="wrap"><span data-i18n="foot"></span><span>woobrothers.my</span></div></footer>
+<footer><div class="wrap">
+  <div><div class="b"><img src="img/brand/emblem-108.webp" alt="">Woo Brothers</div><small data-i18n="foot"></small></div>
+  <div class="s">woobrothers.my</div>
+</div></footer>
 <button class="totop" id="toTop" type="button" aria-label="Back to top"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 
+<div class="scrim" id="scrim" hidden></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" tabindex="-1" hidden>
+  <div class="grab" aria-hidden="true"></div>
+  <div class="hd"><h3 id="sheetTitle" data-i18n="look"></h3><button class="close" id="sheetX" type="button">✕</button></div>
+  <div class="mseg" id="modeSeg" role="group"></div>
+  <div class="lk" data-i18n="lightLooks"></div><div class="looks" id="lightLooks"></div>
+  <div class="lk" data-i18n="darkLooks"></div><div class="looks" id="darkLooks"></div>
+</div>
 <script>
 /* App data is in apps.json. Categories are below; a new category needs a new key here. The category chips follow this order. */
 const CATS={
@@ -678,104 +640,127 @@ const CATS={
  learn:{zh:"学习",en:"Learning",ms:"Pembelajaran",icon:'<path d="M3 6l9-3 9 3-9 3z"/><path d="M7 8v5c0 2 2.5 3 5 3s5-1 5-3V8"/>'},
  manage:{zh:"园地管理",en:"Farm records",ms:"Pengurusan",icon:'<rect x="5" y="3" width="14" height="18" rx="1"/><path d="M9 8h6M9 12h6M9 16h4"/>'}
 };
+/* Appearance looks (same as the Entomology app): name, then background / card / accent for the swatch. */
+const LOOKS={
+ classic:{zh:"经典",en:"Classic",ms:"Klasik",c:["#f8fafd","#ffffff","#3762cc"]},
+ paper:{zh:"纸张",en:"Paper",ms:"Kertas",c:["#f6f1e7","#fffdf8","#a8571a"]},
+ mint:{zh:"薄荷",en:"Mint",ms:"Pudina",c:["#eef7f3","#ffffff","#0b7f62"]},
+ lavender:{zh:"薰衣草",en:"Lavender",ms:"Lavender",c:["#f5f3fc","#ffffff","#5b45c4"]},
+ midnight:{zh:"午夜",en:"Midnight",ms:"Tengah Malam",c:["#0e141e","#151d2a","#7fa2f0"]},
+ oled:{zh:"纯黑 OLED",en:"OLED Black",ms:"Hitam OLED",c:["#000000","#0d0d0d","#7fa2f0"]},
+ slate:{zh:"石板",en:"Slate",ms:"Batu Loh",c:["#23272f","#2c313b","#8cbcea"]},
+ grape:{zh:"葡萄",en:"Grape",ms:"Anggur",c:["#17121f","#221a2e","#b89dff"]}
+};
 
 const T={
-zh:{pill:"华",navHome:"首页",navApps:"App 目录",
-heroLabel:"Woo Brothers · 农业科技公益",
-h1:"把好用的农业科技，<em>免费</em>交到农友手上。",
-lead:"我们是一群关心农业的朋友，用业余时间开发农业 App，分享给有需要的农民和种植户。不收费，不卖东西。",
-ctaApps:"浏览 App 目录",ctaContact:"联系我们",
-f1:"所有 App 完全免费，没有隐藏收费",f2:"我们不是公司，不卖任何产品",f3:"支持 Bahasa Malaysia、English、华文",
-whyLabel:"初衷",whyTitle:"为什么我们要做这件事",whyQuote:"好的技术，不应该只有大公司用得起。",
-why1:"农业养活了马来西亚许多家庭。可是很多好用的农业技术，价格高、操作复杂，小园主和种植户很难用上。",
-why2:"我们想回馈社会。把我们懂的技术，做成简单、实用的工具，免费送给有需要的人。",
+zh:{pill:"华",navHome:"首页",navApps:"App 目录",navAbout:"关于我们",navFaq:"常见问题",
+heroChip:"马来西亚 · 非营利",
+h1:"农业 App<br><span class=\"hl\">全部免费</span>",
+lead:n=>`天气、病虫害、榴莲、油棕、土壤……${n?n+" 个":"一系列"}实用的农业 App，华文、English、Bahasa Malaysia 都有。打开就能用，不用注册，不收一分钱。`,
+ctaAll:"看全部 App",ctaWho:"我们是谁",ctaContact:"联系我们",
+numApps:"App",numCost:"收费",numLangs:"语言",
+listTitle:"找一个用得上的 App",more:n=>`看全部 ${n} 个 App →`,appsN:n=>`${n} 个 App`,
+whyQuote:"“好的技术，不应该只有<span class=\"hl\">大公司</span>用得起。”",
+why1:"我们是一群关心农业的朋友，用业余时间开发农业 App，分享给有需要的农民和种植户。不收费，不卖东西。",
+why2:"农业养活了马来西亚许多家庭。可是很多好用的农业技术，价格高、操作复杂，小园主和种植户很难用上。我们想把懂的技术做成简单、实用的工具，免费送给有需要的人。",
 why3:"这不是生意，也不是随便玩玩。每一个 App 我们都认真做，因为我们相信，当每一位种植户都能看懂自己的园地，整个马来西亚的农业都会更好。",
-probLabel:"我们看到的问题",probTitle:"农友想用科技，却常常被挡在门外",probSub:"点每一个问题，看看我们怎么解决。",
+probLabel:"我们看到的问题",probTitle:"农友想用科技，却常常被挡在门外",
 kProblem:"问题",kOurs:"我们的做法",
 probs:[["价格太高","很多农业软件要按月或按年订阅，小园主和种植户负担不起。","所有 App 完全免费，不用订阅，也不用付任何费用。"],["操作太复杂","专业工具界面复杂、术语很多，没有受过训练很难上手。","大按钮、少术语，打开就知道该看哪里。"],["语言不通","大部分农业工具只有英文，很多农友看不习惯。","每个 App 都支持 Bahasa Malaysia、English 和华文。"],["数据看不懂","卫星图和天气模型数据很多，却不知道对自己的园地有什么意义。","把数据变成简单的答案：哪块地要去看、哪个预报比较准。"]],
-promLabel:"我们的承诺",promTitle:"免费，而且认真",
+promLabel:"我们的承诺",promTitle:"免费，而且<span class=\"hl\">认真</span>",
 pr1t:"完全免费",pr1:"不收费、不订阅、没有隐藏收费，以后也一样。",
 pr2t:"不是公司",pr2:"我们不卖产品，也不靠这些 App 赚钱。",
 pr3t:"认真做",pr3:"不是做来玩的。每个 App 都是为了真正帮到有需要的人。",
 pr4t:"数据来源公开",pr4:"使用 Copernicus 卫星、Open-Meteo 天气等公开数据，每个来源都写清楚。",
-bandCount:n=>`目前 ${n} 个 App · 陆续增加中`,bandTitle:"看看我们做了哪些 App",bandText:"App 目录列出我们所有的 App，可以搜索，也可以按类别筛选。",
-contactLabel:"联系",contactTitle:"想合作，或者有建议？",contactText:"如果你也想为农友出一分力，或者对我们的 App 有建议，欢迎联系我们。WhatsApp 最快。",
-waBtn:"WhatsApp 我们",copy:"复制",copied:"已复制",shareTitle:"分享 Woo Brothers",shareText:"用另一部手机扫描二维码就能打开，或者把链接发到 WhatsApp。",shareWa:"分享到 WhatsApp",copyLink:"复制链接",shareMsg:"免费的农业 App，全部放在一起：天气、病虫害、榴莲和油棕。",
-dirLabel:"App 目录",dirTitle:"我们的农业 App",dirText:"输入关键字搜索，或者按类别筛选。所有 App 都免费使用。",
-search:"搜索关键字",toTop:"回到顶部",sortLabel:"排序",sortNew:"最新在前",sortOld:"最旧在前",sortAZ:"按字母 A–Z",clear:"清除",all:"全部",allFree:"全部免费 · RM 0",loading:"加载中…",
+faqTitle:"常见问题",
+faq:[["真的完全免费吗？","是的。不用订阅，没有隐藏收费，以后也一样。"],["要注册或下载吗？","不用。在手机浏览器打开就能用，也可以「添加到主屏幕」，像一般 App 一样打开。"],["没有网络也能用吗？","很多 App 打开过一次后，没有网络也能打开。需要最新天气或卫星资料的部分，还是要上网。"],["有哪些语言？","每个 App 都有 Bahasa Malaysia、English 和华文。"]],
+contactTitle:"有建议，或想一起帮农友？",contactText:"如果你也想为农友出一分力，或者对我们的 App 有建议，欢迎联系我们。WhatsApp 最快。",
+copy:"复制",copied:"已复制",shareTitle:"分享 Woo Brothers",shareText:"用另一部手机扫描二维码就能打开，或者把链接发到 WhatsApp。",shareWa:"分享到 WhatsApp",copyLink:"复制链接",shareMsg:"免费的农业 App，全部放在一起：天气、病虫害、榴莲和油棕。",
+dirTitle:"我们的农业 App",dirText:"输入关键字搜索，或者按类别筛选。所有 App 都免费使用。",
+search:"搜索关键字",toTop:"回到顶部",sortLabel:"排序",sortNew:"最新在前",sortOld:"最旧在前",sortAZ:"按字母 A–Z",clear:"清除",all:"全部",loading:"加载中…",
 results:(n,t)=>n===t?`共 ${t} 个 App`:`找到 ${n} 个 App（共 ${t} 个）`,
 emptyTitle:"找不到相关的 App",emptyText:"换个关键字试试，或者选“全部”。",
 errTitle:"App 资料读取失败",errText:"apps.json 可能有格式错误。请检查下面提到的位置附近，有没有少了逗号、多了逗号，或者用了中文引号。",
-details:"查看详情",open:"打开网站",soon:"网址即将公布",free:"免费",
-back:"返回 App 目录",langsLabel:"语言",newTag:"新",byLine:x=>`开发者：${x}`,addedOn:x=>`上架日期：${x}`,date:(y,m,d)=>`${y}年${m}月${d}日`,linkNote:"链接整理中，很快就能打开。",sample:"示意",shots:"App 截图",
+openShort:"打开",soonShort:"即将",openApp:"打开 App",soon:"网址即将公布",share:"分享",
+newTag:"新",mDev:"开发者",mAdded:"上架",mLangs:"语言",date:(y,m,d)=>`${y}年${m}月${d}日`,
+linkNote:"链接整理中，很快就能打开。",sample:"示意",shots:"截图",aboutApp:"介绍",featsTitle:"功能",same:c=>`同类 App · ${c}`,
 acc:"准确度",diff:n=>n===0?"完全准确":`差 ${n}`,vsFirst:(n,x,u="")=>n>=0?`比 ${x} 高 ${n} ${u}`.trim():`比 ${x} 低 ${Math.abs(n)} ${u}`.trim(),
 hintCompare:"点上面的按钮切换线条，点图上任何一格看数字。示意数据。",hintTrend:"点上面的按钮切换线条，点图上任何一格看数值。示意数据。",hintTrend1:"点图上任何一格看数值。示意数据。",
 soonTitle:"更多 App 开发中",soonText:"我们和朋友会继续开发新的农业 App。有想法或需要？告诉我们。",
-foot:"© 2026 Woo Brothers · 非营利 · 免费分享"},
-en:{pill:"EN",navHome:"Home",navApps:"App Directory",
-heroLabel:"Woo Brothers · Agri-tech for good",
-h1:"Useful farm technology, <em>free</em> for every farmer.",
-lead:"We are a group of friends who care about farming. In our spare time we build farm apps and share them with farmers and growers who need them. No fees. Nothing for sale.",
-ctaApps:"Browse the App Directory",ctaContact:"Contact us",
-f1:"Every app is completely free, with no hidden charges",f2:"We are not a company and we sell nothing",f3:"Available in Bahasa Malaysia, English and Chinese",
-whyLabel:"Why",whyTitle:"Why we do this",whyQuote:"Good technology should not be only for big companies.",
-why1:"Farming supports many families in Malaysia. But many good farm tools are costly and hard to use, so small growers rarely get to use them.",
-why2:"We want to give back. We take the technology we know, turn it into simple, useful tools, and give them free to the people who need them.",
+look:"外观",close:"关闭",modes:["自动","浅色","深色"],lightLooks:"浅色主题",darkLooks:"深色主题",
+foot:"© 2026 · 非营利 · 免费分享"},
+en:{pill:"EN",navHome:"Home",navApps:"App Directory",navAbout:"About us",navFaq:"FAQ",
+heroChip:"Malaysia · Non-profit",
+h1:"Farm apps,<br><span class=\"hl\">all free</span>",
+lead:n=>`Weather, pests, durian, oil palm, soil… ${n?n+" useful":"Useful"} farm apps in English, Bahasa Malaysia and Chinese. Open and use them straight away: no sign-up, no fees.`,
+ctaAll:"See all apps",ctaWho:"Who we are",ctaContact:"Contact us",
+numApps:"Apps",numCost:"Cost",numLangs:"Languages",
+listTitle:"Find an app you can use",more:n=>`See all ${n} apps →`,appsN:n=>n===1?"1 app":`${n} apps`,
+whyQuote:"“Good technology should not be only for <span class=\"hl\">big companies</span>.”",
+why1:"We are a group of friends who care about farming. In our spare time we build farm apps and share them with farmers and growers who need them. No fees. Nothing for sale.",
+why2:"Farming supports many families in Malaysia. But many good farm tools are costly and hard to use, so small growers rarely get to use them. We turn the technology we know into simple, useful tools and give them free to the people who need them.",
 why3:"This is not a business, and it is not a hobby we take lightly. We build every app with care, because when every grower understands their own land, farming in Malaysia gets better for everyone.",
-probLabel:"What we see",probTitle:"Farmers want to use technology, but are often shut out",probSub:"Tap each problem to see how we answer it.",
-kProblem:"The problem",kOurs:"What we do",
+probLabel:"What we see",probTitle:"Farmers want to use technology, but are often shut out",
+kProblem:"Problem",kOurs:"What we do",
 probs:[["Too expensive","Many farm software tools need a monthly or yearly subscription that small growers cannot afford.","Every app is completely free. No subscription, no fees."],["Too complicated","Professional tools have busy screens and technical words. They are hard to use without training.","Big buttons and few technical words. You know where to look straight away."],["Language barrier","Most farm tools are in English only, which many farmers are not comfortable with.","Every app works in Bahasa Malaysia, English and Chinese."],["Data is hard to read","Satellite images and weather models give lots of data, but it is unclear what it means for your own farm.","We turn data into simple answers: which patch to check, and which forecast to trust."]],
-promLabel:"Our promise",promTitle:"Free, and done properly",
+promLabel:"Our promise",promTitle:"Free, and done <span class=\"hl\">properly</span>",
 pr1t:"Completely free",pr1:"No fees, no subscriptions, no hidden charges. Now and later.",
 pr2t:"Not a company",pr2:"We sell no products, and we do not make money from these apps.",
 pr3t:"Built with care",pr3:"Not built for fun. Every app is made to truly help people who need it.",
 pr4t:"Open data sources",pr4:"Built on open data such as Copernicus satellites and Open-Meteo weather. Every source is clearly shown.",
-bandCount:n=>`${n} apps so far · more on the way`,bandTitle:"See the apps we have built",bandText:"The App Directory lists all our apps. Search by keyword or filter by category.",
-contactLabel:"Contact",contactTitle:"Want to work with us, or have an idea?",contactText:"If you also want to help farmers, or have suggestions for our apps, please get in touch. WhatsApp is the fastest way.",
-waBtn:"WhatsApp us",copy:"Copy",copied:"Copied",shareTitle:"Share Woo Brothers",shareText:"Scan the QR code with another phone to open the site, or send the link on WhatsApp.",shareWa:"Share on WhatsApp",copyLink:"Copy link",shareMsg:"Free farm apps in one place: weather, pests, durian and oil palm.",
-dirLabel:"App Directory",dirTitle:"Our farm apps",dirText:"Search by keyword or filter by category. Every app is free to use.",
-search:"Search keyword",toTop:"Back to top",sortLabel:"Sort",sortNew:"Newest first",sortOld:"Oldest first",sortAZ:"A–Z",clear:"Clear",all:"All",allFree:"All free · RM 0",loading:"Loading…",
+faqTitle:"Questions people ask",
+faq:[["Is it really free?","Yes. No subscription, no hidden charges, now and later."],["Do I need to sign up or download anything?","No. Open it in your phone's browser. You can also “Add to Home Screen” and open it like any other app."],["Does it work without internet?","Many apps still open without internet once you have opened them before. Parts that need fresh weather or satellite data still need a connection."],["Which languages are there?","Every app is in Bahasa Malaysia, English and Chinese."]],
+contactTitle:"Have an idea, or want to help farmers with us?",contactText:"If you also want to help farmers, or have suggestions for our apps, please get in touch. WhatsApp is the fastest way.",
+copy:"Copy",copied:"Copied",shareTitle:"Share Woo Brothers",shareText:"Scan the QR code with another phone to open the site, or send the link on WhatsApp.",shareWa:"Share on WhatsApp",copyLink:"Copy link",shareMsg:"Free farm apps in one place: weather, pests, durian and oil palm.",
+dirTitle:"Our farm apps",dirText:"Search by keyword or filter by category. Every app is free to use.",
+search:"Search keyword",toTop:"Back to top",sortLabel:"Sort",sortNew:"Newest first",sortOld:"Oldest first",sortAZ:"A–Z",clear:"Clear",all:"All",loading:"Loading…",
 results:(n,t)=>n===t?`${t} apps`:`${n} of ${t} apps`,
 emptyTitle:"No matching apps",emptyText:"Try another keyword, or choose \"All\".",
 errTitle:"Could not load the app list",errText:"apps.json may have a formatting mistake. Check near the position below for a missing or extra comma, or curly quotes.",
-details:"View details",open:"Open website",soon:"Link coming soon",free:"Free",
-back:"Back to App Directory",langsLabel:"Languages",newTag:"New",byLine:x=>`by ${x}`,addedOn:x=>`Added ${x}`,date:(y,m,d)=>`${d} ${["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][m-1]} ${y}`,linkNote:"We are preparing the link. It will open soon.",sample:"Example",shots:"Screenshots",
+openShort:"Open",soonShort:"Soon",openApp:"Open app",soon:"Link coming soon",share:"Share",
+newTag:"New",mDev:"Developer",mAdded:"Added",mLangs:"Languages",date:(y,m,d)=>`${d} ${["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][m-1]} ${y}`,
+linkNote:"We are preparing the link. It will open soon.",sample:"Example",shots:"Screenshots",aboutApp:"About this app",featsTitle:"Features",same:c=>`More like this · ${c}`,
 acc:"Accuracy",diff:n=>n===0?"Spot on":`Off by ${n}`,vsFirst:(n,x,u="")=>n>=0?`${`${n} ${u}`.trim()} higher than ${x}`:`${`${Math.abs(n)} ${u}`.trim()} lower than ${x}`,
 hintCompare:"Tap a button to switch lines, then tap any point on the chart. Example data.",hintTrend:"Tap a button to switch lines, then tap any point on the chart. Example data.",hintTrend1:"Tap any point on the chart to see its value. Example data.",
 soonTitle:"More apps on the way",soonText:"We and our friends will keep building new farm apps. Have an idea or a need? Tell us.",
-foot:"© 2026 Woo Brothers · Non-profit · Shared free"},
-ms:{pill:"BM",navHome:"Utama",navApps:"Direktori Aplikasi",
-heroLabel:"Woo Brothers · Teknologi pertanian untuk masyarakat",
-h1:"Teknologi pertanian yang berguna, <em>percuma</em> untuk setiap petani.",
-lead:"Kami sekumpulan rakan yang prihatin terhadap pertanian. Pada masa lapang, kami bina aplikasi pertanian dan kongsikan dengan petani dan pekebun yang memerlukan. Tiada bayaran. Tiada jualan.",
-ctaApps:"Lihat Direktori Aplikasi",ctaContact:"Hubungi kami",
-f1:"Semua aplikasi percuma sepenuhnya, tiada caj tersembunyi",f2:"Kami bukan syarikat dan tidak menjual apa-apa",f3:"Tersedia dalam Bahasa Malaysia, Bahasa Inggeris dan Bahasa Cina",
-whyLabel:"Tujuan",whyTitle:"Kenapa kami buat ini",whyQuote:"Teknologi yang baik tidak sepatutnya untuk syarikat besar sahaja.",
-why1:"Pertanian menyara ramai keluarga di Malaysia. Tetapi banyak teknologi pertanian yang bagus mahal dan rumit, jadi pekebun kecil susah untuk menggunakannya.",
-why2:"Kami mahu menyumbang kembali kepada masyarakat. Kami jadikan teknologi yang kami faham sebagai alat yang mudah dan berguna, dan berikan secara percuma kepada yang memerlukan.",
+look:"Appearance",close:"Close",modes:["Auto","Light","Dark"],lightLooks:"Light theme",darkLooks:"Dark theme",
+foot:"© 2026 · Non-profit · Shared free"},
+ms:{pill:"BM",navHome:"Utama",navApps:"Direktori Aplikasi",navAbout:"Tentang kami",navFaq:"Soalan lazim",
+heroChip:"Malaysia · Bukan untung",
+h1:"Aplikasi pertanian,<br><span class=\"hl\">semua percuma</span>",
+lead:n=>`Cuaca, perosak, durian, sawit, tanah… ${n?n+" aplikasi":"Aplikasi"} pertanian yang berguna dalam Bahasa Malaysia, English dan Bahasa Cina. Buka dan terus guna: tiada pendaftaran, tiada bayaran.`,
+ctaAll:"Lihat semua aplikasi",ctaWho:"Siapa kami",ctaContact:"Hubungi kami",
+numApps:"Aplikasi",numCost:"Kos",numLangs:"Bahasa",
+listTitle:"Cari aplikasi yang berguna untuk anda",more:n=>`Lihat semua ${n} aplikasi →`,appsN:n=>`${n} aplikasi`,
+whyQuote:"“Teknologi yang baik tidak sepatutnya untuk <span class=\"hl\">syarikat besar</span> sahaja.”",
+why1:"Kami sekumpulan rakan yang prihatin terhadap pertanian. Pada masa lapang, kami bina aplikasi pertanian dan kongsikan dengan petani dan pekebun yang memerlukan. Tiada bayaran. Tiada jualan.",
+why2:"Pertanian menyara ramai keluarga di Malaysia. Tetapi banyak teknologi pertanian yang bagus mahal dan rumit, jadi pekebun kecil susah untuk menggunakannya. Kami jadikan teknologi yang kami faham sebagai alat yang mudah dan berguna, dan berikan secara percuma kepada yang memerlukan.",
 why3:"Ini bukan perniagaan, dan bukan sekadar suka-suka. Setiap aplikasi dibina dengan teliti, kerana apabila setiap pekebun faham keadaan kebun sendiri, pertanian Malaysia akan jadi lebih baik.",
-probLabel:"Masalah yang kami lihat",probTitle:"Petani mahu guna teknologi, tetapi sering terhalang",probSub:"Tekan setiap masalah untuk lihat cara kami menyelesaikannya.",
+probLabel:"Masalah yang kami lihat",probTitle:"Petani mahu guna teknologi, tetapi sering terhalang",
 kProblem:"Masalah",kOurs:"Cara kami",
 probs:[["Terlalu mahal","Banyak perisian pertanian perlu langganan bulanan atau tahunan yang tidak mampu dibayar oleh pekebun kecil.","Semua aplikasi percuma sepenuhnya. Tiada langganan, tiada bayaran."],["Terlalu rumit","Alat profesional ada skrin yang padat dan banyak istilah teknikal. Susah diguna tanpa latihan.","Butang besar, kurang istilah. Terus tahu apa yang perlu dilihat."],["Halangan bahasa","Kebanyakan alat pertanian hanya dalam bahasa Inggeris, dan ramai petani kurang selesa.","Setiap aplikasi boleh diguna dalam Bahasa Malaysia, Bahasa Inggeris dan Bahasa Cina."],["Data susah difahami","Imej satelit dan model cuaca beri banyak data, tetapi tidak jelas apa maksudnya untuk kebun sendiri.","Kami jadikan data sebagai jawapan mudah: kawasan mana perlu diperiksa, ramalan mana boleh dipercayai."]],
-promLabel:"Janji kami",promTitle:"Percuma, dan dibuat dengan serius",
+promLabel:"Janji kami",promTitle:"Percuma, dan dibuat dengan <span class=\"hl\">serius</span>",
 pr1t:"Percuma sepenuhnya",pr1:"Tiada bayaran, tiada langganan, tiada caj tersembunyi. Sekarang dan akan datang.",
 pr2t:"Bukan syarikat",pr2:"Kami tidak menjual produk dan tidak mengaut untung daripada aplikasi ini.",
 pr3t:"Dibina dengan teliti",pr3:"Bukan untuk suka-suka. Setiap aplikasi dibuat untuk benar-benar membantu yang memerlukan.",
 pr4t:"Sumber data terbuka",pr4:"Guna data terbuka seperti satelit Copernicus dan cuaca Open-Meteo. Setiap sumber dinyatakan dengan jelas.",
-bandCount:n=>`${n} aplikasi setakat ini · lebih akan datang`,bandTitle:"Lihat aplikasi yang kami bina",bandText:"Direktori Aplikasi menyenaraikan semua aplikasi kami. Cari dengan kata kunci atau tapis mengikut kategori.",
-contactLabel:"Hubungi",contactTitle:"Mahu bekerjasama, atau ada cadangan?",contactText:"Jika anda juga mahu membantu petani, atau ada cadangan untuk aplikasi kami, sila hubungi kami. WhatsApp paling cepat.",
-waBtn:"WhatsApp kami",copy:"Salin",copied:"Disalin",shareTitle:"Kongsi Woo Brothers",shareText:"Imbas kod QR dengan telefon lain untuk membuka laman ini, atau hantar pautan melalui WhatsApp.",shareWa:"Kongsi ke WhatsApp",copyLink:"Salin pautan",shareMsg:"Aplikasi pertanian percuma di satu tempat: cuaca, perosak, durian dan sawit.",
-dirLabel:"Direktori Aplikasi",dirTitle:"Aplikasi pertanian kami",dirText:"Cari dengan kata kunci atau tapis mengikut kategori. Semua aplikasi percuma.",
-search:"Carian Kata Kunci",toTop:"Kembali ke atas",sortLabel:"Susun",sortNew:"Terbaru dahulu",sortOld:"Terlama dahulu",sortAZ:"Abjad A–Z",clear:"Padam",all:"Semua",allFree:"Semua percuma · RM 0",loading:"Memuatkan…",
+faqTitle:"Soalan lazim",
+faq:[["Betul-betul percuma?","Ya. Tiada langganan, tiada caj tersembunyi, sekarang dan akan datang."],["Perlu daftar atau muat turun?","Tidak. Buka dalam pelayar telefon. Anda juga boleh “Tambah ke Skrin Utama” dan buka seperti aplikasi biasa."],["Boleh guna tanpa internet?","Banyak aplikasi masih boleh dibuka tanpa internet selepas pernah dibuka sekali. Bahagian yang perlukan data cuaca atau satelit terkini masih perlu internet."],["Ada bahasa apa?","Setiap aplikasi ada dalam Bahasa Malaysia, English dan Bahasa Cina."]],
+contactTitle:"Ada cadangan, atau mahu bantu petani bersama kami?",contactText:"Jika anda juga mahu membantu petani, atau ada cadangan untuk aplikasi kami, sila hubungi kami. WhatsApp paling cepat.",
+copy:"Salin",copied:"Disalin",shareTitle:"Kongsi Woo Brothers",shareText:"Imbas kod QR dengan telefon lain untuk membuka laman ini, atau hantar pautan melalui WhatsApp.",shareWa:"Kongsi ke WhatsApp",copyLink:"Salin pautan",shareMsg:"Aplikasi pertanian percuma di satu tempat: cuaca, perosak, durian dan sawit.",
+dirTitle:"Aplikasi pertanian kami",dirText:"Cari dengan kata kunci atau tapis mengikut kategori. Semua aplikasi percuma.",
+search:"Carian Kata Kunci",toTop:"Kembali ke atas",sortLabel:"Susun",sortNew:"Terbaru dahulu",sortOld:"Terlama dahulu",sortAZ:"Abjad A–Z",clear:"Padam",all:"Semua",loading:"Memuatkan…",
 results:(n,t)=>n===t?`${t} aplikasi`:`${n} daripada ${t} aplikasi`,
 emptyTitle:"Tiada aplikasi yang sepadan",emptyText:"Cuba kata kunci lain, atau pilih \"Semua\".",
 errTitle:"Senarai aplikasi gagal dimuatkan",errText:"apps.json mungkin ada kesilapan format. Semak berhampiran kedudukan di bawah: koma tertinggal, koma berlebihan, atau tanda petik yang salah.",
-details:"Lihat butiran",open:"Buka laman web",soon:"Pautan akan diumumkan",free:"Percuma",
-back:"Kembali ke Direktori",langsLabel:"Bahasa",newTag:"Baharu",byLine:x=>`oleh ${x}`,addedOn:x=>`Ditambah ${x}`,date:(y,m,d)=>`${d} ${["Jan","Feb","Mac","Apr","Mei","Jun","Jul","Ogo","Sep","Okt","Nov","Dis"][m-1]} ${y}`,linkNote:"Pautan sedang disediakan. Akan dibuka tidak lama lagi.",sample:"Contoh",shots:"Tangkapan skrin",
+openShort:"Buka",soonShort:"Segera",openApp:"Buka aplikasi",soon:"Pautan akan diumumkan",share:"Kongsi",
+newTag:"Baharu",mDev:"Pembangun",mAdded:"Ditambah",mLangs:"Bahasa",date:(y,m,d)=>`${d} ${["Jan","Feb","Mac","Apr","Mei","Jun","Jul","Ogo","Sep","Okt","Nov","Dis"][m-1]} ${y}`,
+linkNote:"Pautan sedang disediakan. Akan dibuka tidak lama lagi.",sample:"Contoh",shots:"Tangkapan skrin",aboutApp:"Tentang aplikasi",featsTitle:"Ciri-ciri",same:c=>`Aplikasi serupa · ${c}`,
 acc:"Ketepatan",diff:n=>n===0?"Tepat":`Beza ${n}`,vsFirst:(n,x,u="")=>n>=0?`${`${n} ${u}`.trim()} lebih tinggi dari ${x}`:`${`${Math.abs(n)} ${u}`.trim()} lebih rendah dari ${x}`,
 hintCompare:"Tekan butang untuk tukar garis, kemudian tekan mana-mana titik pada carta. Data contoh.",hintTrend:"Tekan butang untuk tukar garis, kemudian tekan mana-mana titik pada carta. Data contoh.",hintTrend1:"Tekan mana-mana titik pada carta untuk lihat nilainya. Data contoh.",
 soonTitle:"Lebih banyak aplikasi akan datang",soonText:"Kami dan rakan-rakan akan terus membina aplikasi pertanian baharu. Ada idea atau keperluan? Beritahu kami.",
-foot:"© 2026 Woo Brothers · Bukan untung · Dikongsi percuma"}
+look:"Penampilan",close:"Tutup",modes:["Auto","Cerah","Gelap"],lightLooks:"Tema cerah",darkLooks:"Tema gelap",
+foot:"© 2026 · Bukan untung · Dikongsi percuma"}
 };
 const ORDER=["zh","en","ms"];
 let lang="en";
@@ -789,66 +774,99 @@ const LA=v=>Array.isArray(v)?v:(v&&(v[lang]||v.en||v.zh))||[];
 // Images may be one value/array for every language, or {en,zh,ms}: pick the site language, fall back to English.
 // In English and Malay, hide the Chinese part of a bilingual name ("RainBulletin · 雨情" → "RainBulletin")
 // and show the Chinese-language label as "ZH". Search still matches the full original name.
-const CJK=/[\u3400-\u9fff\uf900-\ufaff]/;
+const CJK=/[㐀-鿿豈-﫿]/;
 const NM=a=>{if(lang==="zh")return a.name;if(a[lang]&&a[lang].name)return a[lang].name;const k=a.name.split(" · ").filter(s=>!CJK.test(s)).join(" · ");return k||a.name};
 const LG=a=>(a.languages||[]).map(s=>lang!=="zh"&&s==="华"?"ZH":s);
 const LI=v=>v&&typeof v==="object"&&!Array.isArray(v)?(v[lang]||v.en||Object.values(v)[0]||[]):(v||[]);
 function el(tag,a,p){const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
 function txt(p,x,y,s,o){const t=el("text",Object.assign({x,y,"font-size":10,"font-family":"JetBrains Mono, monospace",fill:"var(--muted)"},o||{}),p);t.textContent=s;return t}
-const ARROW='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 const EXT='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>';
 const initials=n=>String(n).split(/\s+/).filter(Boolean).map(w=>w[0]).join("").slice(0,2).toUpperCase();
 const catOf=a=>CATS[a.category]||{zh:a.category,en:a.category,ms:a.category,icon:'<circle cx="12" cy="12" r="8"/>'};
-function openBtn(a,cls){
-  const d=T[lang];
-  return a.url?`<a class="btn primary ${cls}" href="${esc(a.url)}" target="_blank" rel="noopener" data-gc-event="open-${esc(a.id)}"><span>${d.open}</span>${EXT}</a>`
-              :`<span class="btn off ${cls}"><span>${d.soon}</span></span>`;
-}
+const logoHTML=(a,lazy)=>a.logo?`<img src="${esc(a.logo)}" alt=""${lazy?' loading="lazy"':""} decoding="async" width="58" height="58">`:`<i class="ini">${esc(initials(NM(a)))}</i>`;
 const round=v=>Math.round(v*100)/100;
 
-/* ---------- problems tabs ---------- */
-let prob=0;
-// Phones and tablets: an accordion — the answer opens right under the problem you tap (tap it again to close).
-// Desktop: list on the left, answer panel on the right.
-const probMQ=matchMedia("(max-width:900px)");
-function drawProbs(){
-  const d=T[lang],list=$("plist"),panel=$("ppanel"),acc=probMQ.matches;
-  if(!acc&&prob<0)prob=0;
-  $("plist").after(panel); // take the panel out of the list before rebuilding it
-  list.innerHTML="";
-  d.probs.forEach((p,i)=>{
-    const b=document.createElement("button");b.type="button";b.className="ptab";b.setAttribute("role","tab");b.setAttribute("aria-selected",i===prob);b.setAttribute("aria-expanded",i===prob);b.tabIndex=i===prob||(prob<0&&i===0)?0:-1;
-    b.innerHTML=`<span class="n">0${i+1}</span><span>${p[0]}</span>${ARROW}`;
-    b.addEventListener("click",()=>{prob=(acc&&prob===i)?-1:i;drawProbs();if(probMQ.matches&&prob===i)list.children[i].scrollIntoView({block:"nearest",behavior:"smooth"})});
-    b.addEventListener("keydown",e=>{if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();prob=((prob<0?0:prob)+(e.key==="ArrowDown"?1:3))%4;drawProbs();[...list.querySelectorAll(".ptab")][prob].focus()}});
-    list.appendChild(b);
-    if(acc&&i===prob)list.appendChild(panel);
-  });
-  panel.hidden=prob<0;
-  if(prob>=0){
-    $("pProblem").textContent=d.probs[prob][1];
-    $("pOurs").textContent=d.probs[prob][2];
-    $("pdots").innerHTML=d.probs.map((_,i)=>`<i class="${i===prob?"on":""}"></i>`).join("");
-  }
-}
-probMQ.addEventListener("change",drawProbs);
-
-/* ---------- directory: search + filter ---------- */
-let query="",cat="all",sort="new";
-try{const s=localStorage.getItem("wb-sort");if(["new","old","az"].includes(s))sort=s}catch(e){}
-/* Newest/oldest use "added" (the date an app joined this site); apps added the same day keep their apps.json order. */
 /* Who made each app; apps.json says "author": "bryan" or "stanley". Names stay in English in every language. */
 const AUTHORS={bryan:"Bryan Woo",stanley:"Stanley Woo"};
-const byText=a=>AUTHORS[a.author]?T[lang].byLine(AUTHORS[a.author]):"";
 const NEW_DAYS=7;
 const isNew=a=>{if(!a.added)return false;const age=(Date.parse(new Date().toLocaleDateString("en-CA",{timeZone:"Asia/Kuala_Lumpur"}))-Date.parse(a.added))/864e5;return age>=0&&age<NEW_DAYS};
-const addedText=a=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(a.added||"");return m?T[lang].addedOn(T[lang].date(+m[1],+m[2],+m[3])):""};
-const newTag=a=>isNew(a)?`<span class="newmark">${esc(T[lang].newTag)}</span>`:"";
+const dateText=a=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(a.added||"");return m?T[lang].date(+m[1],+m[2],+m[3]):""};
+const newTag=a=>isNew(a)?`<em class="new">${esc(T[lang].newTag)}</em>`:"";
+/* Newest/oldest use "added" (the date an app joined this site); apps added the same day keep their apps.json order. */
 const SORTS={
   new:(x,y)=>(y.added||"").localeCompare(x.added||"")||y._i-x._i,
   old:(x,y)=>(x.added||"").localeCompare(y.added||"")||x._i-y._i,
   az:(x,y)=>NM(x).localeCompare(NM(y),"en",{sensitivity:"base"})
 };
+
+/* One app as a list row. Tap the logo or name: the app's page here. Tap "Open": the app itself, in a new tab (counted as open-<id>). */
+function rowHTML(a,full){
+  const d=T[lang],t=a[lang]||a.en||{},c=catOf(a),H=full?hl:esc;
+  const open=a.url?`<a class="open" href="${esc(a.url)}" target="_blank" rel="noopener" data-gc-event="open-${esc(a.id)}" aria-label="${esc(d.openShort+" "+NM(a))}">${esc(d.openShort)}</a>`
+                  :`<span class="open off">${esc(d.soonShort)}</span>`;
+  const meta=full?`<small>${H(c[lang])}${a.author?" · "+H(AUTHORS[a.author]||""):""} · ${esc(LG(a).join(" · "))}</small>`:"";
+  return `<div class="row"><a class="rl" href="#app-${esc(a.id)}">${logoHTML(a,true)}<span class="t"><b>${H(NM(a))}${newTag(a)}</b><span class="tl">${H(t.tagline||"")}</span>${meta}</span></a>${open}</div>`;
+}
+const SKROWS=n=>'<div class="skrow" aria-hidden="true"><i class="a"></i><span><i class="b"></i><i class="c"></i></span></div>'.repeat(n);
+function chipsHTML(sel,count,disabled){
+  const d=T[lang],rank=k=>{const i=Object.keys(CATS).indexOf(k);return i<0?99:i};
+  const cats=appsReady?[...new Set(APPS.map(a=>a.category))].sort((x,y)=>rank(x)-rank(y)):Object.keys(CATS);
+  return ["all",...cats].map(k=>`<button type="button" class="fchip" data-cat="${esc(k)}" aria-pressed="${k===sel}"${disabled?" disabled":""}>${k==="all"?esc(d.all):esc(catOf({category:k})[lang])}<span>${disabled?"&nbsp;":count(k)}</span></button>`).join("");
+}
+
+/* ---------- home ---------- */
+let homeCat="all";
+const HOME_ROWS=8;
+function drawHome(){
+  const d=T[lang],n=APPS.length;
+  $("lead").textContent=d.lead(n);
+  $("numApps").textContent=n||"–";
+  $("cntBryan").textContent=d.appsN(APPS.filter(a=>a.author==="bryan").length);
+  $("cntStanley").textContent=d.appsN(APPS.filter(a=>a.author==="stanley").length);
+  $("homeMore").textContent=d.more(n||"");
+  $("probs").innerHTML=d.probs.map((p,i)=>`<div class="prob"><div class="q"><small>${esc(d.kProblem)} 0${i+1}</small><b>${esc(p[0])}</b><p>${esc(p[1])}</p></div><div class="s"><small>${esc(d.kOurs)}</small><p>${esc(p[2])}</p></div></div>`).join("");
+  const open=[...document.querySelectorAll("#faqList details")].map(x=>x.open);
+  $("faqList").innerHTML=d.faq.map((f,i)=>`<details${(open.length?open[i]:i===0)?" open":""}><summary>${esc(f[0])}</summary><p>${esc(f[1])}</p></details>`).join("");
+  drawHomeList();
+}
+function drawHomeList(){
+  $("homeFilters").innerHTML=chipsHTML(homeCat,k=>APPS.filter(a=>k==="all"||a.category===k).length,!appsReady);
+  if(!appsReady){$("homeList").innerHTML=$("loadError").hidden?SKROWS(4):"";return}
+  $("homeList").innerHTML=APPS.filter(a=>homeCat==="all"||a.category===homeCat).sort(SORTS.new).slice(0,HOME_ROWS).map(a=>rowHTML(a,false)).join("");
+}
+$("homeFilters").addEventListener("click",e=>{const b=e.target.closest(".fchip");if(!b)return;homeCat=b.dataset.cat;drawHomeList()});
+// "See all apps": open the directory on the category picked here
+$("homeMore").addEventListener("click",()=>{cat=homeCat;query="";$("q").value="";drawDir()});
+
+/* Three phones: one app's screenshots 1, 2 and 3 from left to right, with its name below. Every 3 s the next
+   app fades in (newest first). Only apps with at least 3 screenshots in the page language take part.
+   Phones get the small copy from img/sm/ and fall back to the original. Tap a phone: that app's page. */
+const fan={k:0,phs:[...document.querySelectorAll("#fan .ph")]};
+const reduceMotion=matchMedia("(prefers-reduced-motion: reduce)");
+const smOf=u=>/^img\/[^/]+\.(webp|jpe?g|png)$/i.test(u)?"img/sm/"+u.slice(4).replace(/\.\w+$/,".webp"):u;
+const fanApps=()=>[...APPS].sort(SORTS.new).filter(a=>LI(a.screenshots).length>=3);
+function fanShow(first){
+  const list=fanApps();$("fan").hidden=!list.length;if(!list.length)return;
+  const a=list[fan.k%list.length],sh=LI(a.screenshots);
+  fan.phs.forEach((ph,i)=>setTimeout(()=>{
+    ph.href="#app-"+a.id;ph.setAttribute("aria-label",NM(a));
+    const ims=[...ph.querySelectorAll("img")],cur=first?ims.find(x=>x.classList.contains("on")):ims.find(x=>!x.classList.contains("on"));
+    const show=()=>ims.forEach(x=>x.classList.toggle("on",x===cur));
+    cur.onload=show;cur.onerror=()=>{cur.onerror=null;cur.src=sh[i]};
+    cur.src=smOf(sh[i]);
+    if(cur.complete&&cur.naturalWidth)show();
+  },first?0:i*160));
+  $("fancap").innerHTML=`${a.logo?`<img src="${esc(a.logo)}" alt="">`:""}<span>${esc(NM(a))}</span>`;
+  const next=list[(fan.k+1)%list.length];LI(next.screenshots).slice(0,3).forEach(u=>{const i=new Image();i.src=smOf(u)});
+}
+setInterval(()=>{
+  if(!appsReady||document.hidden||reduceMotion.matches||$("viewHome").hidden)return;
+  fan.k++;fanShow(false);
+},3000);
+
+/* ---------- directory: search + filter ---------- */
+let query="",cat="all",sort="new";
+try{const s=localStorage.getItem("wb-sort");if(["new","old","az"].includes(s))sort=s}catch(e){}
 function haystack(a){
   const parts=[a.name,(a.ms&&a.ms.name)||"",a.keywords||"",(a.languages||[]).join(" "),a.category,AUTHORS[a.author]||""];
   for(const l of ORDER){const t=a[l]||{};parts.push(t.tagline||"",t.description||"",(t.features||[]).join(" "),catOf(a)[l]||"")}
@@ -869,47 +887,26 @@ function drawDir(){
   const d=T[lang];
   $("q").placeholder=d.search;
   $("qClear").hidden=!query;
+  drawSort(d);
   if(!appsReady){
-    // While apps.json loads, draw the category chips and sort bar without counts so the page keeps its shape.
-    $("resultCount").textContent=$("loadError").hidden?d.loading:"";$("appGrid").innerHTML=$("loadError").hidden?'<div class="skel" aria-hidden="true"><i class="sk-cover"></i><i class="sk-line w60"></i><i class="sk-line w90"></i><i class="sk-line w40"></i></div>'.repeat(4):"";$("emptyState").hidden=true;
-    $("filters").innerHTML=["all",...Object.keys(CATS)].map(k=>`<button type="button" class="fchip" aria-pressed="${k===cat}" disabled>${k==="all"?d.all:esc(catOf({category:k})[lang])}<span>&nbsp;</span></button>`).join("");
-    drawSort(d);
+    // While apps.json loads, draw the category chips and placeholder rows so the page keeps its shape.
+    $("resultCount").textContent=$("loadError").hidden?d.loading:"";
+    $("appGrid").innerHTML=$("loadError").hidden?SKROWS(8):"";$("emptyState").hidden=true;
+    $("filters").innerHTML=chipsHTML(cat,null,true);
     return}
   const terms=query.toLowerCase().split(/\s+/).filter(Boolean);
   const textMatch=a=>terms.every(t=>a._h.includes(t));
-  const f=$("filters");f.innerHTML="";
-  const cats=[...new Set(APPS.map(a=>a.category))],rank=k=>{const i=Object.keys(CATS).indexOf(k);return i<0?99:i};
-  const used=["all",...cats.sort((x,y)=>rank(x)-rank(y))];
-  used.forEach(k=>{
-    const n=APPS.filter(a=>(k==="all"||a.category===k)&&textMatch(a)).length;
-    const b=document.createElement("button");b.type="button";b.className="fchip";b.setAttribute("aria-pressed",k===cat);
-    b.innerHTML=`${k==="all"?d.all:esc(catOf({category:k})[lang])}<span>${n}</span>`;
-    b.addEventListener("click",()=>{cat=k;drawDir()});f.appendChild(b);
-  });
-  drawSort(d);
+  $("filters").innerHTML=chipsHTML(cat,k=>APPS.filter(a=>(k==="all"||a.category===k)&&textMatch(a)).length,false);
   const list=APPS.filter(a=>(cat==="all"||a.category===cat)&&textMatch(a)).sort(SORTS[sort]);
   $("resultCount").textContent=d.results(list.length,APPS.length);
   $("emptyState").hidden=list.length>0;
-  $("appGrid").innerHTML=list.map((a,idx)=>{
-    const t=a[lang]||a.en||{},c=catOf(a);
-    const covers=[].concat(LI(a.cover));
-    const cover=covers.length>1?`<div class="slides">${covers.map((u,i)=>`<img ${IMGSRC(u,"cover")} alt="" loading="lazy" decoding="async">`).join("")}</div><span class="dots">${covers.map((_,i)=>`<span data-i="${i}"${i?"":' class="on"'}></span>`).join("")}</span>`
-      :covers.length?`<img class="cimg" ${IMGSRC(covers[0],"cover")} alt="" loading="lazy"${idx<2?' fetchpriority="high"':""} decoding="async">`:`<div class="pattern"></div><svg class="glyph" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">${c.icon}</svg>`;
-    const logo=a.logo?`<img src="${esc(a.logo)}" alt="" loading="lazy" decoding="async">`:esc(initials(NM(a)));
-    return `<article class="acard">
-      <a class="cover" href="#app-${esc(a.id)}" aria-label="${esc(NM(a))}">${cover}<span class="logo">${logo}</span></a>
-      <div class="body">${newTag(a)}
-        <div class="meta"><span class="tags"><span class="tag free">${d.free}</span><span class="tag">${hl(c[lang])}</span></span><span class="langs">${esc(LG(a).join(" · "))}</span></div>
-        <h3>${hl(NM(a))}</h3>
-        ${a.author?`<p class="by">${hl(byText(a))}</p>`:""}
-        <p class="q">${hl(t.tagline||"")}</p>
-        <div class="acts"><a class="btn line sm" href="#app-${esc(a.id)}"><span>${d.details}</span>${ARROW}</a>${openBtn(a,"sm")}</div>
-      </div></article>`;
-  }).join("");
+  $("appGrid").innerHTML=list.map(a=>rowHTML(a,true)).join("");
 }
+$("filters").addEventListener("click",e=>{const b=e.target.closest(".fchip");if(!b||b.disabled)return;cat=b.dataset.cat;drawDir()});
 $("q").addEventListener("input",e=>{query=e.target.value.trim();drawDir()});
+$("qClear").addEventListener("click",()=>{$("q").value="";query="";drawDir();$("q").focus()});
 
-/* Cover slideshow: swipe by hand, or it moves on by itself every 5 s. A swipe or dot tap pauses it for 8 s. */
+/* Cover slideshow on the app page: swipe by hand, or it moves on by itself every 5 s. A swipe or dot tap pauses it for 8 s. */
 const slideTo=(el,i)=>el.scrollTo({left:i*el.clientWidth,behavior:"smooth"});
 const holdSlides=el=>{el.dataset.hold=Date.now()};
 document.addEventListener("scroll",e=>{
@@ -924,41 +921,66 @@ document.addEventListener("click",e=>{
   const el=d.closest(".cover").querySelector(".slides");holdSlides(el);slideTo(el,+d.dataset.i);
 },true);
 setInterval(()=>{
-  if(document.hidden||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  if(document.hidden||reduceMotion.matches)return;
   document.querySelectorAll(".slides").forEach(el=>{
     if(!el.clientWidth||Date.now()-(+el.dataset.hold||0)<8000)return;
     const n=el.children.length,i=Math.round(el.scrollLeft/el.clientWidth);
     slideTo(el,(i+1)%n);
   });
 },5000);
-$("qClear").addEventListener("click",()=>{$("q").value="";query="";drawDir();$("q").focus()});
 
 /* ---------- detail page ---------- */
 let current=null,demoSel=0,demoX=0,demoFor=null;
 function drawDetail(){
   const a=APPS.find(x=>x.id===current);if(!a)return;
   const d=T[lang],t=a[lang]||a.en||{},c=catOf(a);
-  $("dLogo").innerHTML=a.logo?`<img src="${esc(a.logo)}" alt="">`:esc(initials(NM(a)));
-  $("dTags").innerHTML=`<span class="tag free">${d.free}</span><span class="tag">${esc(c[lang])}</span>${newTag(a)}`;
-  $("dName").textContent=NM(a);
+  $("dLogo").innerHTML=logoHTML(a,false);
+  $("dCat").textContent=c[lang];
+  $("dName").innerHTML=esc(NM(a))+newTag(a);
   $("dQ").textContent=t.tagline||"";
-  $("dAct").innerHTML=openBtn(a,"");
-  $("dDesc").textContent=t.description||"";
-  $("dFeats").innerHTML=(t.features||[]).map(x=>`<li>${esc(x)}</li>`).join("");
-  $("dLangs").textContent=`${d.langsLabel}: ${LG(a).join(" · ")}${a.url?"":" · "+d.linkNote}`;
-  $("dBy").textContent=byText(a);$("dBy").hidden=!a.author;
-  $("dAdded").textContent=addedText(a);$("dAdded").hidden=!a.added;
+  $("dMeta").innerHTML=[a.author&&[d.mDev,AUTHORS[a.author]||a.author],a.added&&[d.mAdded,dateText(a)],[d.mLangs,LG(a).join(" · ")]]
+    .filter(Boolean).map(([k,v])=>`<div><small>${esc(k)}</small><b>${esc(v)}</b></div>`).join("");
+  $("dAct").innerHTML=(a.url?`<a class="btn main" href="${esc(a.url)}" target="_blank" rel="noopener" data-gc-event="open-${esc(a.id)}"><span>${esc(d.openApp)}</span>${EXT}</a>`
+                             :`<span class="btn main off">${esc(d.soon)}</span>`)
+    +`<button class="btn ghost" type="button" id="dShare" data-gc-event="share-app-${esc(a.id)}">${esc(d.share)}</button>`;
+  $("dNote").hidden=!!a.url;$("dNote").textContent=d.linkNote;
+  const covers=[].concat(LI(a.cover));
+  $("dHero").classList.toggle("nocover",!covers.length);
+  $("dCover").innerHTML=!covers.length?"":covers.length>1
+    ?`<div class="cover"><div class="slides">${covers.map(u=>`<img ${IMGSRC(u,"cover")} alt="" decoding="async">`).join("")}</div><span class="dots">${covers.map((_,i)=>`<span data-i="${i}"${i?"":' class="on"'}></span>`).join("")}</span></div>`
+    :`<div class="cover"><img class="cimg" ${IMGSRC(covers[0],"cover")} alt="" fetchpriority="high" decoding="async"></div>`;
   const shots=[].concat(LI(a.screenshots));
   $("shotsBox").hidden=!shots.length;
   $("gallery").innerHTML=shots.map((s,i)=>`<img ${IMGSRC(s,"shot")} alt="${esc(NM(a))} ${i+1}" loading="lazy" decoding="async">`).join("");
-  const demo=a.demo;
-  $("demoBox").hidden=!demo;document.querySelector(".dbody").classList.toggle("nodemo",!demo);
-  if(demo){
-    if(demoFor!==a.id){demoFor=a.id;demoSel=0;demoX=(demo.type==="compare")?Math.min(2,(demo.xLabels||[]).length-1):LA(demo.xLabels).length-1}
-    $("demoTitle").textContent=L(demo.title);
-    if(demo.type==="compare")drawCompare(demo);else drawTrend(demo);
+  $("dDesc").textContent=t.description||"";
+  $("featsBox").hidden=!(t.features||[]).length;
+  $("dFeats").innerHTML=(t.features||[]).map(x=>`<li>${esc(x)}</li>`).join("");
+  const same=APPS.filter(x=>x.category===a.category&&x.id!==a.id).sort(SORTS.new).slice(0,4);
+  $("sameBox").hidden=!same.length;
+  $("sameTitle").textContent=d.same(c[lang]);
+  $("sameList").innerHTML=same.map(x=>rowHTML(x,false)).join("");
+  $("sticky").innerHTML=`${logoHTML(a,false)}<b>${esc(NM(a))}</b>`+(a.url?`<a class="btn sm" href="${esc(a.url)}" target="_blank" rel="noopener" data-gc-event="open-${esc(a.id)}"><span>${esc(d.openApp)}</span>${EXT}</a>`:"");
+  $("demoBox").hidden=!a.demo;
+  if(a.demo){
+    if(demoFor!==a.id){demoFor=a.id;demoSel=0;demoX=(a.demo.type==="compare")?Math.min(2,(a.demo.xLabels||[]).length-1):LA(a.demo.xLabels).length-1}
+    drawDemo();
   }
 }
+function drawDemo(){
+  const a=APPS.find(x=>x.id===current);if(!a||!a.demo)return;
+  $("demoTitle").textContent=L(a.demo.title);
+  if(a.demo.type==="compare")drawCompare(a.demo);else drawTrend(a.demo);
+}
+/* Share an app: the phone's own share menu, or WhatsApp where there is none. */
+document.addEventListener("click",e=>{
+  if(!e.target.closest||!e.target.closest("#dShare"))return;
+  const a=APPS.find(x=>x.id===current);if(!a)return;
+  const url="https://woobrothers.my/#app-"+a.id,title=NM(a);
+  if(navigator.share)navigator.share({title,url}).catch(()=>{});
+  else window.open("https://wa.me/?text="+encodeURIComponent(title+" "+url),"_blank","noopener");
+});
+/* Phones: once the Open/Share buttons scroll away, a bar with the app's name and Open button stays at the bottom. */
+if("IntersectionObserver" in window)new IntersectionObserver(([e])=>$("sticky").classList.toggle("on",!e.isIntersecting&&e.boundingClientRect.top<0)).observe($("dAct"));
 
 /* ---------- chart template: compare (bars = actual, lines = predictions) ---------- */
 function niceMax(v){if(v<=0)return 1;const p=Math.pow(10,Math.floor(Math.log10(v)));const n=v/p;return (n<=1?1:n<=2?2:n<=5?5:10)*p}
@@ -972,24 +994,25 @@ function drawCompare(demo){
   lines.forEach((m,i)=>{
     const b=document.createElement("button");b.type="button";b.setAttribute("aria-pressed",i===demoSel);
     b.innerHTML=`<span class="cn">${esc(L(m.name))}</span><span class="cv">${d.acc} ${m._acc}%</span><span class="bar"><i style="width:${m._acc}%"></i></span>`;
-    b.addEventListener("click",()=>{demoSel=i;drawDetail()});box.appendChild(b);
+    b.addEventListener("click",()=>{demoSel=i;drawDemo()});box.appendChild(b);
   });
   const all=[...actual,...lines.flatMap(m=>m.values)],top=niceMax(Math.max(...all));
-  const n=xs.length,W=360,x0=50,x1=345,step=n>1?(x1-x0)/(n-1):0;
+  const n=xs.length,x0=50,x1=345,step=n>1?(x1-x0)/(n-1):0;
   const fx=i=>n>1?x0+i*step:(x0+x1)/2,fy=v=>150-v/top*120;
   const s=$("demoChart");s.setAttribute("viewBox","0 0 360 180");s.innerHTML="";
   const bw=Math.min(18,step*.4||18),hw=Math.max(16,step/2||24);
   el("rect",{class:"sel",x:fx(demoX)-hw,y:22,width:hw*2,height:132},s);
   for(let k=0;k<=4;k++){const v=top*k/4;el("line",{x1:38,x2:352,y1:fy(v),y2:fy(v),stroke:"var(--line)"},s);txt(s,32,fy(v)+3,round(v),{"text-anchor":"end"})}
-  actual.forEach((a,i)=>{el("rect",{x:fx(i)-bw/2,y:fy(a),width:bw,height:Math.max(0,150-fy(a)),fill:"var(--accent)",opacity:i===demoX?1:.65},s)});
-  xs.forEach((x,i)=>txt(s,fx(i),170,x,{"text-anchor":"middle",fill:i===demoX?"var(--fg)":"var(--muted)","font-weight":i===demoX?700:400}));
+  // Actual values: neutral bars, so they never look like the blue prediction line in any colour look
+  actual.forEach((a,i)=>{el("rect",{x:fx(i)-bw/2,y:fy(a),width:bw,height:Math.max(0,150-fy(a)),rx:2,fill:"var(--muted)",opacity:i===demoX?.9:.45},s)});
+  xs.forEach((x,i)=>txt(s,fx(i),170,x,{"text-anchor":"middle",fill:i===demoX?"var(--ink)":"var(--muted)","font-weight":i===demoX?700:400}));
   const m=lines[demoSel];
   if(m){
     el("polyline",{points:m.values.map((v,i)=>`${fx(i)},${fy(v)}`).join(" "),fill:"none",stroke:"var(--fc)","stroke-width":2,"stroke-linejoin":"round"},s);
     m.values.forEach((v,i)=>el("circle",{cx:fx(i),cy:fy(v),r:i===demoX?5:2.5,fill:"var(--fc)",stroke:"var(--surface)","stroke-width":i===demoX?2:0},s));
   }
-  xs.forEach((x,i)=>{const h=el("rect",{class:"hit",x:fx(i)-hw,y:20,width:hw*2,height:156},s);h.addEventListener("click",()=>{demoX=i;drawDetail()})});
-  $("demoLegend").innerHTML=`<span><i style="background:var(--fc)"></i>${esc(m?L(m.name):"")}</span><span><i style="background:var(--accent);height:8px;width:10px"></i>${esc(L(bars.name))}</span><span>${esc(unit)}</span>`;
+  xs.forEach((x,i)=>{const h=el("rect",{class:"hit",x:fx(i)-hw,y:20,width:hw*2,height:156},s);h.addEventListener("click",()=>{demoX=i;drawDemo()})});
+  $("demoLegend").innerHTML=`<span><i style="background:var(--fc)"></i>${esc(m?L(m.name):"")}</span><span><i style="background:var(--muted);opacity:.7;height:8px;width:10px"></i>${esc(L(bars.name))}</span><span>${esc(unit)}</span>`;
   if(m){
     const p=m.values[demoX],a=actual[demoX],diff=round(Math.abs(p-a)),rel=diff/(mean||1);
     $("demoInfo").innerHTML=`<strong>${esc(xs[demoX])}</strong><span>${esc(L(m.name))} <b>${p} ${esc(unit)}</b> · ${esc(L(bars.name))} <b>${a} ${esc(unit)}</b></span><span class="st" style="background:${rel<=.25?"var(--good)":rel<=.6?"var(--mid)":"var(--weak)"}">${esc(d.diff(diff))}</span>`;
@@ -1008,8 +1031,8 @@ function drawTrend(demo){
   lines.forEach((ln,i)=>{
     const last=ln.values[ln.values.length-1];
     const b=document.createElement("button");b.type="button";b.setAttribute("aria-pressed",i===demoSel);
-    b.innerHTML=`<span class="cn"><span style="display:inline-block;width:8px;height:8px;background:${TREND_COLORS[i%4]};margin-right:6px"></span>${esc(L(ln.name))}</span><span class="cv">${esc(fv(last))}</span>`;
-    b.addEventListener("click",()=>{demoSel=i;drawDetail()});box.appendChild(b);
+    b.innerHTML=`<span class="cn"><span style="display:inline-block;width:8px;height:8px;border-radius:2px;background:${TREND_COLORS[i%4]};margin-right:6px"></span>${esc(L(ln.name))}</span><span class="cv">${esc(fv(last))}</span>`;
+    b.addEventListener("click",()=>{demoSel=i;drawDemo()});box.appendChild(b);
   });
   const all=lines.flatMap(l=>l.values),lo=Math.min(...all),hi=Math.max(...all),pad=(hi-lo)*.15||1;
   const y0=demo.yMin??lo-pad,y1=demo.yMax??hi+pad,n=xs.length,x0=50,x1=345,step=n>1?(x1-x0)/(n-1):0;
@@ -1020,14 +1043,14 @@ function drawTrend(demo){
   const raw=(y1-y0)/3,mag=10**Math.floor(Math.log10(raw)),tick=[1,2,2.5,5,10].map(m=>m*mag).find(t=>t>=raw/1.5);
   for(let v=Math.ceil(y0/tick)*tick;v<=y1+1e-9;v+=tick){const r=round(v);el("line",{x1:38,x2:352,y1:fy(r),y2:fy(r),stroke:"var(--line)"},s);txt(s,32,fy(r)+3,(demo.signed&&r>0?"+":"")+r,{"text-anchor":"end"})}
   (demo.refs||[]).forEach(r=>{el("line",{x1:38,x2:352,y1:fy(r.value),y2:fy(r.value),stroke:"var(--muted)","stroke-dasharray":"3 3",opacity:.7},s);txt(s,42,fy(r.value)-3,L(r.name),{"font-size":9})});
-  xs.forEach((x,i)=>txt(s,fx(i),152,x,{"text-anchor":"middle",fill:i===demoX?"var(--fg)":"var(--muted)","font-weight":i===demoX?700:400}));
+  xs.forEach((x,i)=>txt(s,fx(i),152,x,{"text-anchor":"middle",fill:i===demoX?"var(--ink)":"var(--muted)","font-weight":i===demoX?700:400}));
   lines.forEach((ln,i)=>{if(i!==demoSel)el("polyline",{points:ln.values.map((v,j)=>`${fx(j)},${fy(v)}`).join(" "),fill:"none",stroke:TREND_COLORS[i%4],"stroke-width":1.25,opacity:.35},s)});
   const ln=lines[demoSel],col=TREND_COLORS[demoSel%4];
   if(ln){
     el("polyline",{points:ln.values.map((v,j)=>`${fx(j)},${fy(v)}`).join(" "),fill:"none",stroke:col,"stroke-width":2.5,"stroke-linejoin":"round"},s);
     ln.values.forEach((v,j)=>el("circle",{cx:fx(j),cy:fy(v),r:j===demoX?5:2.5,fill:col,stroke:"var(--surface)","stroke-width":j===demoX?2:0},s));
   }
-  xs.forEach((x,i)=>{const h=el("rect",{class:"hit",x:fx(i)-hw,y:10,width:hw*2,height:146},s);h.addEventListener("click",()=>{demoX=i;drawDetail()})});
+  xs.forEach((x,i)=>{const h=el("rect",{class:"hit",x:fx(i)-hw,y:10,width:hw*2,height:146},s);h.addEventListener("click",()=>{demoX=i;drawDemo()})});
   $("demoLegend").innerHTML="";
   if(ln){
     const v=ln.values[demoX],ch=round(v-ln.values[0]);
@@ -1036,13 +1059,13 @@ function drawTrend(demo){
   $("demoHint").textContent=lines.length<2?d.hintTrend1:d.hintTrend;
 }
 
-/* Covers and screenshots: phones and cards get the small copy in img/sm/ (made by tools/make-small-images.py)
+/* Covers and screenshots: phones get the small copy in img/sm/ (made by tools/make-small-images.py)
    when it is sharp enough for the screen; big or sharp screens still get the original. A missing small copy
-   falls back to the original. Sizes: card cover width by layout; screenshots are at most 241px wide. */
-const SMALL={cover:[720,1280,"(max-width:668px) calc(100vw - 34px), (max-width:1060px) calc(50vw - 34px), 360px"],shot:[540,780,"241px"]};
+   falls back to the original. Sizes: cover width by layout; screenshots are 200px wide (168px on phones). */
+const SMALL={cover:[720,1280,"(max-width:860px) calc(100vw - 40px), 560px"],shot:[540,780,"200px"]};
 function IMGSRC(u,kind){
   if(!/^img\/[^/]+\.(webp|jpe?g|png)$/i.test(u))return `src="${esc(u)}"`;
-  const [sw,fw,sizes]=SMALL[kind],sm="img/sm/"+u.slice(4).replace(/\.\w+$/,".webp");
+  const [sw,fw,sizes]=SMALL[kind],sm=smOf(u);
   return `src="${esc(u)}" srcset="${esc(sm)} ${sw}w, ${esc(u)} ${fw}w" sizes="${sizes}" onerror="this.onerror=null;this.removeAttribute('srcset')"`;
 }
 /* ---------- load apps.json ---------- */
@@ -1064,12 +1087,14 @@ async function loadApps(){
     APPS=data;APPS.forEach((a,i)=>{a._h=haystack(a);a._i=i});appsReady=true;
   }catch(e){
     $("loadError").hidden=false;$("errDetail").textContent=String(e.message||e);
+    // The error box lives in the directory; send people there so they see it
+    if(!location.hash.startsWith("#app"))history.replaceState(null,"","#apps");
   }
-  $("bandCount").textContent=T[lang].bandCount(APPS.length);
-  drawDir();route();document.body.classList.remove("loading");
+  drawHome();drawDir();route();document.body.classList.remove("loading");
+  if(appsReady)fanShow(true);
 }
 
-/* ---------- views: #home, #apps, #app-<id>, #contact ---------- */
+/* ---------- views: #home, #apps, #app-<id>; any other #id is a section of the home page ---------- */
 function route(){
   const h=location.hash.replace("#","");
   countView(h);
@@ -1077,9 +1102,10 @@ function route(){
   const isDir=h==="apps"||(h.startsWith("app-")&&!isDetail);
   const isHome=!isDetail&&!isDir;
   $("viewHome").hidden=!isHome;$("viewApps").hidden=!isDir;$("viewApp").hidden=!isDetail;
+  document.body.classList.toggle("on-detail",isDetail);
   $("navHome").removeAttribute("aria-current");$("navApps").removeAttribute("aria-current");
   (isHome?$("navHome"):$("navApps")).setAttribute("aria-current","page");
-  if(isDetail){current=h.slice(4);drawDetail()}
+  if(isDetail){current=h.slice(4);drawDetail()}else{current=null;$("sticky").classList.remove("on")}
   const target=isHome&&h&&h!=="home"?$(h):null;
   if(target)requestAnimationFrame(()=>target.scrollIntoView());else window.scrollTo(0,0);
 }
@@ -1088,7 +1114,7 @@ window.addEventListener("hashchange",route);
 /* ---------- visit counts (GoatCounter, cookie-free) ----------
    The site changes page with #hash links, which GoatCounter does not see on its own, so each page
    is counted here as /, /apps or /app/<id>. A view of /app/<id> is a "view details".
-   Clicks on [data-gc-event] (Open website, WhatsApp) are counted as events. */
+   Clicks on [data-gc-event] (Open, WhatsApp, Share) are counted as events. */
 const gcQueue=[];let gcLast=null;
 function gcSend(o){const g=window.goatcounter;if(g&&g.count)g.count(o);else gcQueue.push(o)}
 function gcReady(){const g=window.goatcounter;if(!g||!g.count)return;gcQueue.splice(0).forEach(o=>g.count(o));sendHomeOpens()}
@@ -1125,7 +1151,35 @@ document.addEventListener("click",e=>{
 const toTop=$("toTop");
 const syncTop=()=>toTop.classList.toggle("show",scrollY>innerHeight*.8);
 addEventListener("scroll",syncTop,{passive:true});syncTop();
-toTop.addEventListener("click",()=>{scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});document.querySelector(".brand")?.focus({preventScroll:true})});
+toTop.addEventListener("click",()=>{scrollTo({top:0,behavior:reduceMotion.matches?"auto":"smooth"});document.querySelector(".brand")?.focus({preventScroll:true})});
+
+/* ---------- appearance: Auto / Light / Dark, plus one look for light and one for dark (window.LOOK, set up in <head>) ---------- */
+const sheet=$("sheet"),scrim=$("scrim");let sheetFrom=null;
+function drawLook(){
+  const d=T[lang],st=LOOK.st;
+  $("lookBtn").setAttribute("aria-label",d.look);$("lookBtn").title=d.look;
+  $("sheetX").setAttribute("aria-label",d.close);
+  $("modeSeg").innerHTML=["auto","light","dark"].map((m,i)=>`<button type="button" data-m="${m}" aria-pressed="${st.mode===m}">${esc(d.modes[i])}</button>`).join("");
+  for(const [id,names,k] of [["lightLooks",LOOK.light,"light"],["darkLooks",LOOK.dark,"dark"]])
+    $(id).innerHTML=names.map(n=>{const o=LOOKS[n],[bg,c,ac]=o.c;return `<button type="button" class="look" data-k="${k}" data-n="${n}" aria-pressed="${st[k]===n}"><span class="p" style="background:${bg}"><span class="c" style="background:${c}"><i style="background:${ac}"></i><b></b></span></span>${esc(o[lang])}</button>`}).join("");
+}
+sheet.addEventListener("click",e=>{
+  const b=e.target.closest("button[data-m],button[data-n]");if(!b)return;
+  const st=LOOK.st;
+  if(b.dataset.m)st.mode=b.dataset.m;
+  else{st[b.dataset.k]=b.dataset.n;st.mode=b.dataset.k} // picking a look also switches to that mode, so you see it at once
+  LOOK.save();LOOK.apply();drawLook();
+  sheet.querySelector(b.dataset.m?`[data-m="${b.dataset.m}"]`:`[data-n="${b.dataset.n}"]`)?.focus();
+});
+function openSheet(v){
+  sheet.hidden=scrim.hidden=!v;document.documentElement.classList.toggle("sheet-open",v&&innerWidth<700);
+  if(v){sheetFrom=document.activeElement;drawLook();sheet.focus()}else if(sheetFrom)sheetFrom.focus();
+}
+$("lookBtn").addEventListener("click",()=>openSheet(sheet.hidden));
+scrim.addEventListener("click",()=>openSheet(false));
+$("sheetX").addEventListener("click",()=>openSheet(false));
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!sheet.hidden)openSheet(false)});
+LOOK.onchange=drawLook;
 
 /* ---------- language ---------- */
 function apply(){
@@ -1136,8 +1190,8 @@ function apply(){
   $("langBtn").textContent=d.pill;
   $("shareWa").href="https://wa.me/?text="+encodeURIComponent(d.shareMsg+" https://woobrothers.my/");
   $("toTop").setAttribute("aria-label",d.toTop);$("toTop").title=d.toTop;
-  $("bandCount").textContent=d.bandCount(APPS.length);
-  drawProbs();drawDir();if(current)drawDetail();
+  drawHome();drawDir();drawLook();if(current)drawDetail();
+  if(appsReady)fanShow(true);
   if(window.notifyLang)notifyLang();
 }
 $("langBtn").addEventListener("click",()=>{
@@ -1159,21 +1213,6 @@ $("langBtn").addEventListener("click",()=>{
   box.querySelector("[data-pick]").focus();
 })();
 
-/* ---------- light / dark ---------- */
-const root=document.documentElement,mq=matchMedia("(prefers-color-scheme: dark)");
-const SUN='<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>';
-const MOON='<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/>';
-function isDark(){const t=root.getAttribute("data-theme");return t?t==="dark":mq.matches}
-function drawTheme(){$("themeIcon").innerHTML=isDark()?SUN:MOON}
-try{const s=localStorage.getItem("wb-theme");if(s==="dark"||s==="light")root.setAttribute("data-theme",s)}catch(e){}
-$("themeBtn").addEventListener("click",()=>{
-  const next=isDark()?"light":"dark";
-  root.setAttribute("data-theme",next);
-  try{localStorage.setItem("wb-theme",next)}catch(e){}
-  drawTheme();
-});
-mq.addEventListener("change",drawTheme);
-
 /* ---------- copy ---------- */
 document.querySelectorAll(".copy").forEach(b=>b.addEventListener("click",()=>{
   const e=$(b.dataset.copy);
@@ -1183,7 +1222,7 @@ document.querySelectorAll(".copy").forEach(b=>b.addEventListener("click",()=>{
   if(navigator.clipboard){navigator.clipboard.writeText(v).then(done,sel)}else sel();
 }));
 
-drawTheme();apply();route();loadApps();
+apply();route();loadApps();
 </script>
 <script>
 /* ---------- new-app notifications (web push, worker in push/) ----------
