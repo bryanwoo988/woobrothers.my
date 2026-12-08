@@ -114,17 +114,23 @@ App 开着的时候如果服务器上有新版本，要出现提示「有新版�
 - App 自己没有更新检查的，调用 `WhatsNew.watch()`：打开时、回到画面时、每 15 分钟检查一次 `index.html` 的 Last-Modified。
 - Service worker 换新版本后要重新载入的，改成调用 `WhatsNew.offerUpdate(reload)`。
 
-## 3. 设置页：二维码、分享连结、版本
+## 3. 分享区和版本
 
-每个 App 的「设置 / 关于 / Info」页都要有：
+每个 App 都要有一个「**分享此应用 / Share this app / Kongsi aplikasi ini**」区块：放在设置 / 关于 / Info 页，或首页底部（例如 Plant Physiology），也可以是按分享图标打开的分享窗（例如 Soil Recovery）。里面由上到下：
 
-- **二维码**：扫描就打开 App 的网址。用离线产生的 `qr.svg`（例如 `node NDVI/tools/make-qr.mjs <网址>`）或在手机上产生（OilPalmWiki `js/qrcode.js`），不要用外部网站产生。
-- **网址**文字，以及「**分享 App 链接**」按钮：手机有分享功能就打开分享，没有就复制连结。
-- **版本号、更新日期和时间**：`WhatsNew.label(RELEASES)` 会给出 `v1.2.0 · 2026-10-13 14:05`（时间是这一版在 GitHub Pages 上线的时间），旁边放「更新记录」连结。
+1. **二维码**：扫描就打开 App 的网址。用离线产生的 `qr.svg`（例如 `node NDVI/tools/make-qr.mjs <网址>`）或在手机上产生（OilPalmWiki `js/qrcode.js`），不要用外部网站产生。下面一行小字：「用手机相机扫描此二维码即可打开应用。」
+2. **网址**文字。
+3. 三个按钮：
+   - **通过 WhatsApp 分享**（主按钮）
+   - **复制链接**
+   - **更多分享方式**：手机有分享功能就打开系统分享，没有就复制连结
+4. 最下面一行：「**更多应用：Woo Brothers · woobrothers.my**」，规定见第 7 节。
+
+另外在设置 / 关于页放**版本号、更新日期和时间**：`WhatsNew.label(RELEASES)` 会给出 `v1.2.0 · 2026-10-13 14:05`（时间是这一版在 GitHub Pages 上线的时间），旁边放「更新记录」连结。
 
 ## 4. 离线缓存只能清理自己的
 
-所有 App 都放在同一个网址 `bryanwoo988.github.io` 下面，共用同一个浏览器缓存。Service worker 清理旧缓存时，**只能删自己的**（缓存名字用 App 自己的前缀，例如 `bible-`、`pphys-`），不能把别的 App 的离线资料删掉。
+同一个 GitHub 帐号的 App 都放在同一个网址下面（例如 `bryanwoo988.github.io`、`stanleywoosweeleong.github.io`），共用同一个浏览器缓存。Service worker 清理旧缓存时，**只能删自己的**（缓存名字用 App 自己的前缀，例如 `bible-`、`pphys-`），不能把别的 App 的离线资料删掉。
 
 ## 5. 统计从主屏幕打开的次数
 
@@ -169,13 +175,31 @@ App 开着的时候如果服务器上有新版本，要出现提示「有新版�
 
 ## 7. 每个 App 都要连回 woobrothers.my
 
-每个 App 都放一个回到 woobrothers.my 的连结，让 Google 知道这些 App 都属于 Woo Brothers。47 个 App 都连回来，搜索「Woo Brothers」「woobrothers」时网站才更容易排在前面。
+每个 App 都放一个回到 woobrothers.my 的连结，让 Google 知道这些 App 都属于 Woo Brothers。所有 App 都连回来，搜索「Woo Brothers」「woobrothers」时网站才更容易排在前面。
 
-### 怎么做
+### 写法
 
-- 放在 App 的**设置页或关于页**（和第 3 节的二维码、版本放在一起），文字写 **「Woo Brothers · woobrothers.my」**，连到 `https://woobrothers.my/`。
-- 用普通的 `<a href="https://woobrothers.my/">` 连结，不要只放图片，也不要用按钮加程序跳转（Google 看不到）。
+放在第 3 节分享区的最下面一行，前面的说明跟着 App 的语言，后面的连结文字三种语言都一样，不翻译：
+
+| 语言 | 这一行 |
+|---|---|
+| 华文 | 更多应用：**Woo Brothers · woobrothers.my** |
+| English | More apps: **Woo Brothers · woobrothers.my** |
+| Bahasa Malaysia | Lebih banyak aplikasi: **Woo Brothers · woobrothers.my** |
+
+```html
+<p class="more-apps">更多应用：<a href="https://woobrothers.my/">Woo Brothers · woobrothers.my</a></p>
+```
+
+### 一定要做到
+
+- **网页一打开，这个连结就要在 HTML 里。** 分享区直接在页面上（Plant Physiology）没问题；放在分享窗里（Soil Recovery）也可以，但那个窗要本来就写在网页里、只是先藏起来（例如 `<dialog>` 或 `hidden`），**不能等用户按了分享才用程序生成**，否则 Google 看不到。
+- 用普通的 `<a href="https://woobrothers.my/">`，不要只放图片，也不要用按钮加程序跳转（Google 看不到）。
 - 不要加 `rel="nofollow"`。
-- 三种语言都用同一个名字「Woo Brothers」，不要翻译。
 - App 的网页 `<title>` 或 `description` 里可以提一次 “by Woo Brothers”。
 
+Stanley 已经把第 3 节的分享区和这一行做成 Claude skill，新 App 用那个 skill 就会自动有。
+
+### 怎么检查
+
+在浏览器打开 App，**不要按分享**，右键选「查看网页源代码」（View Page Source），按 Ctrl+F / Cmd+F 搜 `woobrothers.my`。找得到 `<a href="https://woobrothers.my/">` 就对了。
