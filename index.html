@@ -871,6 +871,7 @@ function fanShow(first){
   const list=fanApps();$("fan").hidden=!list.length;if(!list.length)return;
   const a=list[fan.k%list.length],sh=LI(a.screenshots),tok=fan.tok=(fan.tok||0)+1;
   fan.ready=0;fan.n=0;
+  try{localStorage.setItem("wb-fan",a.id)}catch(e){} // remembered, so a refresh or the next visit carries on with the next app
   // The next app's pictures are fetched only once these three have arrived, so they do not slow the first ones down.
   const arrived=()=>{if(tok!==fan.tok||++fan.n<3)return;fan.ready=Date.now();
     const next=list[(fan.k+1)%list.length];LI(next.screenshots).slice(0,3).forEach(u=>{const i=new Image();i.fetchPriority="low";i.src=smOf(u)})};
@@ -1122,7 +1123,12 @@ async function loadApps(){
     if(!location.hash.startsWith("#app"))history.replaceState(null,"","#apps");
   }
   drawHome();drawDir();route();document.body.classList.remove("loading");
-  if(appsReady)fanShow(true);
+  if(appsReady){
+    // Carry on after the app shown last time instead of starting again from the newest
+    let last=null;try{last=localStorage.getItem("wb-fan")}catch(e){}
+    const i=fanApps().findIndex(a=>a.id===last);if(i>=0)fan.k=i+1;
+    fanShow(true);
+  }
 }
 
 /* Browser tab / search title: the app's name on its page, the directory name on #apps, otherwise the site title. */
@@ -1138,6 +1144,8 @@ function route(){
   const isDetail=h.startsWith("app-")&&APPS.some(a=>"app-"+a.id===h);
   const isDir=h==="apps"||(h.startsWith("app-")&&!isDetail);
   const isHome=!isDetail&&!isDir;
+  // Back on the home page from the directory or an app page: the fan carries on with the next app, as after a refresh
+  if(isHome&&$("viewHome").hidden&&appsReady&&fan.tok){fan.k++;fanShow(false)}
   $("viewHome").hidden=!isHome;$("viewApps").hidden=!isDir;$("viewApp").hidden=!isDetail;
   if(isDir&&dirStale)drawDir();
   document.body.classList.toggle("on-detail",isDetail);
@@ -1149,6 +1157,8 @@ function route(){
   if(target)requestAnimationFrame(()=>target.scrollIntoView());else window.scrollTo(0,0);
 }
 window.addEventListener("hashchange",route);
+// Back from an app's own site, when the browser restores this page as it was: also carry on with the next app
+addEventListener("pageshow",e=>{if(e.persisted&&appsReady&&!$("viewHome").hidden){fan.k++;fanShow(false)}});
 
 /* ---------- visit counts (GoatCounter, cookie-free) ----------
    The site changes page with #hash links, which GoatCounter does not see on its own, so each page
