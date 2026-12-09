@@ -35,6 +35,11 @@
 <meta name="twitter:image" content="https://woobrothers.my/img/brand/og-image.jpg?v=2">
 <!-- Start downloading the app list straight away, in parallel with the page. -->
 <script>try{const l=localStorage.getItem("wb-lang");if(l&&l!=="en"){document.documentElement.classList.add("i18n-wait");setTimeout(()=>document.documentElement.classList.remove("i18n-wait"),2500)}}catch(e){}</script>
+<!-- The "new app" notification bar: decided before the page draws, so it never pushes the page down (same rule as draw() below). -->
+<script>try{const n=navigator,ios=/iPhone|iPad|iPod/.test(n.userAgent)||(n.platform==="MacIntel"&&n.maxTouchPoints>1),
+home=n.standalone===true||matchMedia("(display-mode: standalone)").matches,ok="serviceWorker"in n&&"PushManager"in window&&"Notification"in window;
+let m=null;try{m=localStorage.getItem("wb-push")}catch(e){}const p=ok&&Notification.permission;
+if(ok?p==="default"||(p==="granted"&&m==="0"):ios&&!home)document.documentElement.classList.add("nb")}catch(e){}</script>
 <script>window.APPS_REQ=fetch("apps.json",{cache:"no-cache"}).catch(e=>e);</script>
 <link rel="preload" href="fonts/figtree-latin-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -176,7 +181,7 @@ section{padding-block:80px;scroll-margin-top:72px}
 }
 @media (prefers-reduced-motion:reduce){.fan .ph img{transition:none}}
 /* New-app notifications: one slim bar at the top of the home page */
-.nbar{position:relative;z-index:1;margin-bottom:28px}
+.nbar{display:none;position:relative;z-index:1;margin-bottom:28px}
 .nbar .in{display:flex;align-items:center;gap:12px;padding:8px 8px 8px 16px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}
 .nbar .bell{flex:none;font-size:18px;line-height:1}
 .nbar .msg{flex:1;min-width:0;font:600 15px/1.35 var(--body);color:var(--ink)}
@@ -185,9 +190,11 @@ section{padding-block:80px;scroll-margin-top:72px}
 .nbar .go:disabled{opacity:.6;cursor:default}
 .nbar .x{flex:none;width:40px;height:40px;border:0;background:transparent;color:var(--muted);font-size:18px;cursor:pointer;border-radius:50%}
 .nbar .x:hover{color:var(--ink)}
+/* Narrow phones: words on the first line (with ✕), the button on its own line below, so the words are not squeezed */
+@media (max-width:480px){.nbar .in{flex-wrap:wrap;row-gap:6px}.nbar .x{order:1}.nbar .in::after{content:"";order:2;flex-basis:100%}.nbar .go{order:3;margin-left:30px}}
 .nbar ol{margin:10px 0 0;padding:12px 16px 12px 34px;border:1px solid var(--line);border-radius:16px;background:var(--surface);color:var(--ink2);font-size:14px;display:flex;flex-direction:column;gap:6px}
-.hero.with-nbar{padding-top:20px}
-body.loading .nbar{display:none}
+html.nb .nbar{display:block} /* shown by the class only (not [hidden]), so the head script can show it before the page draws */
+html.nb .hero{padding-top:20px}
 
 /* numbers */
 .nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
@@ -203,7 +210,8 @@ body.loading .nbar{display:none}
 .fchip{flex:none;min-height:38px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink2);font:600 14px var(--body);cursor:pointer;white-space:nowrap}
 .fchip:hover{border-color:var(--ink2)}
 .fchip[aria-pressed="true"]{background:var(--btn);color:var(--on-btn);border-color:var(--btn)}
-.fchip span{opacity:.6;margin-left:6px;font-weight:500}
+.fchip span{color:var(--muted);margin-left:6px;font-weight:500}
+.fchip[aria-pressed="true"] span{color:inherit}
 @media (max-width:820px){.filters{margin-inline:calc(var(--gutter)*-1);padding-inline:var(--gutter);-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 var(--gutter),#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent 0,#000 var(--gutter),#000 calc(100% - 28px),transparent)}}
 .list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px}
 @media (max-width:820px){.list{grid-template-columns:minmax(0,1fr)}}
@@ -464,8 +472,8 @@ html.i18n-wait body{visibility:hidden}
 <!-- ================= HOME ================= -->
 <main id="viewHome">
   <div class="hero" id="hero">
-    <div class="wrap nbar" id="nbar" role="region" aria-label="Notifications" hidden>
-      <div class="in"><span class="bell" aria-hidden="true">🔔</span><span class="msg" id="nbarMsg"></span><button class="go" id="nbarGo" type="button"></button><button class="x" id="nbarX" type="button">✕</button></div>
+    <div class="wrap nbar" id="nbar" role="region" aria-label="Notifications">
+      <div class="in"><span class="bell" aria-hidden="true">🔔</span><span class="msg" id="nbarMsg">Tell me when there's a new app<small>Only when a new free app comes out</small></span><button class="go" id="nbarGo" type="button">Turn on</button><button class="x" id="nbarX" type="button">✕</button></div>
       <ol id="nbarSteps" hidden></ol>
     </div>
     <div class="wrap hgrid">
@@ -800,14 +808,17 @@ const round=v=>Math.round(v*100)/100;
 /* Who made each app; apps.json says "author": "bryan" or "stanley". Names stay in English in every language. */
 const AUTHORS={bryan:"Bryan Woo",stanley:"Stanley Woo"};
 const NEW_DAYS=7;
-const isNew=a=>{if(!a.added)return false;const age=(Date.parse(new Date().toLocaleDateString("en-CA",{timeZone:"Asia/Kuala_Lumpur"}))-Date.parse(a.added))/864e5;return age>=0&&age<NEW_DAYS};
+let klDay=0,klAt=0; // today in Malaysia; worked out at most once a minute (it is slow on phones)
+const todayKL=()=>{const n=Date.now();if(n-klAt>6e4){klAt=n;klDay=Date.parse(new Date().toLocaleDateString("en-CA",{timeZone:"Asia/Kuala_Lumpur"}))}return klDay};
+const isNew=a=>{if(!a.added)return false;const age=(todayKL()-Date.parse(a.added))/864e5;return age>=0&&age<NEW_DAYS};
 const dateText=a=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(a.added||"");return m?T[lang].date(+m[1],+m[2],+m[3]):""};
 const newTag=a=>isNew(a)?`<em class="new">${esc(T[lang].newTag)}</em>`:"";
 /* Newest/oldest use "added" (the date an app joined this site); apps added the same day keep their apps.json order. */
+const cmp=(p,q)=>p<q?-1:p>q?1:0,AZ=new Intl.Collator("en",{sensitivity:"base"});
 const SORTS={
-  new:(x,y)=>(y.added||"").localeCompare(x.added||"")||y._i-x._i,
-  old:(x,y)=>(x.added||"").localeCompare(y.added||"")||x._i-y._i,
-  az:(x,y)=>NM(x).localeCompare(NM(y),"en",{sensitivity:"base"})
+  new:(x,y)=>cmp(y.added||"",x.added||"")||y._i-x._i,
+  old:(x,y)=>cmp(x.added||"",y.added||"")||x._i-y._i,
+  az:(x,y)=>AZ.compare(NM(x),NM(y))
 };
 
 /* One app as a list row. Tap the logo or name: the app's page here. Tap "Open": the app itself, in a new tab (counted as open-<id>). */
@@ -858,22 +869,28 @@ const smOf=u=>/^img\/[^/]+\.(webp|jpe?g|png)$/i.test(u)?"img/sm/"+u.slice(4).rep
 const fanApps=()=>[...APPS].sort(SORTS.new).filter(a=>LI(a.screenshots).length>=3);
 function fanShow(first){
   const list=fanApps();$("fan").hidden=!list.length;if(!list.length)return;
-  const a=list[fan.k%list.length],sh=LI(a.screenshots);
+  const a=list[fan.k%list.length],sh=LI(a.screenshots),tok=fan.tok=(fan.tok||0)+1;
+  fan.ready=0;fan.n=0;
+  // The next app's pictures are fetched only once these three have arrived, so they do not slow the first ones down.
+  const arrived=()=>{if(tok!==fan.tok||++fan.n<3)return;fan.ready=Date.now();
+    const next=list[(fan.k+1)%list.length];LI(next.screenshots).slice(0,3).forEach(u=>{const i=new Image();i.fetchPriority="low";i.src=smOf(u)})};
   fan.phs.forEach((ph,i)=>setTimeout(()=>{
     ph.href="#app-"+a.id;ph.setAttribute("aria-label",NM(a));
     const ims=[...ph.querySelectorAll("img")],cur=first?ims.find(x=>x.classList.contains("on")):ims.find(x=>!x.classList.contains("on"));
-    const show=()=>ims.forEach(x=>x.classList.toggle("on",x===cur));
-    cur.onload=show;cur.onerror=()=>{cur.onerror=null;cur.src=sh[i]};
+    let ok=false;
+    const done=()=>{if(ok)return;ok=true;if(tok===fan.tok)ims.forEach(x=>x.classList.toggle("on",x===cur));arrived()};
+    cur.onload=done;cur.onerror=()=>{cur.onerror=done;cur.src=sh[i]};
+    if(first)cur.fetchPriority="high";
     cur.src=smOf(sh[i]);
-    if(cur.complete&&cur.naturalWidth)show();
+    if(cur.complete&&cur.naturalWidth)done();
   },first?0:i*160));
   $("fancap").innerHTML=`${a.logo?`<img src="${esc(a.logo)}" alt="">`:""}<span>${esc(NM(a))}</span>`;
-  const next=list[(fan.k+1)%list.length];LI(next.screenshots).slice(0,3).forEach(u=>{const i=new Image();i.src=smOf(u)});
 }
 setInterval(()=>{
-  if(!appsReady||document.hidden||reduceMotion.matches||$("viewHome").hidden)return;
+  // Move on only when this app's pictures have been up for at least 2.5 s (slow connections: wait for them)
+  if(!appsReady||!fan.ready||Date.now()-fan.ready<2500||document.hidden||reduceMotion.matches||$("viewHome").hidden)return;
   fan.k++;fanShow(false);
-},3000);
+},1000);
 
 /* ---------- directory: search + filter ---------- */
 let query="",cat="all",sort="new";
@@ -894,7 +911,10 @@ function drawSort(d){
   $("sortSel").innerHTML=[["new",d.sortNew],["old",d.sortOld],["az",d.sortAZ]].map(([k,t])=>`<option value="${k}"${k===sort?" selected":""}>${esc(t)}</option>`).join("");
 }
 $("sortSel").addEventListener("change",e=>{sort=e.target.value;try{localStorage.setItem("wb-sort",sort)}catch(_){}drawDir()});
+let dirStale=true;
 function drawDir(){
+  if($("viewApps").hidden){dirStale=true;return} // drawn when it is opened (route), not while the home page loads
+  dirStale=false;
   const d=T[lang];
   $("q").placeholder=d.search;
   $("qClear").hidden=!query;
@@ -1119,6 +1139,7 @@ function route(){
   const isDir=h==="apps"||(h.startsWith("app-")&&!isDetail);
   const isHome=!isDetail&&!isDir;
   $("viewHome").hidden=!isHome;$("viewApps").hidden=!isDir;$("viewApp").hidden=!isDetail;
+  if(isDir&&dirStale)drawDir();
   document.body.classList.toggle("on-detail",isDetail);
   $("navHome").removeAttribute("aria-current");$("navApps").removeAttribute("aria-current");
   (isHome?$("navHome"):$("navApps")).setAttribute("aria-current","page");
@@ -1212,7 +1233,7 @@ function apply(){
   document.documentElement.lang=lang==="zh"?"zh-Hans":lang==="ms"?"ms":"en";
   document.querySelectorAll("[data-i18n]").forEach(e=>{const v=d[e.dataset.i18n];e.textContent=typeof v==="string"?v:""});
   document.querySelectorAll("[data-i18n-html]").forEach(e=>{e.innerHTML=d[e.dataset.i18nHtml]??""});
-  $("langBtn").textContent=d.pill;
+  $("langBtn").textContent=d.pill;$("langBtn").setAttribute("aria-label",d.mLangs+": "+d.pill);
   $("shareWa").href="https://wa.me/?text="+encodeURIComponent(d.shareMsg+" https://woobrothers.my/");
   $("toTop").setAttribute("aria-label",d.toTop);$("toTop").title=d.toTop;
   drawHome();drawDir();drawLook();if(current)drawDetail();setTitle();
@@ -1248,7 +1269,6 @@ document.querySelectorAll(".copy").forEach(b=>b.addEventListener("click",()=>{
   if(navigator.clipboard){navigator.clipboard.writeText(v).then(done,sel)}else sel();
 }));
 
-apply();route();loadApps();
 </script>
 <script>
 /* ---------- new-app notifications (web push, worker in push/) ----------
@@ -1269,12 +1289,16 @@ ms:{msg:"Beritahu saya bila ada aplikasi baharu",sub:"Hanya apabila ada aplikasi
  offMsg:"🔔 Pemberitahuan dihidupkan ·",offBtn:"Matikan",offDone:"Pemberitahuan dimatikan. Anda tidak akan menerimanya lagi.",fail:"Tidak berjaya. Sila cuba sebentar lagi",wait:"Sebentar…",iosSub:"Di iPhone, tambah ke Skrin Utama dahulu",
  ios:["Dalam Safari, ketik butang Kongsi ⬆️","Pilih “Tambah ke Skrin Utama”","Buka Woo Brothers dari Skrin Utama dan ketik “Hidupkan” di sini"]}};
 const noff=$("noff"),noffMsg=$("noffMsg"),noffBtn=$("noffBtn"),offDone={v:false};
-const bar=$("nbar"),msg=$("nbarMsg"),go=$("nbarGo"),x=$("nbarX"),steps=$("nbarSteps"),hero=$("hero");
+const bar=$("nbar"),msg=$("nbarMsg"),go=$("nbarGo"),x=$("nbarX"),steps=$("nbarSteps");
 const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
 const standalone=navigator.standalone===true||matchMedia("(display-mode: standalone)").matches;
 const supported="serviceWorker" in navigator&&"PushManager" in window&&"Notification" in window;
 const iosSafari=ios&&!standalone;
-let sub=null,known=false,busy=false,state="ask",closed=false;
+let sub=null,busy=false,state="ask",closed=false;
+/* Decide at once whether the bar shows, so it is there from the first paint and never pushes the page down later.
+   A subscription can only exist with permission "granted"; for those phones "wb-push" remembers on ("1") or off ("0"). */
+const PKEY="wb-push",pmem=v=>{try{if(v===undefined)return localStorage.getItem(PKEY);localStorage.setItem(PKEY,v)}catch(e){return null}};
+let known=!supported||Notification.permission!=="granted"||pmem()==="0";
 try{localStorage.removeItem("wb-nbar-closed")}catch(e){} // from the first version, which hid it for good
 const key=()=>{const b=atob(KEY.replace(/-/g,"+").replace(/_/g,"/"));return Uint8Array.from(b,c=>c.charCodeAt(0))};
 const post=(path,body)=>fetch(PUSH+path,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(body)}).then(r=>{if(!r.ok)throw new Error(r.status)});
@@ -1288,7 +1312,7 @@ function draw(){
   const d=NT[lang]||NT.en;
   drawOff(d);
   const show=state==="done"||(!closed&&known&&!sub&&(supported||iosSafari)&&!(supported&&Notification.permission==="denied"));
-  bar.hidden=!show;hero.classList.toggle("with-nbar",show);
+  document.documentElement.classList.toggle("nb",show);
   if(!show)return;
   x.setAttribute("aria-label",d.x);x.title=d.x;
   if(state==="done"){line(d.done,d.doneSub);go.hidden=true;steps.hidden=true;return}
@@ -1305,7 +1329,7 @@ async function turnOn(){
     const reg=await navigator.serviceWorker.ready;
     const s=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:key()});
     await post("/subscribe",{sub:s.toJSON(),lang});
-    sub=s;sentLang=lang;state="done";gcSend({path:"notify-on",title:"Notifications on",event:true});
+    sub=s;pmem("1");sentLang=lang;state="done";gcSend({path:"notify-on",title:"Notifications on",event:true});
     setTimeout(()=>{state="gone";draw()},4000);
   }catch(e){state="fail"}
   busy=false;draw();
@@ -1316,20 +1340,22 @@ noffBtn.addEventListener("click",async()=>{
   const ep=sub.endpoint;
   try{await sub.unsubscribe()}catch(e){}
   post("/unsubscribe",{endpoint:ep}).catch(()=>{});
-  sub=null;offDone.v=true;closed=true;state="gone";busy=false;
+  sub=null;pmem("0");offDone.v=true;closed=true;state="gone";busy=false;
   gcSend({path:"notify-off",title:"Notifications off",event:true});draw();
 });
 x.addEventListener("click",()=>{closed=true;state="gone";gcSend({path:"notify-closed",title:"Notification bar closed",event:true});draw()});
 /* Language change: redraw, and tell the worker which language this phone now reads. */
 let sentLang=null;
 window.notifyLang=()=>{draw();if(sub&&sentLang!==lang){sentLang=lang;post("/subscribe",{sub:sub.toJSON(),lang}).catch(()=>{})}};
-if(supported&&location.protocol!=="file:")navigator.serviceWorker.ready.then(r=>r.pushManager.getSubscription()).then(s=>{sub=s;known=true;window.notifyLang()}).catch(()=>{known=true;draw()});
+if(supported&&location.protocol!=="file:")navigator.serviceWorker.ready.then(r=>r.pushManager.getSubscription()).then(s=>{sub=s;if(Notification.permission==="granted")pmem(s?"1":"0");known=true;window.notifyLang()}).catch(()=>{known=true;draw()});
 else{known=true}
 draw();
 /* Opened from a notification: count it, then drop the marker from the address. */
 const m=location.search.match(/[?&]from=push-([\w-]+)/);
 if(m){gcSend({path:"push-open-"+m[1],title:"Opened from notification: "+m[1],event:true});history.replaceState(null,"",location.pathname+location.hash)}
 })();
+// Start the page here, after the notification bar is set up, so the bar already has its words in the right language.
+apply();route();loadApps();
 </script>
 <script>
 /* Offline cache (sw.js): repeat visits open from the phone, and the directory still works with no signal. */
@@ -1340,6 +1366,6 @@ if("serviceWorker" in navigator&&location.protocol!=="file:")addEventListener("l
   sendSeen();addEventListener("pagehide",sendSeen);
 });
 </script>
-<script data-goatcounter="https://woobrothers.goatcounter.com/count" data-goatcounter-settings='{"no_onload":true,"no_events":true}' async src="//gc.zgo.at/count.js" onload="gcReady()"></script>
+<script data-goatcounter="https://woobrothers.goatcounter.com/count" data-goatcounter-settings='{"no_onload":true,"no_events":true}' async src="https://gc.zgo.at/count.js" onload="gcReady()"></script>
 </body>
 </html>
