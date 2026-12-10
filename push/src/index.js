@@ -145,9 +145,14 @@ async function allSubs(env){
 
 /* ---------- sending ---------- */
 
-/* Sends one message to one subscriber: 'sent', 'expired' (removed) or 'failed'.
+/* Sends one message to one subscriber. Returns {r: 'sent' | 'expired' (removed) | 'failed'}
+   plus what the log keeps about it: the push service (h), language (l), a short id of the
+   subscription (i), the push service's answer code (c) and, when it refused, its reason (w).
    `post` replaces fetch in tests; `dry` encrypts but does not send. */
 async function sendOne(env, s, msg, opts){
+  let host = '?';
+  try{ host = new URL(s.e).hostname; }catch(e){}
+  const out = (r, c, w) => ({r, h: host, l: s.l, i: String(s.id || '').slice(0, 6), c, ...(w ? {w} : {})});
   let built;
   try{
     built = await buildPushPayload(
@@ -157,34 +162,52 @@ async function sendOne(env, s, msg, opts){
     );
   }catch(e){
     console.log('encrypt error', e && e.name);
-    return 'failed';
+    return out('failed', 0, 'encrypt ' + (e && e.name));
   }
-  if(opts.dry) return 'sent';
+  if(opts.dry) return out('sent', 0, 'dry run');
   let res;
   try{
     res = await (opts.post || fetch)(s.e, {method: built.method, headers: built.headers, body: built.body, redirect: 'manual'});
   }catch(e){
     console.log('push error', e && e.name);
-    return 'failed';
+    return out('failed', 0, 'network ' + (e && e.name));
   }
   if(res.status === 404 || res.status === 410){
     if(s.id) await env.KV.delete('sub:' + s.id);
-    return 'expired';
+    return out('expired', res.status);
   }
-  if(res.status >= 200 && res.status < 300) return 'sent';
-  console.log('push rejected', res.status);
-  return 'failed';
+  if(res.status >= 200 && res.status < 300) return out('sent', res.status);
+  let why = '';
+  try{ why = (await res.text()).slice(0, 120); }catch(e){}
+  console.log('push rejected', res.status, why);
+  return out('failed', res.status, why || 'refused');
 }
 
-const add = (a, b) => ({sent: a.sent + b.sent, expired: a.expired + b.expired, failed: a.failed + b.failed});
+/* Counts, plus one line per phone (d) for the log; d is capped so a big send stays small. */
+const MAX_DETAIL = 300;
+const add = (a, b) => ({sent: a.sent + b.sent, expired: a.expired + b.expired, failed: a.failed + b.failed,
+  d: [...(a.d || []), ...(b.d || [])].slice(0, MAX_DETAIL)});
 const ZERO = {sent: 0, expired: 0, failed: 0};
+const counts = r => ({sent: r.sent, expired: r.expired, failed: r.failed});
+
+/* ---------- log ----------
+   The last LOG_KEEP sends are kept in KV under "log", newest first: when, what, how many
+   phones, and each phone's result (push service, language, short id, answer code, reason).
+   No addresses or keys are kept. Read it with POST /admin/log. */
+const LOG_KEEP = 30;
+async function writeLog(env, entry){
+  try{
+    const old = JSON.parse(await env.KV.get('log') || '[]');
+    await env.KV.put('log', JSON.stringify([{at: new Date().toISOString(), ...entry}, ...old].slice(0, LOG_KEEP)));
+  }catch(e){ console.log('log error', e && e.name); }
+}
 
 /* Sends `msgs` (one per language) to `subs`. A small group is sent here; a bigger one is
    split into up to FANOUT groups that are each sent by a new invocation at the same time. */
 async function deliver(env, subs, msgs, opts){
   if(subs.length <= LEAF){
     const r = await Promise.all(subs.map(s => sendOne(env, s, msgs[s.l] || msgs.en, opts)));
-    return r.reduce((t, x) => ({...t, [x]: t[x] + 1}), {...ZERO});
+    return r.reduce((t, x) => ({...t, [x.r]: t[x.r] + 1}), {...ZERO, d: r.slice(0, MAX_DETAIL)});
   }
   const groups = Math.min(FANOUT, Math.ceil(subs.length / LEAF));
   const size = Math.ceil(subs.length / groups);
@@ -197,10 +220,10 @@ async function deliver(env, subs, msgs, opts){
         headers: {'content-type': 'application/json', authorization: 'Bearer ' + env.INTERNAL_KEY},
         body: JSON.stringify({subs: part, msgs, dry: !!opts.dry})
       });
-      if(!res.ok) return {...ZERO, failed: part.length};
+      if(!res.ok) return {...ZERO, failed: part.length, d: [{r: 'failed', h: 'group', c: res.status, w: part.length + ' phones'}]};
       return await res.json();
     }catch(e){
-      return {...ZERO, failed: part.length};
+      return {...ZERO, failed: part.length, d: [{r: 'failed', h: 'group', c: 0, w: part.length + ' phones: ' + (e && e.name)}]};
     }
   }));
   return results.reduce(add, {...ZERO});
@@ -227,12 +250,17 @@ async function checkNewApps(env, opts){
   const fresh = added.filter(a => a.notify !== false);
   /* Recorded before sending: a failed or repeated run must never announce the same app twice. */
   await env.KV.put('known', JSON.stringify([...new Set([...known, ...ids])]));
-  if(!fresh.length) return {fresh: 0, silent: added.map(a => a.id)};
+  if(!fresh.length){
+    await writeLog(env, {kind: 'silent', apps: added.map(a => a.id)});
+    return {fresh: 0, silent: added.map(a => a.id)};
+  }
   const subs = await allSubs(env);
   const rounds = fresh.length > MAX_SINGLE ? [summaryMessages(fresh.length)] : fresh.map(appMessages);
   let total = {...ZERO};
   for(const msgs of rounds) total = add(total, await deliver(env, subs, msgs, opts));
-  return {fresh: fresh.map(a => a.id), subscribers: subs.length, ...total};
+  const result = {fresh: fresh.map(a => a.id), subscribers: subs.length, ...counts(total)};
+  await writeLog(env, {kind: 'new app', apps: result.fresh, subscribers: subs.length, ...counts(total), phones: total.d});
+  return result;
 }
 
 /* ---------- HTTP ---------- */
@@ -275,10 +303,22 @@ async function handle(request, env, opts = {}){
         const subs = Array.from({length: n}, (_, i) => ({...fake, e: fake.e + i, l: LANGS[i % 3]}));
         const t0 = Date.now();
         const r = await deliver(env, subs, testMessages(), {...opts, dry: true});
-        return json(200, {selftest: n, ...r, ms: Date.now() - t0});
+        return json(200, {selftest: n, ...counts(r), ms: Date.now() - t0});
       }
-      const subs = await allSubs(env);
-      return json(200, {subscribers: subs.length, ...await deliver(env, subs, testMessages(), opts)});
+      /* Optional filters, to test one kind of phone without bothering the rest:
+         {host: 'web.push.apple.com', lang: 'zh', id: '<short id from the log>'} */
+      const subs = (await allSubs(env)).filter(s =>
+        (!body.lang || s.l === body.lang) &&
+        (!body.host || (() => { try{ return new URL(s.e).hostname === body.host; }catch(e){ return false; } })()) &&
+        (!body.id || String(s.id).startsWith(String(body.id))));
+      const r = await deliver(env, subs, testMessages(), opts);
+      const filter = {host: body.host, lang: body.lang, id: body.id};
+      await writeLog(env, {kind: 'test', filter, subscribers: subs.length, ...counts(r), phones: r.d});
+      return json(200, {subscribers: subs.length, ...counts(r), phones: r.d});
+    }
+    if(url.pathname === '/admin/log'){
+      if(!sameKey(bearer(request), env.ADMIN_KEY)) return json(403, {error: 'forbidden'});
+      return json(200, JSON.parse(await env.KV.get('log') || '[]'));
     }
     if(url.pathname === '/admin/check'){
       if(!sameKey(bearer(request), env.ADMIN_KEY)) return json(403, {error: 'forbidden'});

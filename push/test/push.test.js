@@ -111,7 +111,11 @@ test('new app reaches every phone, encrypted correctly, in its language; expired
   assert.equal(got.get(1).title, 'New app: Fieldwise');
   assert.equal(got.get(2).body, 'Baris BM');
   assert.equal(got.get(1).url, 'https://woobrothers.my/?from=push-new1#app-new1');
-  assert.equal(env.KV.m.size, 22 + 1, 'expired removed, known kept');
+  assert.equal(env.KV.m.size, 22 + 2, 'expired removed, known and log kept');
+  const log = JSON.parse(env.KV.m.get('log').v || env.KV.m.get('log'));
+  assert.equal(log[0].kind, 'new app'); assert.deepEqual(log[0].apps, ['new1']);
+  assert.equal(log[0].sent, 22); assert.equal(log[0].phones.length, 23, 'one line per phone');
+  assert.ok(!JSON.stringify(log).includes('https://'), 'no push addresses in the log');
   got.clear();
   const again = await checkNewApps(env, {...env.opts, getApps});
   assert.deepEqual(again, {fresh: 0});
