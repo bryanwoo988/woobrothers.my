@@ -1331,20 +1331,43 @@ function draw(){
   steps.hidden=state!=="ios";
   if(state==="ios")steps.replaceChildren(...d.ios.map(t=>{const li=document.createElement("li");li.textContent=t;return li}));
 }
+/* The service worker is looked up when the page opens, so a tap on "Turn on" can ask for the subscription
+   straight away. iPhone only allows it as the direct result of a tap (it shows the permission question
+   itself); waiting for other things first can make it refuse. */
+let swReg=null;
+if(supported&&location.protocol!=="file:")navigator.serviceWorker.ready.then(r=>{swReg=r}).catch(()=>{});
+const opts=()=>({userVisibleOnly:true,applicationServerKey:key()});
 async function turnOn(){
   if(iosSafari){state=state==="ios"?"ask":"ios";draw();return}
-  busy=true;draw();
+  let step="permission";
   try{
-    if(await Notification.requestPermission()!=="granted"){busy=false;state="ask";draw();return}
-    const reg=await navigator.serviceWorker.ready;
-    const s=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:key()}).catch(e=>{throw new Error("subscribe "+e.name+": "+(e.message||""))});
-    await post("/subscribe",{sub:s.toJSON(),lang}).catch(e=>{throw new Error("server "+(e.message||e.name))});
+    let s;
+    if(swReg){
+      step="subscribe";
+      const p=swReg.pushManager.subscribe(opts()); // first thing in the tap, before any waiting
+      busy=true;draw();
+      s=await p;
+    }else{
+      busy=true;draw();
+      if(await Notification.requestPermission()!=="granted"){busy=false;state="ask";draw();return}
+      step="service worker";
+      const reg=await navigator.serviceWorker.ready;
+      step="subscribe";
+      s=await reg.pushManager.subscribe(opts());
+    }
+    step="server";
+    await post("/subscribe",{sub:s.toJSON(),lang});
     sub=s;pmem("1");sentLang=lang;state="done";gcSend({path:"notify-on",title:"Notifications on",event:true});
     setTimeout(()=>{state="gone";draw()},4000);
   }catch(e){
+    busy=false;
+    // Said no to the question: nothing broke, the bar just goes away (permission is now "denied")
+    if(Notification.permission==="denied"){state="ask";draw();return}
     state="fail";
-    // Shown after the message (e.g. "NotAllowedError", "subscribe 502") so a screenshot tells us which step failed
-    why=String((e&&e.name&&e.name!=="Error"?e.name+" ":"")+((e&&e.message)||"")).trim().slice(0,80);
+    const name=e&&e.name&&e.name!=="Error"?e.name:"",text=(e&&e.message)||String(e||"");
+    why=(step+" "+name+" "+text).replace(/\s+/g," ").trim().slice(0,90);
+    // Also sent to the push worker's log (no address or keys), so it can be looked into without a screenshot
+    post("/client-error",{step,name,msg:text.slice(0,120),ios,home:standalone,perm:Notification.permission}).catch(()=>{});
   }
   busy=false;draw();
 }
