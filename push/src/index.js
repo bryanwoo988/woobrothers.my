@@ -277,13 +277,21 @@ async function handle(request, env, opts = {}){
       const body = await readJson(request, 4096);
       const s = cleanSub(body.sub, body.lang);
       if(!s) return json(400, {error: 'subscription'}, h);
-      await env.KV.put('sub:' + await subId(s.e), '1', {metadata: s});
+      const id = await subId(s.e);
+      const isNew = (await env.KV.get('sub:' + id)) === null;
+      await env.KV.put('sub:' + id, '1', {metadata: s});
+      // Logged so a phone that just turned notifications on can be found (and tested) by its short id
+      if(isNew) await writeLog(env, {kind: 'turned on', h: new URL(s.e).hostname, l: s.l, i: id.slice(0, 6)});
       return json(200, {ok: true}, h);
     }
     if(url.pathname === '/unsubscribe'){
       const body = await readJson(request, 4096);
       if(typeof body.endpoint !== 'string' || body.endpoint.length > 800) return json(400, {error: 'endpoint'}, h);
-      await env.KV.delete('sub:' + await subId(body.endpoint));
+      const id = await subId(body.endpoint);
+      if((await env.KV.get('sub:' + id)) !== null){
+        await env.KV.delete('sub:' + id);
+        await writeLog(env, {kind: 'turned off', i: id.slice(0, 6)});
+      }
       return json(200, {ok: true}, h);
     }
     /* internal: one group of a fan-out */
