@@ -294,6 +294,18 @@ async function handle(request, env, opts = {}){
       }
       return json(200, {ok: true}, h);
     }
+    /* A phone that failed to turn notifications on reports why (step and error, no address or keys).
+       At most one report per 2 minutes is written, so this cannot use up the day's KV writes. */
+    if(url.pathname === '/client-error'){
+      const body = await readJson(request, 1024);
+      const last = Number(await env.KV.get('client-error-at')) || 0;
+      if(Date.now() - last < 120000) return json(200, {ok: true, kept: false}, h);
+      await env.KV.put('client-error-at', String(Date.now()));
+      const t = (v, n) => String(v == null ? '' : v).slice(0, n);
+      await writeLog(env, {kind: 'phone error', step: t(body.step, 20), name: t(body.name, 40), msg: t(body.msg, 120),
+        ios: !!body.ios, home: !!body.home, perm: t(body.perm, 10)});
+      return json(200, {ok: true, kept: true}, h);
+    }
     /* internal: one group of a fan-out */
     if(url.pathname === '/deliver'){
       if(!sameKey(bearer(request), env.INTERNAL_KEY)) return json(403, {error: 'forbidden'});

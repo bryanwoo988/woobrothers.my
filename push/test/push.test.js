@@ -172,3 +172,13 @@ test('an app marked notify:false is recorded but not announced', async () => {
   assert.equal(sent, 0);
   assert.deepEqual(JSON.parse(await env.KV.get('known')), ['a', 'q']);
 });
+
+test('a phone error is logged, at most once per 2 minutes', async () => {
+  const env = makeEnv();
+  let r = await handle(post('/client-error', {step: 'subscribe', name: 'NotAllowedError', msg: 'x'.repeat(500), ios: true, home: true, perm: 'granted'}), env);
+  assert.equal(r.status, 200); assert.equal((await r.json()).kept, true);
+  const log = JSON.parse(env.KV.m.get('log').v);
+  assert.equal(log[0].kind, 'phone error'); assert.equal(log[0].name, 'NotAllowedError'); assert.equal(log[0].msg.length, 120);
+  r = await handle(post('/client-error', {step: 'server'}), env);
+  assert.equal((await r.json()).kept, false);
+});
