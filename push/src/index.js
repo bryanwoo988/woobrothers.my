@@ -143,6 +143,14 @@ async function allSubs(env){
   return subs;
 }
 
+/* Subscribers matching optional filters {host, lang, id (start of the short id)}. */
+function pick(subs, f){
+  return subs.filter(s =>
+    (!f.lang || s.l === f.lang) &&
+    (!f.host || (() => { try{ return new URL(s.e).hostname === f.host; }catch(e){ return false; } })()) &&
+    (!f.id || String(s.id).startsWith(String(f.id))));
+}
+
 /* ---------- sending ---------- */
 
 /* Sends one message to one subscriber. Returns {r: 'sent' | 'expired' (removed) | 'failed'}
@@ -327,14 +335,25 @@ async function handle(request, env, opts = {}){
       }
       /* Optional filters, to test one kind of phone without bothering the rest:
          {host: 'web.push.apple.com', lang: 'zh', id: '<short id from the log>'} */
-      const subs = (await allSubs(env)).filter(s =>
-        (!body.lang || s.l === body.lang) &&
-        (!body.host || (() => { try{ return new URL(s.e).hostname === body.host; }catch(e){ return false; } })()) &&
-        (!body.id || String(s.id).startsWith(String(body.id))));
+      const subs = pick(await allSubs(env), body);
       const r = await deliver(env, subs, testMessages(), opts);
       const filter = {host: body.host, lang: body.lang, id: body.id};
       await writeLog(env, {kind: 'test', filter, subscribers: subs.length, ...counts(r), phones: r.d});
       return json(200, {subscribers: subs.length, ...counts(r), phones: r.d});
+    }
+    /* admin: send one app's "new app" notification again, to the phones that match {host, lang, id}
+       (at least one filter is required, so a resend never goes to everyone by mistake) */
+    if(url.pathname === '/admin/resend'){
+      if(!sameKey(bearer(request), env.ADMIN_KEY)) return json(403, {error: 'forbidden'});
+      const body = await readJson(request, 4096);
+      if(!body.host && !body.lang && !body.id) return json(400, {error: 'filter needed'});
+      const res = await (opts.getApps || (() => fetch(APPS_URL, {cf: {cacheTtl: 0}})))();
+      const app = res.ok ? (await res.json()).find(a => a && a.id === body.app) : null;
+      if(!app) return json(404, {error: 'no such app'});
+      const subs = pick(await allSubs(env), body);
+      const r = await deliver(env, subs, appMessages(app), opts);
+      await writeLog(env, {kind: 'resend', apps: [app.id], filter: {host: body.host, lang: body.lang, id: body.id}, subscribers: subs.length, ...counts(r), phones: r.d});
+      return json(200, {app: app.id, subscribers: subs.length, ...counts(r), phones: r.d});
     }
     if(url.pathname === '/admin/log'){
       if(!sameKey(bearer(request), env.ADMIN_KEY)) return json(403, {error: 'forbidden'});
