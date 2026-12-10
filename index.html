@@ -1304,7 +1304,7 @@ const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==="M
 const standalone=navigator.standalone===true||matchMedia("(display-mode: standalone)").matches;
 const supported="serviceWorker" in navigator&&"PushManager" in window&&"Notification" in window;
 const iosSafari=ios&&!standalone;
-let sub=null,busy=false,state="ask",closed=false;
+let sub=null,busy=false,state="ask",closed=false,why="";
 /* Decide at once whether the bar shows, so it is there from the first paint and never pushes the page down later.
    A subscription can only exist with permission "granted"; for those phones "wb-push" remembers on ("1") or off ("0"). */
 const PKEY="wb-push",pmem=v=>{try{if(v===undefined)return localStorage.getItem(PKEY);localStorage.setItem(PKEY,v)}catch(e){return null}};
@@ -1327,7 +1327,7 @@ function draw(){
   x.setAttribute("aria-label",d.x);x.title=d.x;
   if(state==="done"){line(d.done,d.doneSub);go.hidden=true;steps.hidden=true;return}
   go.hidden=false;go.disabled=busy;go.textContent=busy?d.wait:d.on;
-  line(d.msg,state==="fail"?d.fail:state==="ios"?d.iosSub:d.sub);
+  line(d.msg,state==="fail"?d.fail+(why?` (${why})`:""):state==="ios"?d.iosSub:d.sub);
   steps.hidden=state!=="ios";
   if(state==="ios")steps.replaceChildren(...d.ios.map(t=>{const li=document.createElement("li");li.textContent=t;return li}));
 }
@@ -1337,11 +1337,15 @@ async function turnOn(){
   try{
     if(await Notification.requestPermission()!=="granted"){busy=false;state="ask";draw();return}
     const reg=await navigator.serviceWorker.ready;
-    const s=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:key()});
-    await post("/subscribe",{sub:s.toJSON(),lang});
+    const s=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:key()}).catch(e=>{throw new Error("subscribe "+e.name+": "+(e.message||""))});
+    await post("/subscribe",{sub:s.toJSON(),lang}).catch(e=>{throw new Error("server "+(e.message||e.name))});
     sub=s;pmem("1");sentLang=lang;state="done";gcSend({path:"notify-on",title:"Notifications on",event:true});
     setTimeout(()=>{state="gone";draw()},4000);
-  }catch(e){state="fail"}
+  }catch(e){
+    state="fail";
+    // Shown after the message (e.g. "NotAllowedError", "subscribe 502") so a screenshot tells us which step failed
+    why=String((e&&e.name&&e.name!=="Error"?e.name+" ":"")+((e&&e.message)||"")).trim().slice(0,80);
+  }
   busy=false;draw();
 }
 go.addEventListener("click",()=>{if(!busy)turnOn()});

@@ -62,14 +62,20 @@ test('subscribe stores, rejects odd endpoints, unsubscribe removes', async () =>
   let r = await handle(post('/subscribe', {sub: p.sub, lang: 'zh'}), env);
   assert.equal(r.status, 200);
   assert.equal(r.headers.get('access-control-allow-origin'), 'https://woobrothers.my');
-  assert.equal(env.KV.m.size, 1);
-  assert.equal([...env.KV.m.values()][0].md.l, 'zh');
+  const subs = () => [...env.KV.m.keys()].filter(k => k.startsWith('sub:'));
+  assert.equal(subs().length, 1);
+  assert.equal(env.KV.m.get(subs()[0]).md.l, 'zh');
+  let log = JSON.parse(env.KV.m.get('log').v);
+  assert.equal(log[0].kind, 'turned on'); assert.equal(log[0].l, 'zh'); assert.equal(log[0].i, subs()[0].slice(4, 10));
+  assert.ok(!JSON.stringify(log).includes('https://'), 'no push address in the log');
   r = await handle(post('/subscribe', {sub: {...p.sub, endpoint: 'https://evil.example/x'}}), env);
   assert.equal(r.status, 400);
   assert.equal(cleanSub({...p.sub, endpoint: 'https://web.push.apple.com/abc'}, 'xx').l, 'en');
   r = await handle(post('/unsubscribe', {endpoint: p.sub.endpoint}), env);
   assert.equal(r.status, 200);
-  assert.equal(env.KV.m.size, 0);
+  assert.equal(subs().length, 0);
+  log = JSON.parse(env.KV.m.get('log').v);
+  assert.equal(log[0].kind, 'turned off'); assert.equal(log.length, 2);
 });
 
 test('admin endpoints need the key', async () => {
