@@ -2441,5 +2441,55 @@
       ]
     },
     "demo": null
+  },
+  {
+    "id": "microbescope",
+    "name": "MicrobeScope · 微生物显微镜",
+    "category": "learn",
+    "url": "https://stanleywoosweeleong.github.io/microbescope/",
+    "added": "2026-12-10",
+    "author": "stanley",
+    "logo": "img/microbescope-logo.webp",
+    "languages": ["BM", "EN", "华"],
+    "keywords": "microbescope microscope mikroskop 显微镜 microbe mikrob 微生物 bacteria bakteria 细菌 fungi kulat 真菌 Bacillus Trichoderma mycorrhiza mikoriza 菌根 rhizobia rizobia 根瘤菌 pathogen patogen 病原 Gram stain pewarnaan Gram 革兰氏染色 nematode nematod 线虫 virus 病毒 3D tank mix campuran tangki 混配 quiz kuiz 测验 size saiz 大小",
+    "screenshots": [
+      "img/microbescope-1.webp",
+      "img/microbescope-2.webp",
+      "img/microbescope-3.webp"
+    ],
+    "zh": {
+      "tagline": "看清农场微生物和作物病原菌在显微镜下的样子",
+      "description": "农场微生物产品只告诉你名字：枯草芽孢杆菌、木霉、菌根菌。MicrobeScope 让你在显微镜下看清 316 种农场有益微生物和作物病原菌真正的样子：可以换染色、放大缩小、看它们活着游动，或转动 3D 模型。生防菌还能看到它在培养皿上怎样压制病原菌。另有混配试验、大小比例尺和看图猜菌测验。打开一次后可离线使用。",
+      "features": [
+        "316 种有益微生物和作物病原菌的显微图",
+        "革兰氏等多种染色、缩放和比例尺",
+        "活体动态、3D 模型和「对抗病原菌」培养皿",
+        "混配试验：微生物和农药、肥料能不能同桶",
+        "大小比例尺和看图猜菌测验"
+      ]
+    },
+    "en": {
+      "tagline": "See what farm microbes and crop pathogens look like under the microscope",
+      "description": "Farm microbe products only give you a name: Bacillus subtilis, Trichoderma, mycorrhiza. MicrobeScope shows what 316 beneficial farm microbes and crop pathogens actually look like under the microscope: switch stains, zoom in, watch them move live, or turn a 3D model. For biocontrol microbes you can see how they hold back a pathogen on a petri dish. There is also a tank-mix test, a size ruler and a quiz. Works offline after the first visit.",
+      "features": [
+        "Microscope views of 316 beneficial microbes and crop pathogens",
+        "Gram and other stains, zoom and a true scale bar",
+        "Live views, 3D models and 'against a pathogen' dishes",
+        "Tank mix: can microbes share a tank with pesticides and fertilisers",
+        "Size ruler and a name-the-microbe quiz"
+      ]
+    },
+    "ms": {
+      "tagline": "Lihat rupa mikrob ladang dan patogen tanaman di bawah mikroskop",
+      "description": "Produk mikrob ladang hanya memberi anda nama: Bacillus subtilis, Trichoderma, mikoriza. MicrobeScope menunjukkan rupa sebenar 316 mikrob ladang berfaedah dan patogen tanaman di bawah mikroskop: tukar pewarnaan, zum, lihat ia bergerak secara langsung, atau putar model 3D. Bagi mikrob kawalan biologi, anda boleh melihat cara ia menahan patogen di atas piring petri. Turut ada ujian campuran tangki, pembaris saiz dan kuiz. Boleh digunakan tanpa internet selepas lawatan pertama.",
+      "features": [
+        "Paparan mikroskop 316 mikrob berfaedah dan patogen tanaman",
+        "Pewarnaan Gram dan lain-lain, zum dan bar skala sebenar",
+        "Paparan langsung, model 3D dan piring 'melawan patogen'",
+        "Campuran tangki: bolehkah mikrob dicampur dengan racun perosak dan baja",
+        "Pembaris saiz dan kuiz teka mikrob"
+      ]
+    },
+    "demo": null
   }
 ]
