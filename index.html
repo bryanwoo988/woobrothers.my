@@ -1346,7 +1346,14 @@ async function turnOn(){
       step="subscribe";
       const p=swReg.pushManager.subscribe(opts()); // first thing in the tap, before any waiting
       busy=true;draw();
-      s=await p;
+      // iPhone sometimes answers "AbortError: internal service error", e.g. when a half-made subscription is left
+      // from an earlier copy of the home-screen app: remove whatever is there and ask once more
+      s=await p.catch(async e=>{
+        if(e.name!=="AbortError")throw e;
+        step="subscribe again";
+        try{const old=await swReg.pushManager.getSubscription();if(old)await old.unsubscribe()}catch(_){}
+        return swReg.pushManager.subscribe(opts());
+      });
     }else{
       busy=true;draw();
       if(await Notification.requestPermission()!=="granted"){busy=false;state="ask";draw();return}
