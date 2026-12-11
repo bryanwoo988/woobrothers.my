@@ -182,3 +182,17 @@ test('a phone error is logged, at most once per 2 minutes', async () => {
   r = await handle(post('/client-error', {step: 'server'}), env);
   assert.equal((await r.json()).kept, false);
 });
+
+test('resend needs a filter and reaches only the matching phone', async () => {
+  const env = makeEnv(), a = phone(), b = phone();
+  await handle(post('/subscribe', {sub: a.sub, lang: 'zh'}), env);
+  await handle(post('/subscribe', {sub: b.sub, lang: 'en'}), env);
+  const apps = [{id: 'x1', name: 'Xapp', en: {tagline: 'line'}}];
+  const sent = [];
+  const opts = {getApps: async () => new Response(JSON.stringify(apps)), post: async u => { sent.push(u); return new Response(null, {status: 201}); }};
+  const adm = body => post('/admin/resend', body, {authorization: 'Bearer adm-key'});
+  assert.equal((await handle(adm({app: 'x1'}), env, opts)).status, 400);
+  assert.equal((await handle(adm({app: 'nope', lang: 'en'}), env, opts)).status, 404);
+  const r = await (await handle(adm({app: 'x1', lang: 'en'}), env, opts)).json();
+  assert.equal(r.sent, 1); assert.deepEqual(sent, [b.sub.endpoint]);
+});

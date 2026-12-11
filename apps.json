@@ -2491,5 +2491,68 @@
       ]
     },
     "demo": null
+  },
+  {
+    "id": "woodvinegar",
+    "name": "Wood Vinegar · 木醋液",
+    "category": "learn",
+    "url": "https://stanleywoosweeleong.github.io/woodvinegar/",
+    "added": "2026-12-11",
+    "author": "stanley",
+    "logo": "img/woodvinegar-logo.webp",
+    "languages": ["BM", "EN", "华"],
+    "keywords": "wood vinegar cuka kayu 木醋液 竹醋液 pyroligneous acid asid pirolignus 焦木酸 mokusaku charcoal arang 木炭 kiln tanur 炭窑 bamboo buluh 竹子 smoke asap 烟 dilution pencairan 稀释 calculator kalkulator 计算器 compost kompos 堆肥 livestock ternakan 禽畜 soil tanah 土壤 foliar semburan daun 叶面喷施 seed soak rendam benih 浸种 tar 焦油 safety keselamatan 安全",
+    "screenshots": {
+      "en": [
+        "img/woodvinegar-en-1.webp",
+        "img/woodvinegar-en-2.webp",
+        "img/woodvinegar-en-3.webp"
+      ],
+      "zh": [
+        "img/woodvinegar-zh-1.webp",
+        "img/woodvinegar-zh-2.webp",
+        "img/woodvinegar-zh-3.webp"
+      ],
+      "ms": [
+        "img/woodvinegar-ms-1.webp",
+        "img/woodvinegar-ms-2.webp",
+        "img/woodvinegar-ms-3.webp"
+      ]
+    },
+    "zh": {
+      "tagline": "木醋液：怎么制作、含有什么，以及如何安全用于土壤、作物、堆肥和禽畜",
+      "description": "把木材或竹子烧成炭时，冷却烟气会滴出木醋液。这个 App 讲清楚它怎么制作和精制、里面含有哪些成分，以及怎样用在土壤、叶面喷施、浸种、堆肥和禽畜上。每种用法都写明研究里用的稀释倍数、做法、证据和注意事项，证据不足的地方也会直说。附稀释计算器，选用途和桶的大小就算出要加多少毫升。每项内容都附出处，免费，可离线使用。",
+      "features": [
+        "制作与精制：什么温度收集、怎样静置",
+        "成分：七类化合物和它们的作用",
+        "11 种农场用法，附研究用量和证据",
+        "稀释计算器：按用途和桶大小算毫升",
+        "安全须知、测验和 32 条参考文献"
+      ]
+    },
+    "en": {
+      "tagline": "Wood vinegar: how it is made, what is in it, and how to use it safely on soil, crops, compost and livestock",
+      "description": "When wood or bamboo is burnt into charcoal, the cooled smoke drips wood vinegar. This app explains how it is made and refined, what compounds are in it, and how it is used on soil, as a leaf spray, for seed soaking, in compost and for livestock. Each use gives the rate used in studies, how to apply it, the evidence and the cautions, and says so where the evidence is thin. A dilution calculator gives the millilitres to add for your use and tank size. Every fact links to its source. Free, and works offline.",
+      "features": [
+        "Making and refining: when to collect, how long to settle",
+        "What is in it: seven groups of compounds and what they do",
+        "Eleven farm uses with study rates and evidence",
+        "Dilution calculator by use and tank size",
+        "Safety, a quiz and 32 references"
+      ]
+    },
+    "ms": {
+      "name": "Cuka Kayu",
+      "tagline": "Cuka kayu: cara membuatnya, kandungannya, dan cara menggunakannya dengan selamat untuk tanah, tanaman, kompos dan ternakan",
+      "description": "Apabila kayu atau buluh dibakar menjadi arang, asap yang disejukkan menitiskan cuka kayu. Aplikasi ini menerangkan cara ia dibuat dan ditapis, sebatian yang terkandung di dalamnya, dan cara menggunakannya untuk tanah, semburan daun, rendaman benih, kompos dan ternakan. Setiap kegunaan memberi kadar yang digunakan dalam kajian, cara penggunaan, bukti dan amaran, dan menyatakannya jika bukti masih kurang. Kalkulator pencairan memberi jumlah mililiter untuk kegunaan dan saiz tangki anda. Setiap fakta ada sumbernya. Percuma dan boleh digunakan tanpa internet.",
+      "features": [
+        "Pembuatan dan penapisan: bila dikumpul, berapa lama dimendapkan",
+        "Kandungan: tujuh kumpulan sebatian dan fungsinya",
+        "11 kegunaan ladang dengan kadar kajian dan bukti",
+        "Kalkulator pencairan mengikut kegunaan dan saiz tangki",
+        "Keselamatan, kuiz dan 32 rujukan"
+      ]
+    },
+    "demo": null
   }
 ]
