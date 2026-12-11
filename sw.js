@@ -85,7 +85,10 @@ self.addEventListener("fetch", e => {
   if (url.origin !== self.location.origin) return;
 
   if (req.mode === "navigate") {
-    e.respondWith(networkFirst(req, "./"));
+    // The home page, and the plain app pages (app/<id>/, apps/, ms/…, zh/…) each under their own address,
+    // so opening an app page never shows the home page instead.
+    const home = url.pathname === "/" || url.pathname.endsWith("/index.html") && url.pathname.split("/").length === 2;
+    e.respondWith(networkFirst(req, home ? "./" : url.pathname));
   } else if (url.pathname.endsWith("/apps.json")) {
     e.respondWith(networkFirst(req, "apps.json"));
   } else if (url.pathname.includes("/fonts/") || url.pathname.includes("/img/brand/")) {
