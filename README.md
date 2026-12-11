@@ -13,7 +13,8 @@ Woo Brothers 农业 App 网站。免费、非营利。
 | `img/brand/` | 网站 logo、主屏幕图标、WhatsApp 分享图。`logo-source.png` 是原图 |
 | `favicon.ico` `apple-touch-icon.png` `site.webmanifest` | 浏览器图标和加到主屏幕的设定，不要删 |
 | `CNAME` | 域名 woobrothers.my，不要删 |
-| `robots.txt` `sitemap.xml` | 给 Google 等搜索引擎用，不要删 |
+| `robots.txt` `sitemap.xml` | 给 Google 等搜索引擎用，不要删。`sitemap.xml` 由 `tools/make-app-pages.py` 自动生成 |
+| `app/` `apps/` `ms/` `zh/` | 每个 App 自己的网页（英文、马来文、华文各一页）和「全部 App」页，给 Google 找得到。由 `tools/make-app-pages.py` 自动生成，不要手动改 |
 
 ## 加一个新 App
 
@@ -24,6 +25,7 @@ Woo Brothers 农业 App 网站。免费、非营利。
 2. 打开 `apps.json`，复制一整个 `{ … }` 区块，贴在最后一个 App 后面。
 3. 前一个 App 的 `}` 后面要加逗号 `,`。
 4. 修改内容，然后 Commit。大约一分钟后网站会更新。
+5. 不用做：GitHub 会自动运行 `tools/make-app-pages.py`（`.github/workflows/app-pages.yml`），做好这个 App 的三个网页、更新 `sitemap.xml` 和首页的 App 数量，再自己 Commit 一次。要在自己电脑先看，也可以运行 `python3 tools/make-app-pages.py`（不用装别的）。
 
 ## 每个字段
 
@@ -94,9 +96,13 @@ Woo Brothers 农业 App 网站。免费、非营利。
 
 ## 搜索引擎（Google）
 
-- 网页标题写 「Woo Brothers (woobrothers) · Free farm apps for Malaysia · 免费农业 App」，开头有结构化资料（`application/ld+json`），告诉 Google 这个网站叫 Woo Brothers，也写作 woobrothers。
+- 网页标题写 「Woo Brothers (woobrothers) · Free farm apps for Malaysia · Aplikasi pertanian percuma · 免费农业 App」，开头有结构化资料（`application/ld+json`），告诉 Google 这个网站叫 Woo Brothers，也写作 woobrothers。
 - 网页里的文字先写好英文版本，所以 Google 不跑程序也看得到标题和介绍；用户选了华文或马来文，打开时会马上换成那个语言。**改 `index.html` 里 `T` 的英文文字时，HTML 里对应的英文也要一起改**（`data-i18n` 那些元素里面的字）。
-- `robots.txt` 和 `sitemap.xml` 给搜索引擎用。App 介绍页的网址是 `#app-代号`，Google 不把 `#` 后面当成独立网页，所以 sitemap 只有首页。
+- `robots.txt` 和 `sitemap.xml` 给搜索引擎用。首页里的 App 介绍页网址是 `#app-代号`，Google 不把 `#` 后面当成独立网页，所以每个 App 另外有自己的普通网页：
+  - 英文 `/app/代号/`、马来文 `/ms/app/代号/`、华文 `/zh/app/代号/`，还有「全部 App」页 `/apps/`、`/ms/apps/`、`/zh/apps/`（首页最下面有连结）。
+  - 这些网页不跑程序，Google 直接看得到名字、介绍、功能和截图，每页互相标明是哪个语言的版本（hreflang）。按「了解更多」回到首页里的介绍页。
+  - 全部由 `tools/make-app-pages.py` 照 `apps.json` 生成，也会更新 `sitemap.xml`（所有网页都在里面）和首页的 App 数量。改了 `apps.json`，GitHub 会自动运行它；**不要手动改这些网页**，改了下次会被盖掉。
+  - GoatCounter 里这些网页显示为 `/app/代号/`、`/ms/app/代号/`、`/zh/app/代号/`。
 - Google Search Console 由 Bryan 管理（2026-12-07 已验证，类型：整个域名 Domain property）：提交 `https://woobrothers.my/sitemap.xml`。
 - 验证靠 Hostinger 的 DNS 记录，**不要删**，删了 Google 就会取消验证。要是不见了，在 hPanel → Domains → woobrothers.my → DNS / Nameservers → Manage DNS records 照这样加回去：
 

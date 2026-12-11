@@ -1,0 +1,34 @@
+# After every change to apps.json, remake each app's own page (app/<id>/, ms/app/<id>/, zh/app/<id>/),
+# the "all apps" pages and sitemap.xml, so Google can find every app. See README, 搜索引擎.
+name: App pages
+
+on:
+  push:
+    branches: [main]
+    paths: [apps.json, tools/make-app-pages.py]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: app-pages
+  cancel-in-progress: false
+
+jobs:
+  pages:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python3 tools/make-app-pages.py
+      - name: Commit the new pages
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then echo "Nothing changed"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A app apps ms zh sitemap.xml index.html
+          git commit -m "Remake app pages and sitemap after apps.json changed"
+          git push
