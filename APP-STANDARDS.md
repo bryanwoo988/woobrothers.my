@@ -57,7 +57,7 @@ App 一更新，使用者下次打开时就要看到一个弹窗，写清楚：
 
 | App | 更新记录放在 |
 |---|---|
-| CompareCast | `app.js` 的 `RELEASES` |
+| MYForecast | `app.js` 的 `RELEASES` |
 | NDVI | `index.html` 的 `RELEASES` |
 | Oil Palm Wiki | `js/releases.js` |
 | Oil Palm Basics (SawitBasics) | `releases.js` |
@@ -152,7 +152,7 @@ App 开着的时候如果服务器上有新版本，要出现提示「有新版�
 | App | 主屏幕打开统计 |
 |---|---|
 | woobrothers.my 网站 | 有（`home-woobrothers`） |
-| CompareCast、NDVI、Bugs · Entomology、Meteorology、Crop Physiology、Oil Palm Wiki、Oil Palm Basics | 有（2026-12-01 加上） |
+| MYForecast、NDVI、Bugs · Entomology、Meteorology、Crop Physiology、Oil Palm Wiki、Oil Palm Basics | 有（2026-12-01 加上） |
 | Stanley 的 40 个 App（包括 Fieldwise） | 还没有，需要开发者加上 |
 
 ## 6. 在 woobrothers.my 上架要准备的图片
