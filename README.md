@@ -32,7 +32,7 @@ Woo Brothers 农业 App 网站。免费、非营利。
 | 字段 | 意思 | 例子 |
 |---|---|---|
 | `id` | 代号，小写英文、数字、`-`，不能重复 | `"comparecast"` |
-| `name` | App 名字。可以写成「英文名 · 中文名」，网站选英文或马来文时会自动隐藏中文那一段 | `"CompareCast"`、`"RainBulletin · 雨情"` |
+| `name` | App 名字。可以写成「英文名 · 中文名」，网站选英文或马来文时会自动隐藏中文那一段 | `"MYForecast"`、`"RainBulletin · 雨情"` |
 | `ms.name` | 可选。App 在马来文界面里自己用的名字，网站选马来文时显示它；没有就显示英文名 | `"Sains Tanah"` |
 | `category` | 类别：`weather`（天气与气候）`field` `pest` `learn` `manage`。类别按钮按这个顺序排列 | `"weather"` |
 | `url` | App 网址；还没有就写 `null` | `"https://…"` |
