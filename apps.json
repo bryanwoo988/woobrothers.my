@@ -10,7 +10,11 @@
     "cover": "img/comparecast-cover.webp",
     "languages": ["BM", "EN", "华"],
     "keywords": "rain hujan 下雨 雨 forecast ramalan 预报 weather cuaca 天气 wind angin 风 gust model ECMWF GFS ICON plot 地块 reminder peringatan 提醒",
-    "screenshots": ["img/comparecast-1.webp", "img/comparecast-2.webp", "img/comparecast-3.webp"],
+    "screenshots": {
+      "en": ["img/comparecast-en-1.webp", "img/comparecast-en-2.webp", "img/comparecast-en-3.webp"],
+      "zh": ["img/comparecast-zh-1.webp", "img/comparecast-zh-2.webp", "img/comparecast-zh-3.webp"],
+      "ms": ["img/comparecast-ms-1.webp", "img/comparecast-ms-2.webp", "img/comparecast-ms-3.webp"]
+    },
     "zh": {
       "tagline": "多模型天气比较，按地块提醒",
       "description": "不同的天气模型，预报常常不一样。MYForecast 把几个模型的预报和实际下雨量放在一起比较，告诉你哪个模型在你的园地最准，还可以为每个地块设定下雨提醒。",
