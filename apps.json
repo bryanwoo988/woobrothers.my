@@ -2038,7 +2038,7 @@
       "description": "按田间做事的顺序编成七个单元：认识土壤、土壤性质、看场地（取样、马来西亚土壤、泥炭土和酸性硫酸盐土）、保护土壤、改良土壤、作物施肥，以及油棕、几种果树和稻。每个单元有实践活动和小测验。五个工具：USDA 土壤质地三角（可输入瓶子沉降测试）、土壤 pH 解读（按作物给参考范围，不给石灰用量，因为那要实验室测定）、坡度计算、缺素检索、肥料计算（单质肥、复合肥、每株、果树施肥计划、一包肥里有多少养分和成本）。工具结果可以存进地块记录，按地块和年份统计养分和成本，导出 CSV 或备份。三语搜索和术语表。课程里的数字是教学例子，正式的施石灰和施肥建议要以土壤化验和农业官员意见为准。",
       "features": [
         "七个单元，附实践活动和小测验",
-        "USDA 土壤质地三角和瓶子测试",
+        "USDA 土壤质地三角和瓶试",
         "按作物解读土壤 pH",
         "坡度计算和缺素检索",
         "肥料计算：单质肥、复合肥、每株、果树计划、成本",
@@ -2551,6 +2551,72 @@
         "11 kegunaan ladang dengan kadar kajian dan bukti",
         "Kalkulator pencairan mengikut kegunaan dan saiz tangki",
         "Keselamatan, kuiz dan 32 rujukan"
+      ]
+    },
+    "demo": null
+  },
+  {
+    "id": "adjuvant",
+    "name": "Adjuvant · 助剂",
+    "category": "learn",
+    "url": "https://stanleywoosweeleong.github.io/adjuvant/",
+    "added": "2026-12-13",
+    "author": "stanley",
+    "logo": "img/adjuvant-logo.webp",
+    "languages": ["BM", "EN", "华"],
+    "keywords": "adjuvant adjuvan 助剂 spray semburan 喷雾 surfactant surfaktan 表面活性剂 spreader penyebar 展着剂 organosilicone organosilikon 有机硅 sticker pelekat 黏着剂 oil minyak 油 MSO COC AMS ammonium sulfate ammonium sulfat 硫酸铵 water hardness air liat 硬水 pH density ketumpatan 密度 tank mix campuran tangki 桶混 jar test ujian balang 瓶试 banana leaf daun pisang 香蕉叶 drift hanyutan 飘移 herbicide racun rumpai 除草剂 glyphosate glifosat 草甘膦 drone dron 无人机 paraquat parakuat 百草枯",
+    "screenshots": {
+      "en": [
+        "img/adjuvant-en-1.webp",
+        "img/adjuvant-en-2.webp",
+        "img/adjuvant-en-3.webp"
+      ],
+      "zh": [
+        "img/adjuvant-zh-1.webp",
+        "img/adjuvant-zh-2.webp",
+        "img/adjuvant-zh-3.webp"
+      ],
+      "ms": [
+        "img/adjuvant-ms-1.webp",
+        "img/adjuvant-ms-2.webp",
+        "img/adjuvant-ms-3.webp"
+      ]
+    },
+    "zh": {
+      "tagline": "喷雾助剂的一切：种类、区别、水质、密度和桶混顺序，每条都附出处",
+      "description": "助剂是加进农药喷雾里、让药效更好或更容易喷的东西。这个 App 讲清楚 23 种助剂各做什么、彼此有什么不同，硬水、pH 和浑水怎样影响药效，以及几种药一起下桶时谁先谁后。回答几个问题，就能看到你这桶药通常适合加哪些助剂和原因。还有水质和硫酸铵（AMS）计算器、密度计算、瓶试和香蕉叶滴水测试，以及马来西亚的最新动向，例如百草枯禁用和无人机喷洒。每条内容都附出处，共 101 条参考文献，免费，可离线使用。",
+      "features": [
+        "23 种助剂：做什么、怎么用、常用量",
+        "对比：用动画看每种助剂在叶面上的作用",
+        "选择工具：按你喷的药推荐合适的助剂",
+        "水质与密度：硬水算 AMS 用量，比重算喷量",
+        "桶混顺序、瓶试和香蕉叶滴水测试",
+        "马来西亚最新动向和 101 条参考文献"
+      ]
+    },
+    "en": {
+      "tagline": "Everything about spray adjuvants: types, differences, water quality, density and tank-mix order, each with its source",
+      "description": "An adjuvant is anything added to a pesticide spray so it works better or is easier to apply. This app explains what each of 23 adjuvant types does and how they differ, how hard water, pH and muddy water weaken a spray, and the order to add products when several go in one tank. Answer a few questions to see which adjuvants usually suit your spray, and why. It also has a water hardness and ammonium sulfate (AMS) calculator, a density calculator, the jar test, a banana leaf drop test, and what is new in Malaysia, such as the paraquat ban and drone spraying. Every fact links to its source, 101 references in all. Free, and works offline.",
+      "features": [
+        "23 adjuvant types: what each does, how to use it, usual rates",
+        "Compare: animated scenes of each adjuvant on the leaf",
+        "Choose: adjuvants that usually suit your spray",
+        "Water and density: AMS for hard water, spray rate by specific gravity",
+        "Tank-mix order, jar test and banana leaf drop test",
+        "What is new in Malaysia, and 101 references"
+      ]
+    },
+    "ms": {
+      "name": "Adjuvan",
+      "tagline": "Segala-galanya tentang adjuvan semburan: jenis, perbezaan, kualiti air, ketumpatan dan tertib campuran tangki, setiap satu dengan sumbernya",
+      "description": "Adjuvan ialah apa-apa bahan yang ditambah kepada semburan racun perosak supaya ia lebih berkesan atau lebih mudah disembur. Aplikasi ini menerangkan fungsi 23 jenis adjuvan dan perbezaannya, bagaimana air liat, pH dan air berlumpur melemahkan semburan, dan tertib memasukkan produk apabila beberapa produk dicampur dalam satu tangki. Jawab beberapa soalan untuk melihat adjuvan yang biasanya sesuai untuk semburan anda, dan sebabnya. Ada juga kalkulator kekerasan air dan ammonium sulfat (AMS), kalkulator ketumpatan, ujian balang, ujian titisan daun pisang, dan perkembangan terkini di Malaysia seperti larangan parakuat dan semburan dron. Setiap fakta ada sumbernya, 101 rujukan semuanya. Percuma dan boleh digunakan tanpa internet.",
+      "features": [
+        "23 jenis adjuvan: fungsi, cara guna dan kadar lazim",
+        "Banding: animasi setiap adjuvan di atas daun",
+        "Pilih: adjuvan yang biasanya sesuai untuk semburan anda",
+        "Air dan ketumpatan: AMS untuk air liat, kadar semburan ikut graviti tentu",
+        "Tertib campuran tangki, ujian balang dan ujian titisan daun pisang",
+        "Perkembangan terkini di Malaysia dan 101 rujukan"
       ]
     },
     "demo": null
