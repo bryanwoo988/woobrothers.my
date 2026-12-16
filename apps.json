@@ -2624,5 +2624,75 @@
       ]
     },
     "demo": null
+  },
+  {
+    "id": "seaweedguide",
+    "name": "Seaweed Extract Guide · 海藻精通",
+    "category": "learn",
+    "url": "https://stanleywoosweeleong.github.io/SeaweedGuide/",
+    "added": "2026-12-16",
+    "author": "stanley",
+    "logo": "img/seaweedguide-logo.webp",
+    "languages": [
+      "BM",
+      "EN",
+      "华"
+    ],
+    "keywords": "seaweed rumpai laut 海藻 海藻精 seaweed extract ekstrak rumpai laut biostimulant biostimulan 生物刺激剂 Ascophyllum 泡叶藻 kelp 海带 alginate alginat 海藻胶 durian 榴莲 flowering pembungaan 催花 开花 amino acid asid amino 氨基酸 blend campuran 混配 tank mix campuran tangki 同桶 jar test ujian balang 瓶测 calcium kalsium 钙 copper tembaga 铜 dose dos 用量 drone dron 无人机 过山泵 power pump pam enjin knapsack penyembur galas 背负式喷雾器 oil palm kelapa sawit 油棕 paddy padi 稻米 vegetables sayur 蔬菜 offline luar talian 离线",
+    "screenshots": {
+      "en": [
+        "img/seaweedguide-en-1.webp",
+        "img/seaweedguide-en-2.webp",
+        "img/seaweedguide-en-3.webp"
+      ],
+      "zh": [
+        "img/seaweedguide-zh-1.webp",
+        "img/seaweedguide-zh-2.webp",
+        "img/seaweedguide-zh-3.webp"
+      ],
+      "ms": [
+        "img/seaweedguide-ms-1.webp",
+        "img/seaweedguide-ms-2.webp",
+        "img/seaweedguide-ms-3.webp"
+      ]
+    },
+    "zh": {
+      "tagline": "海藻精怎么用、什么时候不能用、和什么不能混，离线也能用",
+      "description": "海藻精是从褐藻提取的生物刺激剂，帮植物自己变强；它不是肥料、不是杀菌剂，也不是生长调节剂。这个 App 用一个圆盘讲清楚榴莲一季九个时期，哪时可以用、哪时减量只用纯海藻精、哪时暂停，也有油棕、其他果树、蔬菜和稻米的用法，以及干旱、热浪、咸水、移植和病害之后怎么用。选好过山泵、背负式喷雾器或无人机，就能算出每桶要加多少。还列出哪些东西不能同桶（例如浓缩液体钙、强酸、铜制剂）、混配顺序和瓶测方法，教你看懂加了氨基酸或微量元素的混配品标签，以及海藻从哪里来、怎样做成海藻精。每条内容都附出处，共 26 条参考文献；目前还没有榴莲上的田间试验，各时期的做法来自产品标签和其他果树的试验，App 里都写明。中文、英文、马来文，免费，离线也能用。",
+      "features": [
+        "榴莲九个时期圆盘：可以用、减量、暂停、不用",
+        "油棕、其他果树、蔬菜、稻米，以及干旱、热浪、咸水等情况",
+        "用量计算：过山泵、背负式喷雾器、无人机，每桶加多少",
+        "不能同桶的东西、混配顺序和瓶测",
+        "看懂混配品标签，认识海藻种类和制作过程",
+        "26 条参考文献，离线可用"
+      ]
+    },
+    "en": {
+      "tagline": "How to use seaweed extract, when not to, and what not to mix it with. Works offline",
+      "description": "Seaweed extract is a biostimulant made from brown seaweed that helps the plant help itself; it is not a fertiliser, a fungicide or a growth regulator. This app shows the nine stages of a durian season on one wheel, with when to use it, when to cut back to plain seaweed, and when to pause, plus oil palm, other fruit trees, vegetables and paddy, and what to do before dry weather, in a heat wave, with salty water, at transplanting and after disease. Pick a power pump, knapsack or drone and it works out how much goes in each tank. It lists what should not share a tank (such as concentrated liquid calcium, strong acids and copper), the mixing order and the jar test, explains how to read the label of a blend with added amino acids or trace elements, and covers where seaweed comes from and how extract is made. Every point links to its source, 26 references in all. There is no published field trial on durian yet, so the stage advice comes from product labels and trials on other fruit trees, and the app says so. Chinese, English and Malay. Free, and works offline.",
+      "features": [
+        "Durian season wheel: use, reduce, pause or skip at each of nine stages",
+        "Oil palm, other fruit trees, vegetables and paddy, plus drought, heat and salt",
+        "Dose calculator for power pump, knapsack and drone: how much per tank",
+        "What not to mix, mixing order and the jar test",
+        "Reading a blend's label, seaweed types and how extract is made",
+        "26 references, works offline"
+      ]
+    },
+    "ms": {
+      "name": "Panduan Ekstrak Rumpai Laut",
+      "tagline": "Cara guna ekstrak rumpai laut, bila tidak boleh guna, dan apa yang tidak boleh dicampur. Boleh guna tanpa internet",
+      "description": "Ekstrak rumpai laut ialah biostimulan daripada alga perang yang membantu pokok menguatkan diri sendiri; ia bukan baja, bukan racun kulat dan bukan pengawal atur tumbesaran. Aplikasi ini menunjukkan sembilan peringkat satu musim durian pada satu roda: bila boleh guna, bila kurangkan kepada rumpai laut tulen sahaja, dan bila henti dulu. Ada juga cara guna untuk kelapa sawit, pokok buah lain, sayur-sayuran dan padi, serta apa perlu buat sebelum cuaca kering, semasa gelombang panas, dengan air masin, semasa mengubah anak benih dan selepas penyakit. Pilih pam enjin, penyembur galas atau dron, dan ia mengira berapa banyak untuk setiap tangki. Ia menyenaraikan apa yang tidak boleh dicampur dalam tangki yang sama (seperti kalsium cecair pekat, asid kuat dan tembaga), turutan campuran dan ujian balang, cara membaca label campuran yang ditambah asid amino atau unsur surih, serta asal rumpai laut dan cara ekstrak dibuat. Setiap fakta ada sumbernya, 26 rujukan semuanya. Belum ada ujian ladang yang diterbitkan pada durian, jadi nasihat setiap peringkat datang daripada label produk dan ujian pada pokok buah lain, dan aplikasi ini menyatakannya. Bahasa Cina, Inggeris dan Melayu. Percuma dan boleh digunakan tanpa internet.",
+      "features": [
+        "Roda musim durian: guna, kurangkan, henti dulu atau tak perlu bagi sembilan peringkat",
+        "Kelapa sawit, pokok buah lain, sayur-sayuran dan padi, serta kemarau, panas dan garam",
+        "Kalkulator dos untuk pam enjin, penyembur galas dan dron: berapa setiap tangki",
+        "Apa yang tidak boleh dicampur, turutan campuran dan ujian balang",
+        "Membaca label campuran, jenis rumpai laut dan cara ekstrak dibuat",
+        "26 rujukan, boleh guna tanpa internet"
+      ]
+    },
+    "demo": null
   }
 ]
