@@ -2694,5 +2694,68 @@
       ]
     },
     "demo": null
+  },
+  {
+    "id": "pbz",
+    "name": "PBZ Durian Flowering · 榴莲PBZ催花",
+    "category": "learn",
+    "url": "https://stanleywoosweeleong.github.io/PBZ/",
+    "added": "2026-12-16",
+    "author": "stanley",
+    "logo": "img/pbz-logo.webp",
+    "languages": ["BM", "EN", "华"],
+    "keywords": "PBZ paclobutrazol paklobutrazol 多效唑 Cultar durian 榴莲 榴梿 flowering pembungaan 催花 开花 flower induction aruhan bunga Musang King Monthong Ri6 Thailand 泰国 Vietnam 越南 Cambodia Kemboja 柬埔寨 ppm calculator kalkulator 计算器 dilution pencairan 稀释 planner jadual 排日期 GA3 gibberellin giberelin 赤霉素 overuse berlebihan 过量 residue sisa 残留",
+    "screenshots": {
+      "en": [
+        "img/pbz-en-1.webp",
+        "img/pbz-en-2.webp",
+        "img/pbz-en-3.webp"
+      ],
+      "zh": [
+        "img/pbz-zh-1.webp",
+        "img/pbz-zh-2.webp",
+        "img/pbz-zh-3.webp"
+      ],
+      "ms": [
+        "img/pbz-ms-1.webp",
+        "img/pbz-ms-2.webp",
+        "img/pbz-ms-3.webp"
+      ]
+    },
+    "zh": {
+      "tagline": "榴莲PBZ催花：泰国、越南、柬埔寨的做法，浓度计算、排日期、用多了怎么办",
+      "description": "PBZ（多效唑，商品名如 Cultar）让榴莲树少长新梢、更容易开花。这个 App 整理了泰国、越南、柬埔寨公开的做法和研究：喷之前先检查这棵树可不可以喷，按猫山王、金枕、Ri6 排出一季的日期，再用计算器算出一桶要放多少克或毫升、每棵树喷多少。也说明用多了会出现什么问题、怎样恢复，以及残留和限量。每个数字都附出处，找不到资料的地方会直说。离线也能用。",
+      "features": [
+        "喷前检查：这棵树可以喷了吗",
+        "排日期：猫山王、金枕、Ri6 一季的时间表",
+        "浓度计算器：10%、15% 粉剂、25% 液剂或其他产品",
+        "泰国、越南、柬埔寨各自的做法",
+        "用多了的症状、怎样恢复，以及残留"
+      ]
+    },
+    "en": {
+      "tagline": "Durian flowering with PBZ: Thai, Vietnamese and Cambodian practice, mixing calculator, date planner and what to do after overuse",
+      "description": "PBZ (paclobutrazol, sold under names such as Cultar) slows new shoots so a durian tree flowers more readily. This app brings together published Thai, Vietnamese and Cambodian practice and research: a readiness check before you spray, a season date planner for Musang King, Monthong and Ri6, and a calculator for the grams or millilitres per tank and the spray per tree. It also covers signs of overuse, how trees recover, and residues and limits. Every figure links to its source, and where no source was found the app says so. Works offline.",
+      "features": [
+        "Readiness check before spraying",
+        "Season date planner for Musang King, Monthong and Ri6",
+        "Mixing calculator for 10% or 15% powder, 25% liquid or any product",
+        "How Thailand, Vietnam and Cambodia do it",
+        "Signs of overuse, recovery, residues and limits"
+      ]
+    },
+    "ms": {
+      "name": "Pembungaan Durian PBZ",
+      "tagline": "Pembungaan durian dengan PBZ: amalan Thailand, Vietnam dan Kemboja, kalkulator campuran, perancang tarikh dan jika terlebih guna",
+      "description": "PBZ (paklobutrazol, dijual dengan nama seperti Cultar) memperlahankan pucuk baharu supaya pokok durian lebih mudah berbunga. Aplikasi ini mengumpulkan amalan dan kajian yang diterbitkan dari Thailand, Vietnam dan Kemboja: semakan kesediaan sebelum menyembur, perancang tarikh musim untuk Musang King, Monthong dan Ri6, dan kalkulator gram atau mililiter setiap tangki serta semburan setiap pokok. Turut diterangkan tanda terlebih guna, cara pokok pulih, serta sisa dan had. Setiap angka ada sumbernya, dan jika tiada sumber ditemui, aplikasi menyatakannya. Boleh digunakan tanpa internet.",
+      "features": [
+        "Semakan kesediaan sebelum menyembur",
+        "Perancang tarikh musim untuk Musang King, Monthong dan Ri6",
+        "Kalkulator campuran untuk serbuk 10% atau 15%, cecair 25% atau produk lain",
+        "Cara Thailand, Vietnam dan Kemboja",
+        "Tanda terlebih guna, pemulihan, sisa dan had"
+      ]
+    },
+    "demo": null
   }
 ]
