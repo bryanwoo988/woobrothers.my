@@ -1,4 +1,5 @@
 .claude-flow/
-.claude/
+.claude/*
+!.claude/skills/
 .swarm/
 ruvector.db
