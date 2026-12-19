@@ -158,6 +158,8 @@ section{padding-block:80px;scroll-margin-top:72px}
 .hero h1{font-size:clamp(40px,6.4vw,66px)}
 .lead{margin-top:22px;font-size:18px;color:var(--ink2);max-width:28em}
 .cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+.hsearch{margin-top:24px;max-width:30em}
+.hsearch+.cta{margin-top:16px}
 /* three phones: one app's screenshots 1, 2, 3 from left to right; the next app every 3 s */
 .fan{position:relative;height:440px;margin-bottom:64px;--pw:196px}
 @media (max-width:1060px) and (min-width:821px){.fan{--pw:160px;height:370px}}
@@ -174,10 +176,10 @@ section{padding-block:80px;scroll-margin-top:72px}
   .hgrid{grid-template-columns:minmax(0,1fr);gap:28px}
   .ttl{gap:16px}.appicon{width:76px;height:76px;border-radius:20px}.appicon img{width:54px;height:54px}
   .lead{font-size:17px}
-  .fan{height:340px;margin-bottom:40px;margin-inline:calc(var(--gutter)*-1)}
+  .fan{height:270px;margin-bottom:40px;margin-inline:calc(var(--gutter)*-1)}
   .fancap{top:calc(100% + 8px)}
-  .fan .ph{width:136px;border-width:5px;border-radius:22px}
-  .fan .ph:nth-child(1){left:calc(50% - 190px)}.fan .ph:nth-child(2){left:calc(50% - 68px)}.fan .ph:nth-child(3){left:calc(50% + 54px)}
+  .fan .ph{width:104px;border-width:4px;border-radius:18px}
+  .fan .ph:nth-child(1){left:calc(50% - 145px)}.fan .ph:nth-child(2){left:calc(50% - 52px)}.fan .ph:nth-child(3){left:calc(50% + 41px)}
 }
 @media (prefers-reduced-motion:reduce){.fan .ph img{transition:none}}
 /* New-app notifications: one slim bar at the top of the home page */
@@ -220,8 +222,8 @@ html.nb .hero{padding-top:20px}
 .row .rl>img,.row .ini,.dlogo img,.dlogo .ini{flex:none;width:58px;height:58px;border-radius:15px;border:1px solid var(--line);object-fit:cover;background:var(--surface)}
 .ini{display:grid;place-items:center;font:800 18px var(--display);font-style:normal;color:var(--ink)}
 .row .t{flex:1;min-width:0}
-.row b{display:flex;align-items:center;min-width:0;font:700 16.5px/1.3 var(--display);letter-spacing:-.01em}
-.row b .nm{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row b{display:flex;align-items:baseline;min-width:0;font:700 16.5px/1.3 var(--display);letter-spacing:-.01em}
+.row b .nm{min-width:0;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere}
 .row b .new{flex:none}
 .row .tl{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:14px;line-height:1.45;color:var(--muted);margin-top:2px}
 .row small{display:block;font-size:12.5px;color:var(--muted);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.85}
@@ -335,9 +337,10 @@ footer .fl a{text-decoration:underline;text-underline-offset:3px}
 .sortsel select{font:600 13px var(--body);color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 30px 6px 12px;min-height:34px;cursor:pointer;-webkit-appearance:none;appearance:none;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:calc(100% - 15px) 50%,calc(100% - 10px) 50%;background-size:5px 5px;background-repeat:no-repeat}
 .empty{border:1px dashed var(--line);border-radius:20px;padding:48px 24px;text-align:center;color:var(--muted);margin-top:20px}
 .empty h3{color:var(--ink);font-size:22px;margin-bottom:8px}
-.load-error{border:1px solid var(--error);border-left-width:4px;border-radius:12px;padding:20px 24px;margin-top:20px;background:var(--surface)}
+.load-error{border:1px solid var(--error);border-radius:16px;padding:20px 24px;margin-top:20px;background:var(--surface)}
 .load-error h3{color:var(--error);font-size:20px}
 .load-error p{margin-top:8px;color:var(--muted)}
+.load-error .btn{margin-top:16px}
 .load-error code{font:500 14px var(--data);color:var(--ink);display:block;margin-top:10px;white-space:pre-wrap;overflow-wrap:anywhere}
 .soon{border:1px dashed var(--line);border-radius:24px;padding:32px;display:flex;justify-content:space-between;gap:24px;align-items:center;flex-wrap:wrap;margin-top:40px}
 .soon h3{font-size:24px}
@@ -486,6 +489,10 @@ html.i18n-wait body{visibility:hidden}
           <h1 data-i18n-html="h1">Farm apps,<br><span class="hl">all free</span></h1>
         </div>
         <p class="lead" id="lead">Weather, pests, durian, oil palm, soil… 52 useful farm apps in English, Bahasa Malaysia and Chinese. Open and use them straight away: no sign-up, no fees.</p>
+        <label class="search hsearch" for="hq">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+          <input id="hq" type="search" autocomplete="off" enterkeyhint="search" aria-label="Search">
+        </label>
         <div class="cta"><a class="btn" href="#homeApps"><span data-i18n="ctaAll">See all apps</span><span aria-hidden="true">↓</span></a><a class="btn ghost" href="#why" data-i18n="ctaWho">Who we are</a></div>
       </div>
       <div class="fan" id="fan"><a class="ph"><img class="on" alt=""><img alt=""></a><a class="ph"><img class="on" alt=""><img alt=""></a><a class="ph"><img class="on" alt=""><img alt=""></a><div class="fancap" id="fancap" aria-live="off"></div></div>
@@ -578,7 +585,7 @@ html.i18n-wait body{visibility:hidden}
       <div class="filters" id="filters" role="group" aria-label="Category"></div>
     </div>
     <div class="result-line"><span id="resultCount" aria-live="polite"></span><label class="sortsel"><span id="sortLbl"></span><select id="sortSel"></select></label></div>
-    <div class="load-error" id="loadError" hidden role="alert"><h3 data-i18n="errTitle">Could not load the app list</h3><p data-i18n="errText">apps.json may have a formatting mistake. Check near the position below for a missing or extra comma, or curly quotes.</p><code id="errDetail"></code></div>
+    <div class="load-error" id="loadError" hidden role="alert"><h3 data-i18n="errTitle">Could not load the app list</h3><p id="errMsg">Check your internet connection, then try again.</p><code id="errDetail" hidden></code><button class="btn" type="button" id="errRetry" data-i18n="errRetry">Try again</button></div>
     <div class="list" id="appGrid"></div>
     <div class="empty" id="emptyState" hidden><h3 data-i18n="emptyTitle">No matching apps</h3><p data-i18n="emptyText">Try another keyword, or choose "All".</p></div>
     <div class="soon">
@@ -700,10 +707,10 @@ faq:[["真的完全免费吗？","是的。不用订阅，没有隐藏收费，�
 contactTitle:"有建议，或想一起帮农友？",contactText:"如果你也想为农友出一分力，或者对我们的 App 有建议，欢迎联系我们。WhatsApp 最快。",
 copy:"复制",copied:"已复制",shareTitle:"分享 Woo Brothers",shareText:"用另一部手机扫描二维码就能打开，或者把链接发到 WhatsApp。",shareWa:"分享到 WhatsApp",copyLink:"复制链接",shareMsg:"免费的农业 App，全部放在一起：天气、病虫害、榴莲和油棕。",
 dirTitle:"我们的农业 App",dirText:"输入关键字搜索，或者按类别筛选。所有 App 都免费使用。",
-search:"搜索关键字",toTop:"回到顶部",sortLabel:"排序",sortNew:"最新在前",sortOld:"最旧在前",sortAZ:"按字母 A–Z",clear:"清除",all:"全部",loading:"加载中…",
+search:"搜索关键字",homeSearch:"找 App：榴莲、下雨、虫害…",toTop:"回到顶部",sortLabel:"排序",sortNew:"最新在前",sortOld:"最旧在前",sortAZ:"按字母 A–Z",clear:"清除",all:"全部",loading:"加载中…",
 results:(n,t)=>n===t?`共 ${t} 个 App`:`找到 ${n} 个 App（共 ${t} 个）`,
 emptyTitle:"找不到相关的 App",emptyText:"换个关键字试试，或者选“全部”。",
-errTitle:"App 资料读取失败",errText:"apps.json 可能有格式错误。请检查下面提到的位置附近，有没有少了逗号、多了逗号，或者用了中文引号。",
+errTitle:"App 列表载入不了",errNet:"请检查网络连接，然后再试一次。",errRetry:"再试一次",errText:"apps.json 可能有格式错误。请检查下面提到的位置附近，有没有少了逗号、多了逗号，或者用了中文引号。",
 openShort:"打开",soonShort:"即将",openApp:"打开 App",soon:"网址即将公布",share:"分享",
 newTag:"新",mDev:"开发者",mAdded:"上架",mLangs:"语言",date:(y,m,d)=>`${y}年${m}月${d}日`,
 linkNote:"链接整理中，很快就能打开。",sample:"示意",shots:"截图",aboutApp:"介绍",featsTitle:"功能",same:c=>`同类 App · ${c}`,
@@ -736,10 +743,10 @@ faq:[["Is it really free?","Yes. No subscription, no hidden charges, now and lat
 contactTitle:"Have an idea, or want to help farmers with us?",contactText:"If you also want to help farmers, or have suggestions for our apps, please get in touch. WhatsApp is the fastest way.",
 copy:"Copy",copied:"Copied",shareTitle:"Share Woo Brothers",shareText:"Scan the QR code with another phone to open the site, or send the link on WhatsApp.",shareWa:"Share on WhatsApp",copyLink:"Copy link",shareMsg:"Free farm apps in one place: weather, pests, durian and oil palm.",
 dirTitle:"Our farm apps",dirText:"Search by keyword or filter by category. Every app is free to use.",
-search:"Search keyword",toTop:"Back to top",sortLabel:"Sort",sortNew:"Newest first",sortOld:"Oldest first",sortAZ:"A–Z",clear:"Clear",all:"All",loading:"Loading…",
+search:"Search keyword",homeSearch:"Find an app: durian, rain, pests…",toTop:"Back to top",sortLabel:"Sort",sortNew:"Newest first",sortOld:"Oldest first",sortAZ:"A–Z",clear:"Clear",all:"All",loading:"Loading…",
 results:(n,t)=>n===t?`${t} apps`:`${n} of ${t} apps`,
 emptyTitle:"No matching apps",emptyText:"Try another keyword, or choose \"All\".",
-errTitle:"Could not load the app list",errText:"apps.json may have a formatting mistake. Check near the position below for a missing or extra comma, or curly quotes.",
+errTitle:"Could not load the app list",errNet:"Check your internet connection, then try again.",errRetry:"Try again",errText:"apps.json may have a formatting mistake. Check near the position below for a missing or extra comma, or curly quotes.",
 openShort:"Open",soonShort:"Soon",openApp:"Open app",soon:"Link coming soon",share:"Share",
 newTag:"New",mDev:"Developer",mAdded:"Added",mLangs:"Languages",date:(y,m,d)=>`${d} ${["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][m-1]} ${y}`,
 linkNote:"We are preparing the link. It will open soon.",sample:"Example",shots:"Screenshots",aboutApp:"About this app",featsTitle:"Features",same:c=>`More like this · ${c}`,
@@ -772,10 +779,10 @@ faq:[["Betul-betul percuma?","Ya. Tiada langganan, tiada caj tersembunyi, sekara
 contactTitle:"Ada cadangan, atau mahu bantu petani bersama kami?",contactText:"Jika anda juga mahu membantu petani, atau ada cadangan untuk aplikasi kami, sila hubungi kami. WhatsApp paling cepat.",
 copy:"Salin",copied:"Disalin",shareTitle:"Kongsi Woo Brothers",shareText:"Imbas kod QR dengan telefon lain untuk membuka laman ini, atau hantar pautan melalui WhatsApp.",shareWa:"Kongsi ke WhatsApp",copyLink:"Salin pautan",shareMsg:"Aplikasi pertanian percuma di satu tempat: cuaca, perosak, durian dan sawit.",
 dirTitle:"Aplikasi pertanian kami",dirText:"Cari dengan kata kunci atau tapis mengikut kategori. Semua aplikasi percuma.",
-search:"Carian Kata Kunci",toTop:"Kembali ke atas",sortLabel:"Susun",sortNew:"Terbaru dahulu",sortOld:"Terlama dahulu",sortAZ:"Abjad A–Z",clear:"Padam",all:"Semua",loading:"Memuatkan…",
+search:"Carian Kata Kunci",homeSearch:"Cari aplikasi: durian, hujan, perosak…",toTop:"Kembali ke atas",sortLabel:"Susun",sortNew:"Terbaru dahulu",sortOld:"Terlama dahulu",sortAZ:"Abjad A–Z",clear:"Padam",all:"Semua",loading:"Memuatkan…",
 results:(n,t)=>n===t?`${t} aplikasi`:`${n} daripada ${t} aplikasi`,
 emptyTitle:"Tiada aplikasi yang sepadan",emptyText:"Cuba kata kunci lain, atau pilih \"Semua\".",
-errTitle:"Senarai aplikasi gagal dimuatkan",errText:"apps.json mungkin ada kesilapan format. Semak berhampiran kedudukan di bawah: koma tertinggal, koma berlebihan, atau tanda petik yang salah.",
+errTitle:"Senarai aplikasi tidak dapat dimuatkan",errNet:"Semak sambungan internet anda, kemudian cuba lagi.",errRetry:"Cuba lagi",errText:"apps.json mungkin ada kesilapan format. Semak berhampiran kedudukan di bawah: koma tertinggal, koma berlebihan, atau tanda petik yang salah.",
 openShort:"Buka",soonShort:"Segera",openApp:"Buka aplikasi",soon:"Pautan akan diumumkan",share:"Kongsi",
 newTag:"Baharu",mDev:"Pembangun",mAdded:"Ditambah",mLangs:"Bahasa",date:(y,m,d)=>`${d} ${["Jan","Feb","Mac","Apr","Mei","Jun","Jul","Ogo","Sep","Okt","Nov","Dis"][m-1]} ${y}`,
 linkNote:"Pautan sedang disediakan. Akan dibuka tidak lama lagi.",sample:"Contoh",shots:"Tangkapan skrin",aboutApp:"Tentang aplikasi",featsTitle:"Ciri-ciri",same:c=>`Aplikasi serupa · ${c}`,
@@ -798,7 +805,7 @@ const LA=v=>Array.isArray(v)?v:(v&&(v[lang]||v.en||v.zh))||[];
 // In English and Malay, hide the Chinese part of a bilingual name ("RainBulletin · 雨情" → "RainBulletin")
 // and show the Chinese-language label as "ZH". Search still matches the full original name.
 const CJK=/[㐀-鿿豈-﫿]/;
-const NM=a=>{if(lang==="zh")return a.name;if(a[lang]&&a[lang].name)return a[lang].name;const k=a.name.split(" · ").filter(s=>!CJK.test(s)).join(" · ");return k||a.name};
+const NM=a=>{if(lang==="zh"){const p=a.name.split(" · ");return [...p.filter(x=>CJK.test(x)),...p.filter(x=>!CJK.test(x))].join(" · ")}if(a[lang]&&a[lang].name)return a[lang].name;const k=a.name.split(" · ").filter(s=>!CJK.test(s)).join(" · ");return k||a.name};
 const LG=a=>(a.languages||[]).map(s=>lang!=="zh"&&s==="华"?"ZH":s);
 const LI=v=>v&&typeof v==="object"&&!Array.isArray(v)?(v[lang]||v.en||Object.values(v)[0]||[]):(v||[]);
 function el(tag,a,p){const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
@@ -822,7 +829,7 @@ const cmp=(p,q)=>p<q?-1:p>q?1:0,AZ=new Intl.Collator("en",{sensitivity:"base"});
 const SORTS={
   new:(x,y)=>cmp(y.added||"",x.added||"")||y._i-x._i,
   old:(x,y)=>cmp(x.added||"",y.added||"")||x._i-y._i,
-  az:(x,y)=>AZ.compare(NM(x),NM(y))
+  az:(x,y)=>lang==="zh"?AZ.compare(x.name,y.name):AZ.compare(NM(x),NM(y))
 };
 
 /* One app as a list row. Tap the logo or name: the app's page here. Tap "Open": the app itself, in a new tab (counted as open-<id>). */
@@ -846,6 +853,7 @@ const HOME_ROWS=8;
 function drawHome(){
   const d=T[lang],n=APPS.length;
   $("lead").textContent=d.lead(n);
+  $("hq").placeholder=d.homeSearch;
   $("numApps").textContent=n||"–";
   $("cntBryan").textContent=d.appsN(APPS.filter(a=>a.author==="bryan").length);
   $("cntStanley").textContent=d.appsN(APPS.filter(a=>a.author==="stanley").length);
@@ -863,6 +871,14 @@ function drawHomeList(){
 $("homeFilters").addEventListener("click",e=>{const b=e.target.closest(".fchip");if(!b)return;homeCat=b.dataset.cat;drawHomeList()});
 // "See all apps": open the directory on the category picked here
 $("homeMore").addEventListener("click",()=>{cat=homeCat;query="";$("q").value="";drawDir()});
+
+// Home search: the first letter opens the directory with that search (all categories), and typing carries on there
+$("hq").addEventListener("input",e=>{
+  const v=e.target.value;if(!v.trim())return;
+  e.target.value="";cat="all";query=v.trim();$("q").value=v;
+  dirStale=true;history.pushState(null,"","#apps");route();
+  $("q").focus();
+});
 
 /* Three phones: one app's screenshots 1, 2 and 3 from left to right, with its name below. Every 3 s the next
    app fades in (newest first). Only apps with at least 3 screenshots in the page language take part.
@@ -939,7 +955,8 @@ function drawDir(){
   $("appGrid").innerHTML=list.map(a=>rowHTML(a,true)).join("");
 }
 $("filters").addEventListener("click",e=>{const b=e.target.closest(".fchip");if(!b||b.disabled)return;cat=b.dataset.cat;drawDir()});
-$("q").addEventListener("input",e=>{query=e.target.value.trim();drawDir()});
+// A new search looks in every category, so an app is not missed because a chip was picked earlier
+$("q").addEventListener("input",e=>{const v=e.target.value.trim();if(v&&!query)cat="all";query=v;drawDir()});
 $("qClear").addEventListener("click",()=>{$("q").value="";query="";drawDir();$("q").focus()});
 
 /* Cover slideshow on the app page: swipe by hand, or it moves on by itself every 5 s. A swipe or dot tap pauses it for 8 s. */
@@ -1106,12 +1123,22 @@ function IMGSRC(u,kind){
 }
 /* ---------- load apps.json ---------- */
 function lineCol(text,pos){const before=text.slice(0,pos).split("\n");return `line ${before.length}, column ${before[before.length-1].length+1}`}
+/* A failed download (no signal) tells the visitor to check the internet and try again; a mistake inside
+   apps.json keeps the technical message, which is for whoever edits the file. */
+let loadFail=null;
+function drawLoadError(){
+  const d=T[lang],f=loadFail;$("loadError").hidden=!f;if(!f)return;
+  $("errMsg").textContent=f.format?d.errText:d.errNet;
+  $("errDetail").hidden=!f.format;$("errDetail").textContent=f.format?f.msg:"";
+}
 async function loadApps(){
   let text="";
+  let format=false;
   try{
     let r=await window.APPS_REQ;if(!(r instanceof Response))r=await fetch("apps.json",{cache:"no-cache"});
-    if(!r.ok)throw new Error(`HTTP ${r.status}: apps.json not found`);
+    if(!r.ok){format=r.status===404;throw new Error(`HTTP ${r.status}: apps.json not found`)}
     text=await r.text();
+    format=true;
     let data;
     try{data=JSON.parse(text)}catch(e){
       const m=String(e.message).match(/position (\d+)/);
@@ -1122,10 +1149,11 @@ async function loadApps(){
     data.forEach(a=>{if(CJK.test(a.name)&&!a.name.split(" · ").some(s=>!CJK.test(s)))console.warn(`App "${a.id}": name needs an English part ("English · 中文") so English and Malay pages show no Chinese`)});
     APPS=data;APPS.forEach((a,i)=>{a._h=haystack(a);a._i=i});appsReady=true;
   }catch(e){
-    $("loadError").hidden=false;$("errDetail").textContent=String(e.message||e);
+    loadFail={format,msg:String(e.message||e)};drawLoadError();console.error(e);
     // The error box lives in the directory; send people there so they see it
     if(!location.hash.startsWith("#app"))history.replaceState(null,"","#apps");
   }
+  if(appsReady){loadFail=null;drawLoadError()}
   drawHome();drawDir();route();document.body.classList.remove("loading");
   if(appsReady){
     // Carry on after the app shown last time instead of starting again from the newest
@@ -1250,7 +1278,7 @@ function apply(){
   $("langBtn").textContent=d.pill;$("langBtn").setAttribute("aria-label",d.mLangs+": "+d.pill);
   $("shareWa").href="https://wa.me/?text="+encodeURIComponent(d.shareMsg+" https://woobrothers.my/");
   $("toTop").setAttribute("aria-label",d.toTop);$("toTop").title=d.toTop;
-  drawHome();drawDir();drawLook();if(current)drawDetail();setTitle();
+  drawHome();drawDir();drawLook();drawLoadError();if(current)drawDetail();setTitle();
   document.documentElement.classList.remove("i18n-wait");
   if(appsReady)fanShow(true);
   if(window.notifyLang)notifyLang();
@@ -1403,6 +1431,7 @@ const m=location.search.match(/[?&]from=push-([\w-]+)/);
 if(m){gcSend({path:"push-open-"+m[1],title:"Opened from notification: "+m[1],event:true});history.replaceState(null,"",location.pathname+location.hash)}
 })();
 // Start the page here, after the notification bar is set up, so the bar already has its words in the right language.
+$("errRetry").addEventListener("click",()=>{window.APPS_REQ=null;loadFail=null;drawLoadError();drawHome();drawDir();loadApps()});
 apply();route();loadApps();
 </script>
 <script>
