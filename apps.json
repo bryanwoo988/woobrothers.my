@@ -2757,5 +2757,68 @@
       ]
     },
     "demo": null
+  },
+  {
+    "id": "symbiosis",
+    "name": "Root Symbiosis Lab · 根系共生实验室",
+    "category": "learn",
+    "url": "https://stanleywoosweeleong.github.io/Symbiosis/",
+    "added": "2026-12-20",
+    "author": "stanley",
+    "logo": "img/symbiosis-logo.webp",
+    "languages": ["BM", "EN", "华"],
+    "keywords": "symbiosis simbiosis 共生 root akar 根 根系 mycorrhiza mikoriza 菌根 fungi kulat 真菌 hyphae hifa 菌丝 arbuscule 丛枝 rhizobia rizobium 根瘤菌 nodule nodul 根瘤 bacteria bakteria 细菌 soil tanah 土壤 nitrogen 氮 phosphorus fosforus 磷 potassium kalium 钾 sugar gula 糖 carbon karbon 碳 nutrient cycle kitaran nutrien 养分循环 pH CEC root rot reput akar 根腐病 Phytophthora microscope mikroskop 显微镜 simulation simulasi 模拟 quiz kuiz 测验 challenge cabaran 挑战 durian 榴莲 oil palm sawit 油棕 chilli cili 辣椒 legume kekacang 豆科",
+    "screenshots": {
+      "en": [
+        "img/symbiosis-en-1.webp",
+        "img/symbiosis-en-2.webp",
+        "img/symbiosis-en-3.webp"
+      ],
+      "zh": [
+        "img/symbiosis-zh-1.webp",
+        "img/symbiosis-zh-2.webp",
+        "img/symbiosis-zh-3.webp"
+      ],
+      "ms": [
+        "img/symbiosis-ms-1.webp",
+        "img/symbiosis-ms-2.webp",
+        "img/symbiosis-ms-3.webp"
+      ]
+    },
+    "zh": {
+      "tagline": "根系共生实验室：看植物怎样用糖和土里的真菌、细菌交换水和养分",
+      "description": "植物用碳（糖和脂肪）付钱给土壤，菌根真菌、根瘤菌和土壤细菌则用水、氮、磷、钾回报。这个 App 用模拟把这场交易画出来：开关各种微生物，改变阳光、雨量、有机质、土壤 pH、温度和沙土、壤土、黏土，选豆科、榴莲、油棕或辣椒，看植物长得怎样、被什么卡住。还有 16 个情景、7 个显微镜场景（2D 和 3D，附自己动手看的方法）、6 个挑战和 24 道养分循环测验。离线也能用。",
+      "features": [
+        "模拟：开关真菌、根瘤菌、细菌和根腐病，改天气和土壤",
+        "豆科、榴莲、油棕、辣椒四种作物",
+        "显微镜：根毛、丛枝、根瘤等 7 个场景，可看 3D",
+        "6 个挑战任务",
+        "24 道养分循环测验"
+      ]
+    },
+    "en": {
+      "tagline": "Root symbiosis lab: see how a plant trades sugar with soil fungi and bacteria for water and nutrients",
+      "description": "A plant pays the soil in carbon (sugars and fats); mycorrhizal fungi, rhizobia and soil bacteria pay back in water, nitrogen, phosphorus and potassium. This app draws that trade as a simulation: switch microbes on and off, change sunlight, rain, organic matter, soil pH, temperature and sand, loam or clay, choose legume, durian, oil palm or chilli, and see how the plant grows and what holds it back. It also has 16 scenarios, 7 microscope scenes (2D and 3D, with a guide to see them yourself), 6 challenges and a 24-question nutrient-cycling quiz. Works offline.",
+      "features": [
+        "Simulation: fungi, rhizobia, bacteria and root rot, weather and soil",
+        "Four crops: legume, durian, oil palm and chilli",
+        "Microscope: root hair, arbuscule, nodule and more, in 2D or 3D",
+        "Six challenges to complete",
+        "A 24-question nutrient-cycling quiz"
+      ]
+    },
+    "ms": {
+      "name": "Makmal Simbiosis Akar",
+      "tagline": "Makmal simbiosis akar: lihat cara tumbuhan menukar gula dengan kulat dan bakteria tanah untuk air dan nutrien",
+      "description": "Tumbuhan membayar tanah dengan karbon (gula dan lemak); kulat mikoriza, rizobium dan bakteria tanah membalas dengan air, nitrogen, fosforus dan kalium. Aplikasi ini melukis pertukaran itu sebagai simulasi: hidupkan atau matikan mikrob, ubah cahaya matahari, hujan, bahan organik, pH tanah, suhu dan tanah pasir, lom atau liat, pilih kekacang, durian, sawit atau cili, dan lihat bagaimana tumbuhan membesar serta apa yang menghadnya. Ada juga 16 senario, 7 adegan mikroskop (2D dan 3D, dengan panduan untuk melihatnya sendiri), 6 cabaran dan kuiz kitaran nutrien 24 soalan. Boleh digunakan tanpa internet.",
+      "features": [
+        "Simulasi: kulat, rizobium, bakteria dan reput akar, cuaca dan tanah",
+        "Empat tanaman: kekacang, durian, sawit dan cili",
+        "Mikroskop: rambut akar, arbuskul, nodul dan lain-lain, dalam 2D atau 3D",
+        "Enam cabaran untuk diselesaikan",
+        "Kuiz kitaran nutrien 24 soalan"
+      ]
+    },
+    "demo": null
   }
 ]
