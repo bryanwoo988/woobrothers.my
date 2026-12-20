@@ -158,7 +158,9 @@ section{padding-block:80px;scroll-margin-top:72px}
 .hero h1{font-size:clamp(40px,6.4vw,66px)}
 .lead{margin-top:22px;font-size:18px;color:var(--ink2);max-width:28em}
 .cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
-.hsearch{margin-top:24px;max-width:30em}
+.hsearch{margin-top:24px;width:100%;max-width:30em;cursor:text;font:500 16px var(--body);color:var(--muted);text-align:left}
+.hsearch:hover{border-color:var(--ink2)}
+.hsearch span{flex:1;min-width:0;min-height:48px;display:flex;align-items:center}
 .hsearch+.cta{margin-top:16px}
 /* three phones: one app's screenshots 1, 2, 3 from left to right; the next app every 3 s */
 .fan{position:relative;height:440px;margin-bottom:64px;--pw:196px}
@@ -489,10 +491,10 @@ html.i18n-wait body{visibility:hidden}
           <h1 data-i18n-html="h1">Farm apps,<br><span class="hl">all free</span></h1>
         </div>
         <p class="lead" id="lead">Weather, pests, durian, oil palm, soil… 53 useful farm apps in English, Bahasa Malaysia and Chinese. Open and use them straight away: no sign-up, no fees.</p>
-        <label class="search hsearch" for="hq">
+        <button class="search hsearch" type="button" id="hq">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
-          <input id="hq" type="search" autocomplete="off" enterkeyhint="search" aria-label="Search">
-        </label>
+          <span id="hqText">Find an app: durian, rain, pests…</span>
+        </button>
         <div class="cta"><a class="btn" href="#homeApps"><span data-i18n="ctaAll">See all apps</span><span aria-hidden="true">↓</span></a><a class="btn ghost" href="#why" data-i18n="ctaWho">Who we are</a></div>
       </div>
       <div class="fan" id="fan"><a class="ph"><img class="on" alt=""><img alt=""></a><a class="ph"><img class="on" alt=""><img alt=""></a><a class="ph"><img class="on" alt=""><img alt=""></a><div class="fancap" id="fancap" aria-live="off"></div></div>
@@ -853,7 +855,7 @@ const HOME_ROWS=8;
 function drawHome(){
   const d=T[lang],n=APPS.length;
   $("lead").textContent=d.lead(n);
-  $("hq").placeholder=d.homeSearch;
+  $("hqText").textContent=d.homeSearch;
   $("numApps").textContent=n||"–";
   $("cntBryan").textContent=d.appsN(APPS.filter(a=>a.author==="bryan").length);
   $("cntStanley").textContent=d.appsN(APPS.filter(a=>a.author==="stanley").length);
@@ -872,12 +874,12 @@ $("homeFilters").addEventListener("click",e=>{const b=e.target.closest(".fchip")
 // "See all apps": open the directory on the category picked here
 $("homeMore").addEventListener("click",()=>{cat=homeCat;query="";$("q").value="";drawDir()});
 
-// Home search: the first letter opens the directory with that search (all categories), and typing carries on there
-$("hq").addEventListener("input",e=>{
-  const v=e.target.value;if(!v.trim())return;
-  e.target.value="";cat="all";query=v.trim();$("q").value=v;
+/* Home search: a tap opens the directory's search box, ready to type, over all categories. People type there,
+   so pinyin and other input methods are never interrupted by a change of page in the middle of a word. */
+$("hq").addEventListener("click",()=>{
+  cat="all";query="";$("q").value="";
   dirStale=true;history.pushState(null,"","#apps");route();
-  $("q").focus();
+  $("filters").scrollLeft=0;$("q").focus();
 });
 
 /* Three phones: one app's screenshots 1, 2 and 3 from left to right, with its name below. Every 3 s the next
@@ -956,7 +958,7 @@ function drawDir(){
 }
 $("filters").addEventListener("click",e=>{const b=e.target.closest(".fchip");if(!b||b.disabled)return;cat=b.dataset.cat;drawDir()});
 // A new search looks in every category, so an app is not missed because a chip was picked earlier
-$("q").addEventListener("input",e=>{const v=e.target.value.trim();if(v&&!query)cat="all";query=v;drawDir()});
+$("q").addEventListener("input",e=>{const v=e.target.value.trim(),reset=v&&!query&&cat!=="all";if(reset)cat="all";query=v;drawDir();if(reset)$("filters").scrollLeft=0});
 $("qClear").addEventListener("click",()=>{$("q").value="";query="";drawDir();$("q").focus()});
 
 /* Cover slideshow on the app page: swipe by hand, or it moves on by itself every 5 s. A swipe or dot tap pauses it for 8 s. */
