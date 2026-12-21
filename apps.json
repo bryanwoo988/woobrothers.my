@@ -2820,5 +2820,68 @@
       ]
     },
     "demo": null
+  },
+  {
+    "id": "durianleaf",
+    "name": "Durian Leaf · 榴莲叶片",
+    "category": "learn",
+    "url": "https://stanleywoosweeleong.github.io/Durianleaf/",
+    "added": "2026-12-21",
+    "author": "stanley",
+    "logo": "img/durianleaf-logo.webp",
+    "languages": ["BM", "EN", "华"],
+    "keywords": "durian 榴莲 榴梿 leaf daun 叶片 叶子 flush pucuk 新梢 抽梢 shoot leaf flush stage peringkat 阶段 tip emergence pucuk mula 萌发 leaf opening 展开 expansion 长足 hardening pengerasan 硬化 mature matang 成熟 42 days 45 days hari 天 flowering pembungaan 开花 催花 flower bud putik bunga 花苞 journal jurnal 记录 orchard kebun 果园 Musang King",
+    "screenshots": {
+      "en": [
+        "img/durianleaf-en-1.webp",
+        "img/durianleaf-en-2.webp",
+        "img/durianleaf-en-3.webp"
+      ],
+      "zh": [
+        "img/durianleaf-zh-1.webp",
+        "img/durianleaf-zh-2.webp",
+        "img/durianleaf-zh-3.webp"
+      ],
+      "ms": [
+        "img/durianleaf-ms-1.webp",
+        "img/durianleaf-ms-2.webp",
+        "img/durianleaf-ms-3.webp"
+      ]
+    },
+    "zh": {
+      "tagline": "榴莲叶片：看图判断榴莲新梢到了哪个阶段，以及下一步该观察什么",
+      "description": "研究显示，榴莲一批新梢大约要 42 到 45 天才长足、硬化。这个 App 把新梢分成五个阶段：新梢萌发、叶片展开、叶片长足、叶片硬化、整批叶成熟。点选和你看到的最像的图，就知道现在该做什么、接下来要留意什么，每个阶段大约持续多久、从第一阶段算起是第几天。还有果园记录，帮每批新梢记下观察和下次查看的日子；开花判断按叶片、新梢和最近两周的天气，告诉你现在该观察什么。每个数字都附研究出处。离线也能用，免费。",
+      "features": [
+        "看图判断新梢到了五个阶段中的哪一个",
+        "每个阶段：现在该做什么、下一步看什么",
+        "每个阶段大约多久、第几天",
+        "果园记录：每批新梢的观察和下次查看日期",
+        "开花判断：按叶片、新梢和天气"
+      ]
+    },
+    "en": {
+      "tagline": "Durian Leaf: match a picture to see which stage a durian leaf flush is at, and what to watch for next",
+      "description": "Research shows a durian leaf flush takes about 42 to 45 days to fully expand and harden. This app splits a flush into five stages: tip emergence, leaf opening, full expansion, leaf hardening and mature flush. Tap the picture that matches what you see to learn what to do now, what to watch for next, how long each stage lasts and which day it is from stage 1. An orchard journal keeps your observations and a look-again date for each flush, and a flowering check uses the newest leaves, new shoots and the last two weeks' weather to tell you what to watch. Every figure links to its study. Works offline, free.",
+      "features": [
+        "Match a picture to one of five flush stages",
+        "For each stage: what to do now and what to watch next",
+        "How long each stage lasts and its day from stage 1",
+        "Orchard journal with a look-again date for each flush",
+        "Flowering check from leaves, shoots and weather"
+      ]
+    },
+    "ms": {
+      "name": "Daun Durian",
+      "tagline": "Daun Durian: padankan gambar untuk tahu peringkat pucuk daun durian, dan apa yang perlu diperhatikan seterusnya",
+      "description": "Kajian menunjukkan satu kelompok pucuk daun durian mengambil kira-kira 42 hingga 45 hari untuk membesar penuh dan mengeras. Aplikasi ini membahagikan pucuk kepada lima peringkat: pucuk mula kelihatan, daun mula terbuka, daun berkembang penuh, pengerasan daun dan seluruh kelompok daun matang. Tekan gambar yang paling sepadan untuk tahu apa perlu dibuat sekarang, apa yang perlu diperhatikan seterusnya, berapa lama setiap peringkat dan hari ke berapa dari peringkat 1. Jurnal kebun menyimpan pemerhatian dan tarikh semak semula bagi setiap pucuk, dan semakan pembungaan menggunakan daun terbaharu, pucuk baharu dan cuaca dua minggu lepas untuk memberitahu apa yang perlu diperhatikan. Setiap angka ada sumber kajiannya. Boleh digunakan tanpa internet, percuma.",
+      "features": [
+        "Padankan gambar dengan salah satu daripada lima peringkat pucuk",
+        "Setiap peringkat: apa perlu dibuat dan apa diperhatikan seterusnya",
+        "Berapa lama setiap peringkat dan hari dari peringkat 1",
+        "Jurnal kebun dengan tarikh semak semula bagi setiap pucuk",
+        "Semakan pembungaan berdasarkan daun, pucuk dan cuaca"
+      ]
+    },
+    "demo": null
   }
 ]
