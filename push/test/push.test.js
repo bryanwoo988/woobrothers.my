@@ -196,3 +196,13 @@ test('resend needs a filter and reaches only the matching phone', async () => {
   const r = await (await handle(adm({app: 'x1', lang: 'en'}), env, opts)).json();
   assert.equal(r.sent, 1); assert.deepEqual(sent, [b.sub.endpoint]);
 });
+
+test('push topic is valid base64url of at most 32 characters', async () => {
+  const {pushTopic} = await import('../src/index.js');
+  for(const id of ['pbz','symbiosis','durianleaf','woodvinegar','microbescope','a-very-long-app-id-name-here']){
+    const t = pushTopic('wb-app-' + id);
+    assert.ok(t.length <= 32 && t.length % 4 !== 1, t);
+    assert.match(t, /^[A-Za-z0-9_-]+$/);
+  }
+  assert.notEqual(pushTopic('wb-app-pbz'), pushTopic('wb-app-pbz2'));
+});
