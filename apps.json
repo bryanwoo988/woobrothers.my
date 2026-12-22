@@ -2883,5 +2883,38 @@
       ]
     },
     "demo": null
+  },
+  {
+    "id": "photosyn",
+    "name": "PhotoSyn Field Lab · 田间实验室",
+    "category": "weather",
+    "url": "https://stanleywoosweeleong.github.io/PhotoSync/",
+    "added": "2026-12-22",
+    "author": "stanley",
+    "logo": "img/photosyn-logo.webp",
+    "languages": ["BM", "EN", "华"],
+    "keywords": "PhotoSyn PhotoSync photosynthesis fotosintesis 光合作用 leaf daun 叶片 sugar gula 糖分 carbon karbon 碳 CO₂ CO2 light cahaya 光照 PPFD DLI VPD weather cuaca 天气 forecast ramalan 预报 ECMWF Open-Meteo durian 榴莲 oil palm kelapa sawit 油棕 rubber getah 橡胶 rice padi 水稻 maize jagung 玉米 leaf area luas daun 叶面积 camera kamera 相机 calculator kalkulator 计算",
+    "screenshots": {
+      "en": ["img/photosyn-en-1.webp", "img/photosyn-en-2.webp", "img/photosyn-en-3.webp"],
+      "zh": ["img/photosyn-zh-1.webp", "img/photosyn-zh-2.webp", "img/photosyn-zh-3.webp"],
+      "ms": ["img/photosyn-ms-1.webp", "img/photosyn-ms-2.webp", "img/photosyn-ms-3.webp"]
+    },
+    "zh": {
+      "tagline": "根据当地天气预报，查看作物叶片今天是积累糖分还是消耗糖分",
+      "description": "叶片白天靠阳光制造糖，夜里也会消耗糖。用 GPS 或输入坐标，这个 App 就按当地的天气预报，估算今天每平方米叶片是赚糖还是亏糖、大约多少克，以及哪个因素限制最大，例如光照、温度或空气干燥。可以选榴莲、油棕、橡胶、水稻、玉米或自定义，查看今天每个小时的变化。也可以拍叶片照片，量叶片绿度和面积（面积要放一把尺），读数存在手机里，可以导出 CSV。结果是模型估算，不是仪器测量，而且只算叶片，不包括树干、根和果实。获取天气要上网，坐标会发送给 Open-Meteo；照片留在手机里。",
+      "features": ["今日结论：叶片积累还是消耗糖分，大约多少克", "今天最主要的限制因素，和可以怎么做", "逐小时图表：光照、二氧化碳吸收和累计量", "榴莲、油棕、橡胶、水稻、玉米或自定义", "拍照量叶片绿度和面积，记录可导出 CSV"]
+    },
+    "en": {
+      "tagline": "See whether your crop's leaves gain or lose sugar today, from your local weather forecast",
+      "description": "Leaves make sugar in sunlight and keep burning some at night. Use GPS or type in coordinates, and this app uses the local weather forecast to estimate whether each square metre of leaf gains or loses sugar today, roughly how many grams, and what holds it back most, such as light, temperature or dry air. Choose durian, oil palm, rubber, rice, maize or a custom crop, and look at any hour of today. You can also photograph a leaf to measure its greenness and area (area needs a ruler in the photo), save readings on your phone and export them as CSV. Results are model estimates, not instrument readings, and they count the leaves only, not the trunk, roots or fruit. Fetching weather needs internet and sends the coordinates to Open-Meteo; photos stay on your phone.",
+      "features": ["Today's verdict: leaves gain or lose sugar, and roughly how much", "What holds the leaves back most today, and what you can do", "Hour-by-hour charts of light, CO₂ uptake and the running total", "Durian, oil palm, rubber, rice, maize or your own settings", "Leaf photo for greenness and area, with a log you can export as CSV"]
+    },
+    "ms": {
+      "name": "PhotoSyn Makmal Lapangan",
+      "tagline": "Lihat sama ada daun tanaman anda menambah atau kehilangan gula hari ini, berdasarkan ramalan cuaca setempat",
+      "description": "Daun menghasilkan gula apabila ada cahaya matahari dan terus membakar sedikit gula pada waktu malam. Guna GPS atau masukkan koordinat, dan aplikasi ini menggunakan ramalan cuaca setempat untuk menganggar sama ada setiap meter persegi daun menambah atau kehilangan gula hari ini, lebih kurang berapa gram, dan apa yang paling menghadkannya, seperti cahaya, suhu atau udara kering. Pilih durian, kelapa sawit, getah, padi, jagung atau tetapan sendiri, dan lihat mana-mana jam hari ini. Anda juga boleh mengambil foto daun untuk mengukur kehijauan dan luasnya (luas memerlukan pembaris dalam foto), menyimpan bacaan dalam telefon dan mengeksportnya sebagai CSV. Keputusan ialah anggaran model, bukan bacaan alat, dan hanya mengira daun, bukan batang, akar atau buah. Data cuaca memerlukan internet dan koordinat dihantar ke Open-Meteo; foto kekal dalam telefon anda.",
+      "features": ["Keputusan hari ini: daun menambah atau kehilangan gula, dan lebih kurang berapa", "Faktor yang paling menghadkan daun hari ini, dan apa yang boleh dibuat", "Carta setiap jam: cahaya, serapan CO₂ dan jumlah terkumpul", "Durian, kelapa sawit, getah, padi, jagung atau tetapan sendiri", "Foto daun untuk kehijauan dan luas, dengan log yang boleh dieksport sebagai CSV"]
+    },
+    "demo": null
   }
 ]
