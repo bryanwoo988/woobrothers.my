@@ -153,6 +153,16 @@ function pick(subs, f){
 
 /* ---------- sending ---------- */
 
+/* The Topic header (a newer message with the same topic replaces one still waiting) must be at most
+   32 characters of URL-safe base64. Apple also decodes it as base64 and refuses a length of 4n+1
+   ("wb-app-durianleaf", 17 characters: BadWebPushTopic), so the tag is base64url-encoded instead:
+   up to 24 bytes give at most 32 characters, always of a valid length. */
+export function pushTopic(tag){
+  const b = new TextEncoder().encode(String(tag)).slice(0, 24);
+  let bin = ''; for(const x of b) bin += String.fromCharCode(x);
+  return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+
 /* Sends one message to one subscriber. Returns {r: 'sent' | 'expired' (removed) | 'failed'}
    plus what the log keeps about it: the push service (h), language (l), a short id of the
    subscription (i), the push service's answer code (c) and, when it refused, its reason (w).
@@ -164,7 +174,7 @@ async function sendOne(env, s, msg, opts){
   let built;
   try{
     built = await buildPushPayload(
-      {data: msg, options: {ttl: 86400, urgency: 'high', topic: msg.tag.replace(/[^A-Za-z0-9_-]/g, '').slice(0, 32)}},
+      {data: msg, options: {ttl: 86400, urgency: 'high', topic: pushTopic(msg.tag)}},
       {endpoint: s.e, expirationTime: null, keys: {p256dh: s.p, auth: s.a}},
       {subject: env.VAPID_SUBJECT, publicKey: env.VAPID_PUBLIC_KEY, privateKey: env.VAPID_PRIVATE_KEY}
     );
