@@ -2916,5 +2916,68 @@
       "features": ["Keputusan hari ini: daun menambah atau kehilangan gula, dan lebih kurang berapa", "Faktor yang paling menghadkan daun hari ini, dan apa yang boleh dibuat", "Carta setiap jam: cahaya, serapan CO₂ dan jumlah terkumpul", "Durian, kelapa sawit, getah, padi, jagung atau tetapan sendiri", "Foto daun untuk kehijauan dan luas, dengan log yang boleh dieksport sebagai CSV"]
     },
     "demo": null
+  },
+  {
+    "id": "duriandna",
+    "name": "Durian Clone DNA · 榴莲品系 DNA",
+    "category": "learn",
+    "url": "https://stanleywoosweeleong.github.io/DurianDNA/",
+    "added": "2026-12-23",
+    "author": "stanley",
+    "logo": "img/duriandna-logo.webp",
+    "languages": ["BM", "EN", "华"],
+    "keywords": "durian 榴莲 榴梿 DNA genome genom 基因组 clone klon 品系 cultivar kultivar 品种 Musang King 猫山王 D197 Raja Kunyit Monthong 金枕头 Kan Yao 长柄 D24 苏丹王 Sultan D2 D158 Ri6 Puang Manee Kradoom Thong SSR fingerprint cap jari 指纹 DNA 指纹 allele alel 等位基因 chromosome kromosom 染色体 genome browser pelayar genom 基因组浏览器 NCBI NGDC sequencing penjujukan 测序 RNA-Seq germplasm germplasma 种质",
+    "screenshots": {
+      "en": [
+        "img/duriandna-en-1.webp",
+        "img/duriandna-en-2.webp",
+        "img/duriandna-en-3.webp"
+      ],
+      "zh": [
+        "img/duriandna-zh-1.webp",
+        "img/duriandna-zh-2.webp",
+        "img/duriandna-zh-3.webp"
+      ],
+      "ms": [
+        "img/duriandna-ms-1.webp",
+        "img/duriandna-ms-2.webp",
+        "img/duriandna-ms-3.webp"
+      ]
+    },
+    "zh": {
+      "tagline": "榴莲品系 DNA：所有公开 DNA 数据的榴莲品系，附指纹比对和基因组浏览器",
+      "description": "收录所有在网上有公开 DNA 数据的榴莲品系：猫山王、金枕头、长柄、D24 苏丹王等，资料来自 NCBI、中国 NGDC 和已发表的研究，按品系整理。每个品系有自己的页面：基因组组装和下载、SSR 指纹、所有样本和测序数据。指纹比对可以输入你的样本在七个位点的等位基因大小，看看最接近哪个品系。还有按比例画出的染色体，以及内置的基因组浏览器，可以搜索基因、一路放大到 DNA 字母。免费使用。",
+      "features": [
+        "69 个品系和品种、466 个 DNA 样本，可搜索名称、D 编号和别名",
+        "每个品系：基因组组装、SSR 指纹、样本和测序数据",
+        "SSR 指纹比对：看你的样本最像哪个品系",
+        "按比例画出的染色体",
+        "内置基因组浏览器：长柄、猫山王、金枕头"
+      ]
+    },
+    "en": {
+      "tagline": "Durian Clone DNA: every durian clone with public DNA data, with fingerprint matching and a genome browser",
+      "description": "Every durian clone with public DNA data on the web, including Musang King, Monthong, Kan Yao and D24, gathered from NCBI, China's NGDC and published studies and grouped by clone. Each clone has its own page: genome assemblies with downloads, its SSR fingerprint, and every sample with its sequencing runs. The fingerprint matcher takes your sample's allele sizes at seven loci and ranks the closest clones. There are also chromosomes drawn to scale and a built-in genome browser to search genes and zoom down to the DNA letters. Free to use.",
+      "features": [
+        "69 named clones and cultivars, 466 DNA samples, searchable by name, D-number and alias",
+        "Each clone: genome assemblies, SSR fingerprint, samples and runs",
+        "SSR fingerprint matcher: which clone your sample is closest to",
+        "Chromosomes drawn to scale",
+        "Built-in genome browser for Kan Yao, Musang King and Monthong"
+      ]
+    },
+    "ms": {
+      "name": "DNA Klon Durian",
+      "tagline": "DNA Klon Durian: setiap klon durian dengan data DNA terbuka, dengan padanan cap jari dan pelayar genom",
+      "description": "Setiap klon durian yang mempunyai data DNA terbuka di web, termasuk Musang King, Monthong, Kan Yao dan D24, dikumpulkan daripada NCBI, NGDC China dan kajian terbitan, mengikut klon. Setiap klon ada halamannya sendiri: himpunan genom dengan muat turun, cap jari SSR, dan setiap sampel dengan larian penjujukannya. Padanan cap jari menerima saiz alel sampel anda pada tujuh lokus dan menyusun klon yang paling hampir. Ada juga kromosom yang dilukis mengikut skala dan pelayar genom terbina dalam untuk mencari gen dan zum hingga ke huruf DNA. Percuma.",
+      "features": [
+        "69 klon dan kultivar bernama, 466 sampel DNA, boleh dicari mengikut nama, nombor D dan nama lain",
+        "Setiap klon: himpunan genom, cap jari SSR, sampel dan larian",
+        "Padanan cap jari SSR: klon mana yang paling hampir dengan sampel anda",
+        "Kromosom dilukis mengikut skala",
+        "Pelayar genom terbina dalam untuk Kan Yao, Musang King dan Monthong"
+      ]
+    },
+    "demo": null
   }
 ]
