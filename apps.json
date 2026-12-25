@@ -2979,5 +2979,68 @@
       ]
     },
     "demo": null
+  },
+  {
+    "id": "gameofmicrobes",
+    "name": "Game of Microbes · 微生物大冒险",
+    "category": "learn",
+    "url": "https://stanleywoosweeleong.github.io/Gameofmicrobes/",
+    "added": "2026-12-25",
+    "author": "stanley",
+    "logo": "img/gameofmicrobes-logo.webp",
+    "languages": ["BM", "EN", "华"],
+    "keywords": "game permainan 游戏 retro handheld konsol 掌机 复古 adventure pengembaraan 冒险 arcade arked 街机 microbe mikrob 微生物 microbiology mikrobiologi 微生物学 microscope mikroskop 显微镜 laboratory makmal 实验室 soil tanah 土壤 mycorrhiza mikoriza 菌根 Trichoderma 木霉 Bacillus 芽孢杆菌 Phytophthora 疫霉 durian 榴莲 monsoon monsun 雨季 kids kanak-kanak 孩子 students pelajar 学生",
+    "screenshots": {
+      "en": [
+        "img/gameofmicrobes-en-1.webp",
+        "img/gameofmicrobes-en-2.webp",
+        "img/gameofmicrobes-en-3.webp"
+      ],
+      "zh": [
+        "img/gameofmicrobes-zh-1.webp",
+        "img/gameofmicrobes-zh-2.webp",
+        "img/gameofmicrobes-zh-3.webp"
+      ],
+      "ms": [
+        "img/gameofmicrobes-ms-1.webp",
+        "img/gameofmicrobes-ms-2.webp",
+        "img/gameofmicrobes-ms-3.webp"
+      ]
+    },
+    "zh": {
+      "tagline": "微生物大冒险：复古掌机风格的微生物学冒险游戏，没有网络也能玩",
+      "description": "一边玩，一边认识土壤里的微生物。游戏像一台旧式掌机，手机上有方向键和 A、B 键，电脑用键盘也能玩。五个章节：在实验室收集玻片、用显微镜对焦；到土壤里走访分解现场；帮菌根真菌长出菌丝、和树根交换养分；指挥木霉和芽孢杆菌对抗病原真菌；最后在雨季里疏通排水、找出受影响的榴莲树。想直接玩动作关卡，可以选街机模式。进度自动存在手机里。游戏里的数值是虚构的，不能当田间用药或防治建议。免费，离线也能玩。",
+      "features": [
+        "五个章节：实验室、土壤、根系伙伴、微生物大战、雨季危机",
+        "街机模式：直接玩动作关卡，有普通和专家难度",
+        "野外日志和微生物图鉴，附参考来源",
+        "复古芯片音乐，可以调音量或静音",
+        "进度自动保存在手机里"
+      ]
+    },
+    "en": {
+      "tagline": "Game of Microbes: a retro handheld-style microbiology adventure game that works offline",
+      "description": "Learn about soil microbes by playing. The game looks like an old handheld console, with a direction pad and A and B buttons on a phone, or the keyboard on a computer. Five chapters: collect slides in the lab and focus the microscope, visit decomposition sites in the soil, grow a mycorrhizal hypha and trade nutrients with roots, lead Trichoderma and Bacillus against fungal pathogens, then open drains and find affected durian trees in the monsoon. Arcade mode goes straight to the action chapters. Progress is saved on the phone. The numbers in the game are fictional and are not field treatment advice. Free, and playable without internet.",
+      "features": [
+        "Five chapters: laboratory, soil, root partnership, microbial warfare and monsoon crisis",
+        "Arcade mode with Normal and Expert difficulty",
+        "Field journal and microbe atlas with sources",
+        "Retro chiptune music with volume control and mute",
+        "Progress saved automatically on the phone"
+      ]
+    },
+    "ms": {
+      "name": "Pengembaraan Mikrob",
+      "tagline": "Pengembaraan Mikrob: permainan pengembaraan mikrobiologi bergaya konsol retro, boleh dimain tanpa internet",
+      "description": "Kenali mikrob tanah sambil bermain. Permainan ini kelihatan seperti konsol genggam lama, dengan pad arah serta butang A dan B di telefon, atau papan kekunci di komputer. Ada lima bab: kumpul slaid di makmal dan fokuskan mikroskop, lawati tapak penguraian dalam tanah, besarkan hifa mikoriza dan tukar nutrien dengan akar, pimpin Trichoderma dan Bacillus menentang kulat patogen, kemudian buka saliran dan cari pokok durian yang terjejas pada musim monsun. Mod arked terus ke bab aksi. Kemajuan disimpan dalam telefon. Angka dalam permainan adalah rekaan dan bukan nasihat rawatan ladang. Percuma, dan boleh dimain tanpa internet.",
+      "features": [
+        "Lima bab: makmal, tanah, rakan akar, perang mikrob dan krisis monsun",
+        "Mod arked dengan tahap Biasa dan Pakar",
+        "Jurnal lapangan dan atlas mikrob dengan sumber rujukan",
+        "Muzik cip retro dengan kawalan kelantangan dan senyap",
+        "Kemajuan disimpan secara automatik dalam telefon"
+      ]
+    },
+    "demo": null
   }
 ]
