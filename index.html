@@ -201,12 +201,12 @@ html.nb .nbar{display:block} /* shown by the class only (not [hidden]), so the h
 html.nb .hero{padding-top:20px}
 
 /* numbers */
-.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.nums{display:grid;grid-template-columns:minmax(min-content,1fr) minmax(max-content,1.2fr) minmax(min-content,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .nums div{padding:26px 0;min-width:0}
 .nums div+div{padding-left:24px;border-left:1px solid var(--line)}
-.nums small{display:block;font:700 12px var(--body);letter-spacing:.1em;color:var(--muted);text-transform:uppercase}
+.nums small{display:block;font:700 12px/18px var(--body);letter-spacing:.1em;color:var(--muted);text-transform:uppercase}
 .nums b{display:inline-block;font:800 clamp(34px,6vw,58px)/1.05 var(--display);letter-spacing:-.03em;margin-top:6px;white-space:nowrap}
-@media (max-width:600px){.nums div+div{padding-left:14px}.nums small{font-size:11px;letter-spacing:.04em}}
+@media (max-width:600px){.nums div+div{padding-left:18px}.nums div:nth-child(2){padding-right:14px}.nums small{font-size:12px;letter-spacing:.02em}}
 
 /* app rows (home list, directory, "more like this") */
 .filters{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px;margin-bottom:8px}
@@ -503,9 +503,9 @@ html.i18n-wait body{visibility:hidden}
 
   <div class="wrap">
     <div class="nums">
-      <div><small data-i18n="numApps">Apps</small><b class="hl" id="numApps">57</b></div>
+      <div><small data-i18n="numApps">Apps</small><b><span class="hl" id="numApps">57</span></b></div>
       <div><small data-i18n="numCost">Cost</small><b>RM <span class="hl">0</span></b></div>
-      <div><small data-i18n="numLangs">Languages</small><b class="hl">3</b></div>
+      <div><small data-i18n="numLangs">Languages</small><b><span class="hl">3</span></b></div>
     </div>
   </div>
 
@@ -1133,6 +1133,29 @@ function drawLoadError(){
   $("errMsg").textContent=f.format?d.errText:d.errNet;
   $("errDetail").hidden=!f.format;$("errDetail").textContent=f.format?f.msg:"";
 }
+let appsText="",appsAt=0,freshText="";
+function useApps(data,text){APPS=data;APPS.forEach((a,i)=>{a._h=haystack(a);a._i=i});appsReady=true;appsText=text;appsAt=Date.now()}
+/* A newer app list while the page is open: redraw the counts and lists in place, without moving the reader. */
+function freshApps(text){
+  if(!appsReady){freshText=text;return} // still starting: loadApps picks it up
+  let data;try{data=JSON.parse(text)}catch(e){return}
+  if(!Array.isArray(data)||!data.length||data.some(a=>!a.id||!a.name))return;
+  appsAt=Date.now();if(text===appsText)return;
+  const shown=fanApps()[fan.k%(fanApps().length||1)];
+  useApps(data,text);
+  const k=shown?fanApps().findIndex(a=>a.id===shown.id):-1;if(k>=0)fan.k=k;
+  drawHome();drawDir();
+  // A link to an app the old list did not have yet (such as from a notification): open it now
+  const h=location.hash.replace("#","");if(h.startsWith("app-")&&current!==h.slice(4)&&APPS.some(a=>"app-"+a.id===h))route();
+}
+if("serviceWorker" in navigator)navigator.serviceWorker.addEventListener("message",e=>{if(e.data&&e.data.type==="apps-fresh")freshApps(e.data.text)});
+/* Back to a tab or home-screen app left open for a while: look for a newer list. */
+function checkApps(){
+  if(document.hidden||!appsReady||Date.now()-appsAt<3e5)return;
+  appsAt=Date.now();
+  fetch("apps.json",{cache:"no-cache"}).then(r=>r.ok?r.text():"").then(t=>{if(t)freshApps(t)}).catch(()=>{});
+}
+document.addEventListener("visibilitychange",checkApps);addEventListener("pageshow",e=>{if(e.persisted)checkApps()});
 async function loadApps(){
   let text="";
   let format=false;
@@ -1149,7 +1172,7 @@ async function loadApps(){
     if(!Array.isArray(data))throw new Error("apps.json must start with [ and end with ]");
     data.forEach((a,i)=>{if(!a.id||!a.name)throw new Error(`App #${i+1} is missing "id" or "name"`)});
     data.forEach(a=>{if(CJK.test(a.name)&&!a.name.split(" · ").some(s=>!CJK.test(s)))console.warn(`App "${a.id}": name needs an English part ("English · 中文") so English and Malay pages show no Chinese`)});
-    APPS=data;APPS.forEach((a,i)=>{a._h=haystack(a);a._i=i});appsReady=true;
+    useApps(data,text);
   }catch(e){
     loadFail={format,msg:String(e.message||e)};drawLoadError();console.error(e);
     // The error box lives in the directory; send people there so they see it
@@ -1162,6 +1185,7 @@ async function loadApps(){
     let last=null;try{last=localStorage.getItem("wb-fan")}catch(e){}
     const i=fanApps().findIndex(a=>a.id===last);if(i>=0)fan.k=i+1;
     fanShow(true);
+    if(freshText){const t=freshText;freshText="";freshApps(t)}
   }
 }
 
