@@ -1,7 +1,8 @@
 /* Woo Brothers offline cache.
    - The page (index.html) and the app list (apps.json): network first, so people online
      always get the newest list; if the network is down or slower than 1 s, the saved copy is used (and the newer
-     copy is still saved when it arrives, for the next visit).
+     copy is still saved when it arrives, for the next visit). When the saved app list was shown, the newer
+     one is also sent to the open page, which redraws itself (index.html, "apps-fresh").
    - Fonts and the brand images: saved once at install, served from the phone after that.
    - App logos, covers and screenshots: shown from the phone straight away and refreshed in
      the background, so they open instantly and still pick up a replaced image later.
@@ -37,20 +38,34 @@ self.addEventListener("activate", e => {
   );
 });
 
-function networkFirst(req, cacheKey) {
-  return caches.open(CORE).then(cache => {
-    const fromNet = fetch(req).then(res => {
-      if (res.ok) cache.put(cacheKey, res.clone());
-      return res;
-    });
-    const timeout = new Promise(resolve => setTimeout(resolve, 1000));
-    const saved = () => cache.match(cacheKey);
-    // Whichever comes first: a network answer, or (after 1 s / on failure) the saved copy.
-    return Promise.race([fromNet.catch(() => null), timeout.then(saved)])
-      .then(res => res || fromNet.catch(() => saved()))
-      .then(res => res || saved());
-  });
+function networkFirst(e, cacheKey, onLate) {
+  const cached = caches.open(CORE);
+  let usedSaved = false;
+  const fromNet = fetch(e.request);
+  // Keep the worker alive until the newer copy is saved, even when the page was already answered;
+  // otherwise the phone may stop it halfway and the old copy stays for good.
+  e.waitUntil(fromNet.then(async res => {
+    if (!res.ok) return;
+    const copy = res.clone(), late = onLate && res.clone();
+    await (await cached).put(cacheKey, copy);
+    if (late && usedSaved) await onLate(late);
+  }).catch(() => {}));
+  const saved = () => cached.then(c => c.match(cacheKey)).then(hit => { if (hit) usedSaved = true; return hit; });
+  const timeout = new Promise(resolve => setTimeout(resolve, 1000));
+  // Whichever comes first: a network answer, or (after 1 s / on failure) the saved copy.
+  let answered = false;
+  const net = fromNet.then(res => { answered = true; return res; }, () => null);
+  return Promise.race([net, timeout.then(() => answered ? net : saved())])
+    .then(res => res || net)
+    .then(res => res || saved())
+    .then(res => res || Response.error());
 }
+
+// The saved app list was shown and the newer one has now arrived: hand it to that page.
+const sendFreshApps = clientId => async res => {
+  const page = clientId && await self.clients.get(clientId);
+  if (page) page.postMessage({ type: "apps-fresh", text: await res.text() });
+};
 
 function trim(cache) {
   cache.keys().then(keys => {
@@ -88,9 +103,9 @@ self.addEventListener("fetch", e => {
     // The home page, and the plain app pages (app/<id>/, apps/, ms/…, zh/…) each under their own address,
     // so opening an app page never shows the home page instead.
     const home = url.pathname === "/" || url.pathname.endsWith("/index.html") && url.pathname.split("/").length === 2;
-    e.respondWith(networkFirst(req, home ? "./" : url.pathname));
+    e.respondWith(networkFirst(e, home ? "./" : url.pathname));
   } else if (url.pathname.endsWith("/apps.json")) {
-    e.respondWith(networkFirst(req, "apps.json"));
+    e.respondWith(networkFirst(e, "apps.json", sendFreshApps(e.clientId)));
   } else if (url.pathname.includes("/fonts/") || url.pathname.includes("/img/brand/")) {
     e.respondWith(caches.match(req).then(hit => hit || fetch(req)));
   } else if (url.pathname.includes("/img/")) {
