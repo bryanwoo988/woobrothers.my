@@ -3042,5 +3042,68 @@
       ]
     },
     "demo": null
+  },
+  {
+    "id": "carboncredit",
+    "name": "Carbon Credit · 碳信用",
+    "category": "manage",
+    "url": "https://stanleywoosweeleong.github.io/CarbonCredit/",
+    "added": "2026-12-26",
+    "author": "stanley",
+    "logo": "img/carboncredit-logo.webp",
+    "languages": ["BM", "EN", "华"],
+    "keywords": "carbon credit kredit karbon 碳信用 碳交易 碳汇 carbon market pasaran karbon 碳市场 CO2 CO₂ CO2e carbon dioxide karbon dioksida 二氧化碳 climate iklim 气候 Verra VM0047 tree pokok 树 biomass biojisim 生物量 wood density ketumpatan kayu 木材密度 girth lilitan 树围 diameter 胸径 GPS register daftar 登记 durian 榴莲 rubber getah 橡胶 mango mangga 芒果 teak jati 柚木 agarwood gaharu 沉香 calculator kalkulator 计算器",
+    "screenshots": {
+      "en": [
+        "img/carboncredit-en-1.webp",
+        "img/carboncredit-en-2.webp",
+        "img/carboncredit-en-3.webp"
+      ],
+      "zh": [
+        "img/carboncredit-zh-1.webp",
+        "img/carboncredit-zh-2.webp",
+        "img/carboncredit-zh-3.webp"
+      ],
+      "ms": [
+        "img/carboncredit-ms-1.webp",
+        "img/carboncredit-ms-2.webp",
+        "img/carboncredit-ms-3.webp"
+      ]
+    },
+    "zh": {
+      "tagline": "碳信用：算算你的树储存了多少二氧化碳",
+      "description": "1 个碳信用 = 1 吨二氧化碳当量。选树种，输入 1.3 米高处的树围或直径，就能估算一棵树、整块地和每英亩储存了多少二氧化碳，每一步怎么算都列出来。有榴莲、橡胶、芒果、红毛丹、柚木、沉香等树种，不包括棕榈类。树储存的二氧化碳不等于可以卖的碳信用，App 会解释为什么，以及从种树到拿到碳信用要走哪些步骤。还可以用 GPS 逐棵登记新种的树，每年检查一次，按 Verra VM0047 方法估算最多可能有多少碳信用。结果是估算，不能代替正式核证。免费，离线也能用。",
+      "features": [
+        "计算一棵树、整块地和每英亩储存的二氧化碳",
+        "列出每一步计算和参考文献",
+        "解释碳信用是什么，为什么储碳量不等于碳信用",
+        "6 个问题，看你的种植是否符合 Verra VM0047",
+        "GPS 逐棵登记树木，每年检查一次"
+      ]
+    },
+    "en": {
+      "tagline": "Carbon Credit: work out how much CO₂ your trees store",
+      "description": "One carbon credit = 1 tonne of CO₂ equivalent. Pick the tree type and enter the girth or diameter at 1.3 m, and the app estimates the CO₂ stored in one tree, the whole block and each acre, showing every step. It covers durian, rubber, mango, rambutan, teak, agarwood and more, but not palms. CO₂ stored in trees is not the same as credits you can sell: the app explains why, and the steps from planting to credits. You can also register newly planted trees one by one with GPS, check them once a year, and estimate the most credits they might give under Verra's VM0047 method. Results are estimates and do not replace formal verification. Free, and works offline.",
+      "features": [
+        "CO₂ stored per tree, per block and per acre",
+        "Every calculation step shown, with references",
+        "What a carbon credit is, and why stored CO₂ is not yet a credit",
+        "Six questions to see if your planting fits Verra VM0047",
+        "GPS tree register with a yearly check"
+      ]
+    },
+    "ms": {
+      "name": "Kredit Karbon",
+      "tagline": "Kredit Karbon: kira berapa banyak CO₂ yang disimpan oleh pokok anda",
+      "description": "Satu kredit karbon = 1 tan setara CO₂. Pilih jenis pokok dan masukkan lilitan atau diameter pada ketinggian 1.3 m, dan aplikasi menganggar CO₂ yang disimpan dalam sebatang pokok, seluruh blok dan setiap ekar, dengan setiap langkah ditunjukkan. Ada durian, getah, mangga, rambutan, jati, gaharu dan lain-lain, tetapi tidak termasuk palma. CO₂ yang disimpan dalam pokok tidak sama dengan kredit yang boleh dijual: aplikasi menerangkan sebabnya, dan langkah daripada menanam hingga mendapat kredit. Anda juga boleh mendaftar pokok yang baru ditanam satu demi satu dengan GPS, menyemaknya setahun sekali, dan menganggar kredit paling banyak yang mungkin mengikut kaedah VM0047 Verra. Keputusan ialah anggaran dan tidak menggantikan pengesahan rasmi. Percuma, dan boleh digunakan tanpa internet.",
+      "features": [
+        "CO₂ yang disimpan bagi setiap pokok, blok dan ekar",
+        "Setiap langkah pengiraan ditunjukkan, dengan rujukan",
+        "Apa itu kredit karbon, dan mengapa CO₂ yang disimpan belum menjadi kredit",
+        "Enam soalan untuk melihat sama ada penanaman anda sesuai dengan Verra VM0047",
+        "Daftar pokok dengan GPS dan semakan setiap tahun"
+      ]
+    },
+    "demo": null
   }
 ]
