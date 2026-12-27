@@ -3105,5 +3105,67 @@
       ]
     },
     "demo": null
+  },
+  {
+    "id": "nitroforms",
+    "name": "Nitroforms · 氮素田间指南",
+    "category": "learn",
+    "url": "https://stanleywoosweeleong.github.io/nitroforms/",
+    "added": "2026-12-27",
+    "author": "stanley",
+    "logo": "img/nitroforms-logo.webp",
+    "languages": ["BM", "EN", "华"],
+    "keywords": "nitrogen 氮 氮素 氮肥 fertiliser fertilizer baja 肥料 施肥 urea 尿素 ammonium amonium 铵态氮 nitrate nitrat 硝态氮 ammonium sulphate 硫酸铵 CAN NPK 15-15-15 12-12-17-2 nitrification nitrifikasi 硝化 denitrification 反硝化 mineralization 矿化 volatilization pemeruapan 挥发 leaching larut lesap 淋失 nitrogen cycle kitaran nitrogen 氮循环 soil tanah 土壤 root akar 根 durian 榴莲 calendar kalendar 时间表 peat gambut 泥炭土 BRIS pH",
+    "screenshots": {
+      "en": [
+        "img/nitroforms-en-1.webp",
+        "img/nitroforms-en-2.webp",
+        "img/nitroforms-en-3.webp"
+      ],
+      "zh": [
+        "img/nitroforms-zh-1.webp",
+        "img/nitroforms-zh-2.webp",
+        "img/nitroforms-zh-3.webp"
+      ],
+      "ms": [
+        "img/nitroforms-ms-1.webp",
+        "img/nitroforms-ms-2.webp",
+        "img/nitroforms-ms-3.webp"
+      ]
+    },
+    "zh": {
+      "tagline": "Nitroforms：看看氮肥在土壤里怎么变化，根又怎么反应",
+      "description": "氮肥撒下去以后去了哪里？这个 App 用图画出氮在土壤里的变化：尿素变成铵态氮，铵态氮变成硝态氮，有的被根吸收，有的随雨水流走或跑到空气里。在土壤实验室换一换肥料、湿度、温度和酸碱度，看结果怎样变。以榴莲为主：选树龄、阶段、土地和天气，就告诉你现在该施氮、先等等，还是不要施氮。还有本地常见肥料的介绍、榴莲施氮时间表，以及缺氮和过量的叶片图。用量来自马来西亚农业部和泰国农业厅的资料，仅供参考，请以肥料标签和当地农业人员的建议为准。免费，离线也能用。",
+      "features": [
+        "氮在土壤里的 9 种变化，图解说明",
+        "土壤实验室：换肥料、湿度、温度和酸碱度，看氮怎么变",
+        "我的树今天：该施氮、先等等，还是不要施氮",
+        "榴莲施氮时间表，分 5 个阶段",
+        "本地常见肥料的快慢和适合的时候"
+      ]
+    },
+    "en": {
+      "tagline": "Nitroforms: see how nitrogen fertiliser changes in the soil and how roots respond",
+      "description": "Where does nitrogen go after you spread it? This app draws what happens in the soil: urea becomes ammonium, ammonium becomes nitrate, and some is taken up by roots while some is washed away or escapes to the air. In the soil lab, change the fertiliser, moisture, temperature and pH and see what happens. It is written for durian first: pick the tree's age, stage, ground and weather, and it says whether to feed, wait or give no nitrogen. There is also a guide to fertilisers sold locally, a durian nitrogen calendar, and drawn leaf signs of too little and too much nitrogen. Amounts come from Malaysian and Thai agriculture department guides and are for reference; follow the product label and local advice. Free, and works offline.",
+      "features": [
+        "Nine nitrogen changes in the soil, explained with drawings",
+        "Soil lab: change fertiliser, moisture, temperature and pH",
+        "My tree today: feed, wait, or no nitrogen",
+        "Durian nitrogen calendar in five stages",
+        "How fast common local fertilisers work and when to choose them"
+      ]
+    },
+    "ms": {
+      "tagline": "Nitroforms: lihat bagaimana baja nitrogen berubah dalam tanah dan bagaimana akar bertindak balas",
+      "description": "Ke mana perginya nitrogen selepas ditabur? Aplikasi ini melukis apa yang berlaku dalam tanah: urea menjadi ammonium, ammonium menjadi nitrat, sebahagiannya diserap akar dan sebahagiannya dibawa air hujan atau terlepas ke udara. Di makmal tanah, tukar baja, kelembapan, suhu dan pH dan lihat hasilnya. Ia ditulis terutamanya untuk durian: pilih umur pokok, peringkat, jenis tanah dan cuaca, dan aplikasi memberitahu sama ada perlu membaja, tunggu atau jangan beri nitrogen. Ada juga panduan baja yang dijual di kedai tempatan, kalendar nitrogen durian, dan lukisan tanda daun apabila nitrogen kurang atau berlebihan. Jumlah baja diambil daripada panduan jabatan pertanian Malaysia dan Thailand dan hanya untuk rujukan; ikut label produk dan nasihat tempatan. Percuma, dan boleh digunakan tanpa internet.",
+      "features": [
+        "Sembilan perubahan nitrogen dalam tanah, dengan lukisan",
+        "Makmal tanah: tukar baja, kelembapan, suhu dan pH",
+        "Pokok saya hari ini: baja, tunggu, atau tanpa nitrogen",
+        "Kalendar nitrogen durian dalam lima peringkat",
+        "Cepat atau lambat kesan baja tempatan, dan bila memilihnya"
+      ]
+    },
+    "demo": null
   }
 ]
