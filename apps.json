@@ -3167,5 +3167,74 @@
       ]
     },
     "demo": null
+  },
+  {
+    "id": "agrimicro",
+    "name": "AgriMicro · 探索微生物",
+    "category": "learn",
+    "url": "https://stanleywoosweeleong.github.io/AgriMicro/",
+    "added": "2027-01-02",
+    "author": "stanley",
+    "logo": "img/agrimicro-logo.webp",
+    "languages": [
+      "BM",
+      "EN",
+      "华"
+    ],
+    "keywords": "AgriMicro microbe mikrob 微生物 soil tanah 土壤 encyclopedia ensiklopedia 百科 bacteria bakteria 细菌 fungi kulat 真菌 oomycete oomiset 卵菌 virus 病毒 Bacillus Trichoderma 木霉 Phytophthora 疫霉 Ganoderma 灵芝菌 mycorrhiza mikoriza 菌根 rhizosphere rizosfera 根际 crop disease penyakit tanaman 作物病害 fungicide racun kulat 杀菌剂 FRAC biological control kawalan biologi 生物防治 biofertiliser baja bio 生物肥料 microscope mikroskop 显微镜 3D durian 榴莲 oil palm kelapa sawit 油棕 rice padi 水稻 banana pisang 香蕉 rubber getah 橡胶 chilli cili 辣椒 notebook buku nota 田间笔记 quiz kuiz 测验 offline luar talian 离线",
+    "screenshots": {
+      "en": [
+        "img/agrimicro-en-1.webp",
+        "img/agrimicro-en-2.webp",
+        "img/agrimicro-en-3.webp"
+      ],
+      "zh": [
+        "img/agrimicro-zh-1.webp",
+        "img/agrimicro-zh-2.webp",
+        "img/agrimicro-zh-3.webp"
+      ],
+      "ms": [
+        "img/agrimicro-ms-1.webp",
+        "img/agrimicro-ms-2.webp",
+        "img/agrimicro-ms-3.webp"
+      ]
+    },
+    "zh": {
+      "tagline": "认识帮助或危害热带作物的微生物，有图解和研究来源，离线也能用",
+      "description": "土壤和作物里有哪些微生物，哪些帮作物，哪些让作物生病？这个 App 收录 153 种微生物，包括细菌、真菌、卵菌和病毒，每种都有示意图、说明和参考文献。选榴莲、油棕、水稻、香蕉、辣椒等 18 类作物，就能看相关的病害、要观察什么，以及哪些问题看起来很像。还可以查某种病原菌有哪些杀菌剂和生物防治的研究，是在实验室还是田间做的，有没有抗药性记录。另外有模拟显微镜（2D 和 3D）、根际和养分循环图解、田间笔记、计算工具、测验和术语表。它用来学习和查阅，不会化验你的土壤，不诊断病株，也不开防治处方；杀菌剂在马来西亚有没有登记，要自己查当前标签。免费，离线也能用，微生物图片要先下载一次（约 2.4 MB）。",
+      "features": [
+        "153 种微生物档案，有示意图、说明和参考文献",
+        "18 类作物、77 项病害：观察什么，和什么相似",
+        "按病原菌查杀菌剂和生物防治的研究，分实验室和田间",
+        "模拟显微镜，2D 和 3D（教学示意图，不是真实照片）",
+        "田间笔记，存在自己的手机里",
+        "测验、术语表和 259 条阅读文献"
+      ]
+    },
+    "en": {
+      "tagline": "Get to know the microbes that help or harm tropical crops, with drawings and sources. Works offline",
+      "description": "Which microbes live in the soil and on crops, which ones help and which ones cause disease? This app has profiles of 153 microbes, including bacteria, fungi, water moulds and viruses, each with a drawing, an explanation and references. Choose from 18 crops and crop groups, such as durian, oil palm, rice, banana and chilli, to see their diseases, what to look for and which problems look alike. You can also look up what studies say about fungicides and biological control for a pathogen, whether the tests were done in the lab or in the field, and whether resistance has been reported. There is a simulated microscope in 2D and 3D, diagrams of the root zone and nutrient cycles, a field notebook, calculators, a quiz and a glossary. It is for learning and looking things up: it does not test your soil, diagnose a sick plant or prescribe a treatment, and you need to check the current Malaysian label before using any fungicide. Free, and works offline once opened; the microbe pictures need one download of about 2.4 MB.",
+      "features": [
+        "153 microbe profiles with drawings, explanations and references",
+        "18 crops and crop groups, 77 disease records: what to look for and what looks similar",
+        "Fungicide and biological control studies by pathogen, lab or field",
+        "Simulated microscope in 2D and 3D (teaching drawings, not real photos)",
+        "Field notebook, kept on your own phone",
+        "Quiz, glossary and 259 reading references"
+      ]
+    },
+    "ms": {
+      "tagline": "Kenali mikrob yang membantu atau merosakkan tanaman tropika, dengan lukisan dan sumber kajian. Boleh guna tanpa internet",
+      "description": "Mikrob apa yang hidup dalam tanah dan pada tanaman, yang mana membantu dan yang mana menyebabkan penyakit? Aplikasi ini mempunyai profil 153 mikrob, termasuk bakteria, kulat, oomiset dan virus, setiap satu dengan lukisan, penerangan dan rujukan. Pilih daripada 18 tanaman dan kumpulan tanaman, seperti durian, kelapa sawit, padi, pisang dan cili, untuk melihat penyakitnya, tanda yang perlu diperhatikan dan masalah yang kelihatan serupa. Anda juga boleh menyemak kajian tentang racun kulat dan kawalan biologi bagi sesuatu patogen, sama ada diuji di makmal atau di ladang, dan sama ada kerintangan pernah dilaporkan. Ada juga mikroskop simulasi 2D dan 3D, gambar rajah kawasan akar dan kitaran nutrien, buku nota lapangan, kalkulator, kuiz dan glosari. Aplikasi ini untuk belajar dan membuat rujukan: ia tidak menguji tanah anda, tidak mendiagnosis pokok sakit dan tidak menetapkan rawatan. Semak label semasa di Malaysia sebelum menggunakan sebarang racun kulat. Percuma, dan boleh digunakan tanpa internet selepas dibuka; gambar mikrob perlu dimuat turun sekali, kira-kira 2.4 MB.",
+      "features": [
+        "153 profil mikrob dengan lukisan, penerangan dan rujukan",
+        "18 tanaman dan kumpulan tanaman, 77 rekod penyakit: tanda dan masalah yang serupa",
+        "Kajian racun kulat dan kawalan biologi mengikut patogen, di makmal atau di ladang",
+        "Mikroskop simulasi 2D dan 3D (lukisan pengajaran, bukan gambar sebenar)",
+        "Buku nota lapangan, disimpan dalam telefon anda sendiri",
+        "Kuiz, glosari dan 259 rujukan bacaan"
+      ]
+    },
+    "demo": null
   }
 ]
